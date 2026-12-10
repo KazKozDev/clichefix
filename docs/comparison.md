@@ -1,19 +1,50 @@
 # Comparison with similar tools
 
-Run on 10 December 2026 with `eval/compare_tools.py`, on the same 350 texts as everything else (160 human, 190 from
-five models; [corpus-checks.md](corpus-checks.md)). Tools were installed from PyPI into a separate environment after
-reading their source (no network or process calls in either); default settings, no tuning on our texts.
+State on 10 December 2026. Stars, licences and dates come from the GitHub API; features come from each tool's README
+(and, for slop-guard and defluff, from its code and `--help`). "Not run" means we read about it but did not run it on our
+corpus. Where a cell says "not checked" we did not look. Stars change daily.
 
-| | clichefix 0.1.0 | slop-guard 0.5.0 | defluff 0.1.2 |
+## Tools that check or score prose
+
+| tool | stars | licence | form | runs offline, no LLM | score | fixes text itself | run on our corpus |
+|---|---|---|---|---|---|---|---|
+| **clichefix** (this project) | none yet, unpublished | MIT | Python CLI and library | yes | 0-100, higher = more template; places, reasons, replacements; HTML report | only safe fixes (invisible characters, no-break spaces, `utm_*`); wording is left to you; can write an anti-prompt for an LLM | yes, see below |
+| [slop-guard](https://github.com/eric-tramel/slop-guard) | 174 | MIT | Python CLI (`sg`), MCP server | yes | 0-100, **100 = clean**; violations with advice | no | yes |
+| [defluff](https://github.com/ahmedak/defluff) | 3 | MIT | Python CLI, API, MCP server | yes | 0-1 density of flagged words; spans; user and project lexicon overlays | no | yes |
+| [slopvac](https://github.com/slopvac/slopvac) | 17 | Apache-2.0 | package installed with uv (on PyPI); lints prose and source-code comments; needs [Vale](https://vale.sh) 3.18+ for a full run | yes for the deterministic checks (it also describes an optional semantic review, not read) | 0-100 and density per 100 words; profiles; CI exit codes | agents apply fixes with its CLI output | not run (needs Vale) |
+| [dslop](https://github.com/aaazzam/dslop) | 8 | Apache-2.0 | CLI, `pip install dslop` (a Rust program shipped as a platform wheel) | yes | flags patterns and statistical tells (uniform sentence rhythm, flat word frequencies) | no | not run (compiled, unread) |
+| [unsloppify](https://github.com/petems/unsloppify) (petems) | 0 | MIT | Python CLI for Markdown plus a Claude Code skill | CLI yes; the skill uses an LLM | report, exit 1 on findings | `--fix` for safe deterministic fixes | not run |
+| [slop-chop](https://github.com/dcadolph/slop-chop) | 5 | MIT | Go CLI, GitHub Action, web page; optional model rewrite with an Anthropic key | yes (rewrite excluded) | density score, `--why` per finding | yes, `fix` rewrites in place | not run |
+| [vale-ai-tells](https://github.com/tbhb/vale-ai-tells) | 155 | MIT | Vale package for technical docs, plus 15 commit-message rules | yes | Vale alerts, no single score | no | not run |
+| [vale-llm-slop](https://github.com/Syntaf/vale-llm-slop) | 36 | not detected by GitHub | Vale styles based on ASD-STE100 simple English | yes | Vale alerts | no | not run |
+
+## Tools that ask an LLM to do the work
+
+| tool | stars | licence | what it is |
 |---|---|---|---|
-| licence | MIT | MIT | MIT |
-| needs a model or network | no (optional classifier, off by default) | no | no |
-| what it is | marker dictionary (292) + whole-text signals | 24 rule types: 80 words, 98 phrases, formatting, rhythm, repeated phrases | one lexicon of 172 entries (+ 8 topic packs), density of flagged words |
-| output | 0-100 (higher = more template), flagged places with reasons and replacements, HTML report | 0-100 (**lower** = more slop), violations with advice | slop score 0-1, spans, categories |
-| also does | `--fix`, anti-prompt, folder check, `diff`, config, pre-commit hook, Action | MCP server | MCP server, user and project lexicon overlays |
-| English only | yes | yes | yes |
+| [unslop](https://github.com/MohamedAbdallah-14/unslop) | 208 | MIT | plugin for Claude Code and other assistants; a regex mode that runs offline and an LLM rewrite mode; five modes; keeps code and URLs byte-exact |
+| [slopbuster](https://github.com/gabelul/slopbuster) | 49 | MIT | skill with 152 patterns, two passes (remove, then add voice), its own 0-10 score |
+| [deslop-text](https://github.com/adamdunkels/deslop-text) | 23 | MIT | agent skill: 53 checks run by the model, with rewrite suggestions |
+| [unsloppify](https://github.com/woerndl/unsloppify) (woerndl) | 32 | not detected by GitHub | skill and a short block for `CLAUDE.md`; the model audits and rewrites |
+| [AI Slop Detector](https://github.com/FeedHive/ai-slop-detector) | 121 | MIT | 120 patterns in 9 categories as a list for your AI, a skill, and a page on the vendor's site to paste a draft into; says it does not tell human from AI |
 
-Facts in the table come from the packages' metadata and code. "Higher/lower" matters when you set a CI threshold.
+Not listed: tools for code slop (slop-scan, AI-SLOP-Detector), for pull requests (anti-slop), and `deslop` on PyPI, which
+rewrites by calling Claude.
+
+## What is different, and what is not
+
+- **Measured error rates on a stated corpus.** The README of slop-chop says outright that nobody has yet checked whether
+  its score ranks text like human readers do, and unslop says its humanness claim rests on an LLM judge. We publish false
+  positives and true positives with intervals for our own score and have run two of the others on the same texts
+  (below). We did not look for such numbers in the other READMEs, so we do not claim none exist.
+- **Evidence grade per marker** (measured, vendor data, editor consensus, from memory) and a list of which markers our
+  corpus does and does not support. Not checked in the other tools.
+- **Whole-text signals** (sentence rhythm, vocabulary richness, repeated devices) next to the word and phrase lists.
+  slop-guard and dslop also have rhythm-type rules.
+- **Text types.** Modes for docs, business, fiction and social text change the weights.
+- **Not ahead.** clichefix is unpublished and has no users yet. It has no rewrite mode (slop-chop, unsloppify, unslop
+  do), no Vale integration (slopvac, vale-ai-tells), no MCP server (slop-guard, defluff), no web page (slop-chop,
+  FeedHive), and is English only like all of them. slopvac is further along on CI and agent setup.
 
 ## How well each separates human from model texts
 

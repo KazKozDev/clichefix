@@ -74,10 +74,20 @@ to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
 
 ## Compared with similar tools
 
-On our corpus, with default settings, slop-guard and defluff do not separate model texts from human ones (AUC 0.43 and
-0.41 against 0.80 for clichefix, which was tuned on part of these texts; on the held-back part 0.55, 0.46 and 0.75).
-They answer a different question (is there filler in this text, whoever wrote it), so this is not a verdict on them.
-Table of features, method and caveats: [docs/comparison.md](docs/comparison.md).
+| tool | form | offline | score | fixes text | run on our corpus (AUC) |
+|---|---|---|---|---|---|
+| **clichefix** | CLI, library | yes | 0-100, places and reasons | safe fixes only, anti-prompt | 0.80 (tuned on part of it) |
+| slop-guard | CLI, MCP | yes | 0-100, 100 = clean | no | 0.43 |
+| defluff | CLI, MCP | yes | 0-1 | no | 0.41 |
+| slopvac | CLI, needs Vale | yes | 0-100 | via agents | not run |
+| dslop | CLI | yes | pattern flags | no | not run |
+| slop-chop | CLI, Action, web | yes | density | yes | not run |
+| unsloppify, unslop, slopbuster, deslop-text | skills and plugins | partly | varies | rewrite with an LLM | not run |
+| vale-ai-tells, vale-llm-slop | Vale styles | yes | alerts | no | not run |
+
+The two we ran answer a different question (is there filler in this text, whoever wrote it), so a low AUC is not a
+verdict on them; clichefix was tuned on part of these texts, on the held-back part the numbers are 0.75, 0.55 and 0.46.
+Stars, licences, what "not run" means and where clichefix is behind: [docs/comparison.md](docs/comparison.md).
 
 ## Status
 
