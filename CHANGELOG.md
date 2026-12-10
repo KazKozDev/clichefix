@@ -38,3 +38,4 @@
 - `--fix-words`: swaps about 30 stock words for the plain word (exact forms only; not inside URLs, names, compounds or code; case and a/an kept; idempotent). Checked on the 350-text corpus: 48 texts changed, no damage found after fixing four problems it exposed (a URL, a product name, "an useful", "highest-use").
 - `clichefix rewrite FILE`: optional LLM rewrite with your own `ANTHROPIC_API_KEY`. Prints the result, never touches the file, warns when numbers or links are lost or the length changes, and shows the score before and after.
 - `clichefix mcp`: an MCP server over stdio with the tools `check`, `explain`, `anti_prompt` and `fix`; no dependencies, works offline (`docs/mcp.md`).
+- `clichefix export-vale DIR`: the dictionary as a Vale style (290 `existence` rules; two markers that need look-behind are left out). Same hits as clichefix on 759 of 776 corpus hits with Vale 3.30.0 (`docs/vale.md`).

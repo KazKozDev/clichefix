@@ -95,6 +95,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="file that gets the agent block (default AGENTS.md; CLAUDE.md for Claude Code)")
     i.add_argument("--no-agents", action="store_true", help="write only the config file")
     i.add_argument("--remove-agents", action="store_true", help="remove the agent block and do nothing else")
+    v = sub.add_parser("export-vale", help="write the dictionary as a Vale style (one rule per marker)")
+    v.add_argument("folder", help="Vale StylesPath: the style folder is created inside it")
+    v.add_argument("--name", default="Clichefix", help="style name (default Clichefix)")
+    v.add_argument("--min-weight", type=int, default=1, help="leave out markers lighter than this (1-5)")
     sub.add_parser("mcp", help="run as an MCP server over stdio, so coding agents can call check/explain/anti_prompt/fix")
     w = sub.add_parser("rewrite", help="ask an LLM (your own ANTHROPIC_API_KEY) to rewrite the draft; prints the result")
     w.add_argument("file", help="text file to rewrite (never modified)")
@@ -318,6 +322,15 @@ def main(argv: list[str] | None = None) -> int:
         return _diff(args)
     if args.command == "init":
         return _init(args)
+    if args.command == "export-vale":
+        from .export_vale import export
+
+        res = export(Path(args.folder), args.name, args.min_weight)
+        print(f"wrote {res.written} Vale rules to {res.folder}")
+        for mid, why in res.skipped:
+            print(f"  left out {mid}: {why}")
+        print(f"Use it with:\n  StylesPath = {Path(args.folder)}\n  [*.md]\n  BasedOnStyles = {args.name}")
+        return 0
     if args.command == "mcp":
         from .mcp_server import serve
 
