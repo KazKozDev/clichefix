@@ -1,0 +1,97 @@
+# clichefix
+
+Clean up drafts you wrote with an LLM. clichefix marks the stock phrases, formatting habits and
+structural patterns that make a text sound machine-written, says why each one stands out, and suggests
+a plainer rewrite. It can also apply the safe fixes for you and write an instruction that tells the
+model what to avoid next time.
+
+> **This is an editing aid, not an AI detector, and the score does not prove who wrote a text.**
+> A single marker proves nothing: people write "delve" and use em dashes too. The score says how much
+> a text *sounds like* typical generation. Use it on your own drafts, not to accuse anyone.
+
+## Install
+
+    pip install -e ".[dev]"
+
+## Use
+
+    clichefix check draft.txt
+    clichefix check draft.txt --json --fail-above 60
+    clichefix check README.md --mode docs     # Markdown is normal in docs
+    clichefix check draft.txt --era gpt5      # text from a recent model: older-style words count less
+    clichefix check draft.txt --mode auto     # guess the text type (docs, business, fiction, social)
+    clichefix check docs/                          # every text file in the folder, worst first
+    clichefix diff old.txt new.txt                 # which clichés left, which appeared, how the score moved
+    clichefix check draft.txt --html report.html   # the text with every flagged place highlighted, hover for the reason
+    clichefix check draft.txt --diff          # show the safe automatic fixes, write nothing
+    clichefix check draft.txt --fix           # apply them to the file (invisible characters, no-break spaces, utm_* in URLs)
+    clichefix check draft.txt --anti-prompt   # also print an instruction that bans the clichés found
+    clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # only these categories, only the strong hits
+    clichefix check draft.txt --grammar       # spaCy grammar signals (pip install 'clichefix[nlp]')
+
+    from clichefix import analyze
+    report = analyze("Let's delve into the rich tapestry of...")
+    print(report.score)
+
+## Settings
+
+Put `.clichefix.toml` in your project (or a `[tool.clichefix]` table in `pyproject.toml`):
+
+    mode = "docs"                   # or "auto" to guess from the text
+    era = "gpt5"                    # model era of your texts (or a date, 2025-03): older-style words count less
+    fail_above = 40
+    skip_quotes = "block"            # none | block | all
+    disable = ["lex-moreover", "format"]   # marker ids, categories, signal ids
+    allow = ["robust", "game plan"]  # never flagged
+
+Skip text with `<!-- clichefix: off -->` ... `<!-- clichefix: on -->`, or one line with `clichefix: ignore`
+(`clichefix: ignore-next` skips the next line). Code and block quotes are skipped by default.
+
+## How well does it work
+
+Measured on our own corpus (details and limits: [docs/corpus-checks.md](docs/corpus-checks.md)): 160 human texts written
+before ChatGPT, including 30 by non-native learners, and 190 texts from five models. Numbers below are for the part used
+to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
+
+| score at or above | human texts flagged | model texts flagged |
+|---|---|---|
+| 15 | 47% [38–56%] | 85% [78–91%] |
+| 40 | 6% [2–11%] | 50% [42–59%] |
+| 70 | 1% [0–3%] | 16% [10–23%] |
+
+- Separation (AUC) is 0.82 on `dev`. On a held-back part it was 0.75, but that part was looked at while the tool was
+  built, so treat it as an estimate. A clean test needs new texts and has not been done.
+- **A low score proves nothing and a "light" label is normal for human writing**: nearly half of human texts reach 15.
+  A score of 40 or more is rare in the human texts we have (6%) and worth a look, not an accusation.
+- It catches some models far better than others: 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and
+  Grok texts. Texts written with "avoid clichés" or "sound human" in the prompt still reach 40 half the time.
+- By type of text: strongest on academic and social writing (AUC 0.92 and 0.88), weakest on fiction (0.78; in `fiction`
+  mode only 4% of model texts reach 40).
+- Non-native writers are not flagged more often than native ones here (4% against 7% at 40), but only 23 learner texts
+  are in `dev`, so this is weak evidence. We have no model texts that a person then edited.
+- Of 292 markers, 218 never occur in our corpus and 60 more occur fewer than five times: their weights come from
+  published word lists, not from our data.
+
+## Status
+
+Early version. Working: a 292-marker dictionary with evidence grades, matching with word forms, whole-text detectors
+(rhythm, structure, repetition, vocabulary richness, specificity, technical traces, human counter-signals, optional
+spaCy grammar) with thresholds fitted on the corpus ([docs/detectors.md](docs/detectors.md)), text modes, HTML report,
+`--fix`, `--anti-prompt`, folder check, `diff`.
+Optional: `--classifier` adds a ready-made AI-text classifier's estimate next to the score (extra `clichefix[classifier]`
+and a model on disk; not part of the score). Output format: [docs/json-output.md](docs/json-output.md). Perplexity:
+measuring tool only (no signal, see docs/detectors.md).
+
+## CI and pre-commit
+
+    # .github/workflows/prose.yml
+    - uses: actions/checkout@v4
+    - uses: <owner>/clichefix@v0      # not published yet; replace with the repository path
+      with: {paths: "docs README.md", fail-above: 60, check-pr-body: true}
+
+For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files).
+
+## Layout
+
+See [docs/architecture.md](docs/architecture.md). Marker format: [docs/marker-schema.md](docs/marker-schema.md).
+Evidence behind the dictionary: [docs/evidence-base.md](docs/evidence-base.md).

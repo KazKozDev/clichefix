@@ -1,0 +1,79 @@
+# Default explanations per family. A marker may override them.
+ai-vocab-verbs:
+  explanation_en: 'Verb from the LLM vocabulary: used far more than in human writing.'
+ai-vocab-nouns:
+  explanation_en: 'Noun from the LLM vocabulary: abstract metaphor instead of specifics.'
+ai-vocab-adjectives:
+  explanation_en: 'Adjective from the LLM vocabulary: inflated or empty evaluation.'
+ai-vocab-adverbs:
+  explanation_en: Adverb or connector from the LLM vocabulary; weak alone, density matters.
+chat-openers:
+  explanation_en: Automatic agreement before the answer; almost never human.
+empty-openers:
+  explanation_en: Empty opener that says nothing.
+signposting:
+  explanation_en: Stock signposting before a plain fact.
+faux-casual:
+  explanation_en: 'Faux-casual voice: imitation of a human tone that became a template.'
+inflated-significance:
+  explanation_en: 'Inflated significance and legacy: a leading content tell.'
+superficial-analysis:
+  explanation_en: 'Superficial analysis: trailing participle phrase instead of a point.'
+vague-connection:
+  explanation_en: Vague 'connection' wording instead of a direct statement.
+vague-attribution:
+  explanation_en: Vague appeal to authority with no concrete source.
+challenges-formula:
+  explanation_en: Formulaic 'challenges and outlook' pattern.
+notability-emphasis:
+  explanation_en: Emphasis on media mentions and online presence instead of facts.
+negative-parallelism:
+  explanation_en: Negative parallelism ('not X but Y'). Weaker than assumed (~3x).
+drama-devices:
+  explanation_en: 'Artificial drama: question-answer and punchy one-liners.'
+closing-summary:
+  explanation_en: Obligatory closing summary.
+chat-leftovers:
+  explanation_en: Chat leftover pasted into the text.
+sycophancy:
+  explanation_en: Flattery and praise of the question; a product of preference tuning.
+audience-sweep:
+  explanation_en: Attempt to address the whole audience at once.
+scripted-empathy:
+  explanation_en: Scripted empathy.
+motivational:
+  explanation_en: Default motivational sign-off.
+source-availability-hedge:
+  explanation_en: Source-availability disclaimer; a leading 2026 tell (Wikipedia).
+didactic-caveat:
+  explanation_en: Didactic caveat or 'consult a professional' advice.
+marketing-cliche:
+  explanation_en: Marketing cliché from press-release writing.
+promotional-style:
+  explanation_en: Promotional and travel-guide style (typical of earlier models).
+pangram-phrases:
+  explanation_en: Phrase from Pangram's list of frequent AI phrases (vendor data, no counts).
+copula-avoidance:
+  explanation_en: 'Avoidance of plain ''is/has'': ''serves as'', ''boasts'', ''features''.'
+non-commitment:
+  explanation_en: 'Refusal to take a position: ''it depends on your needs''.'
+hype:
+  explanation_en: Inflated hype and promises of revolution.
+structural-blocks:
+  explanation_en: Stock block or section that models add by default.
+markdown:
+  explanation_en: Markdown leftovers; fine in a .md file, suspicious in an email or post.
+emoji-symbols:
+  explanation_en: Specific symbols AI uses more than people (not emoji in general).
+typography:
+  explanation_en: 'Typographic tells: em dash, curly quotes. Depend on model and date.'
+technical-traces:
+  explanation_en: Technical trace of copying out of a chat UI.
+placeholders:
+  explanation_en: Unfilled template placeholder.
+fiction-cliches:
+  explanation_en: Stock line of LLM fiction (from memory, not measured).
+fiction-names:
+  explanation_en: Default character name; not corpus-verified.
+fiction-imagery:
+  explanation_en: Stock sensory detail.

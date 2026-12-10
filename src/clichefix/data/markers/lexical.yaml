@@ -1,0 +1,849 @@
+# Evidence grades: A measured (Kobak, Reinhart), B vendor data (Pangram), C editor consensus (Wikipedia), D from memory.
+# Left out on purpose: words too common to mean anything alone (within, across, particularly, potential,
+# findings, insights, exhibited, key, challenge, steady, practical, matters) and words that are normal technical
+# vocabulary (highlight, ecosystem). See docs/dictionary-notes.md.
+category: lexical
+markers:
+- id: lex-delve
+  family: ai-vocab-verbs
+  kind: word
+  pattern: delve
+  weight: 3
+  evidence: A
+  era:
+  - gpt4
+  suggestion: look at
+  added: '2026-12-10'
+- id: lex-underscore
+  family: ai-vocab-verbs
+  kind: word
+  pattern: underscore
+  weight: 3
+  evidence: A
+  era:
+  - gpt4
+  - gpt4o
+  suggestion: show
+  added: '2026-12-10'
+- id: lex-showcase
+  family: ai-vocab-verbs
+  kind: word
+  pattern: showcase
+  weight: 2
+  evidence: A
+  era:
+  - gpt4o
+  - gpt5
+  suggestion: show
+  added: '2026-12-10'
+- id: lex-foster
+  family: ai-vocab-verbs
+  kind: word
+  pattern: foster
+  weight: 2
+  evidence: C
+  era:
+  - gpt4o
+  - gpt6
+  suggestion: encourage
+  added: '2026-12-10'
+- id: lex-bolster
+  family: ai-vocab-verbs
+  kind: word
+  pattern: bolster
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  - gpt4o
+  suggestion: strengthen
+  added: '2026-12-10'
+- id: lex-emphasize
+  family: ai-vocab-verbs
+  kind: word
+  pattern: emphasize
+  weight: 1
+  evidence: C
+  era:
+  - gpt4
+  - gpt4o
+  - gpt5
+  suggestion: stress
+  added: '2026-12-10'
+- id: lex-enhance
+  family: ai-vocab-verbs
+  kind: word
+  pattern: enhance
+  weight: 1
+  evidence: C
+  era:
+  - gpt4o
+  - gpt5
+  suggestion: improve
+  added: '2026-12-10'
+- id: lex-garner
+  family: ai-vocab-verbs
+  kind: word
+  pattern: garner
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  suggestion: get
+  added: '2026-12-10'
+- id: lex-boast
+  family: ai-vocab-verbs
+  kind: word
+  pattern: boast
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  suggestion: have
+  added: '2026-12-10'
+- id: lex-leverage
+  family: ai-vocab-verbs
+  kind: word
+  pattern: leverage
+  weight: 2
+  evidence: D
+  suggestion: use
+  added: '2026-12-10'
+- id: lex-harness
+  family: ai-vocab-verbs
+  kind: word
+  pattern: harness
+  weight: 2
+  evidence: D
+  suggestion: use
+  added: '2026-12-10'
+- id: lex-navigate
+  family: ai-vocab-verbs
+  kind: word
+  pattern: navigate
+  weight: 1
+  evidence: D
+  suggestion: handle, work through
+  added: '2026-12-10'
+- id: lex-embark
+  family: ai-vocab-verbs
+  kind: word
+  pattern: embark
+  weight: 2
+  evidence: D
+  suggestion: begin
+  added: '2026-12-10'
+- id: lex-unlock
+  family: ai-vocab-verbs
+  kind: word
+  pattern: unlock
+  weight: 2
+  evidence: D
+  suggestion: open up, make possible
+  added: '2026-12-10'
+- id: lex-unleash
+  family: ai-vocab-verbs
+  kind: word
+  pattern: unleash
+  weight: 2
+  evidence: D
+  suggestion: release, start
+  added: '2026-12-10'
+- id: lex-elevate
+  family: ai-vocab-verbs
+  kind: word
+  pattern: elevate
+  weight: 2
+  evidence: D
+  suggestion: improve
+  added: '2026-12-10'
+- id: lex-streamline
+  family: ai-vocab-verbs
+  kind: word
+  pattern: streamline
+  weight: 2
+  evidence: D
+  suggestion: simplify
+  added: '2026-12-10'
+- id: lex-empower
+  family: ai-vocab-verbs
+  kind: word
+  pattern: empower
+  weight: 2
+  evidence: D
+  suggestion: let, help
+  added: '2026-12-10'
+- id: lex-resonate
+  family: ai-vocab-verbs
+  kind: word
+  pattern: resonate
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) say who agrees and why
+  added: '2026-12-10'
+- id: lex-revolutionize
+  family: ai-vocab-verbs
+  kind: word
+  pattern: revolutionize
+  weight: 2
+  evidence: B
+  suggestion: change
+  added: '2026-12-10'
+- id: lex-unravel
+  family: ai-vocab-verbs
+  kind: word
+  pattern: unravel
+  weight: 2
+  evidence: B
+  suggestion: untangle, explain
+  added: '2026-12-10'
+- id: lex-intertwine
+  family: ai-vocab-verbs
+  kind: word
+  pattern: intertwine
+  weight: 2
+  evidence: B
+  suggestion: connect, overlap
+  added: '2026-12-10'
+- id: lex-weave
+  family: ai-vocab-verbs
+  kind: word
+  pattern: weave
+  weight: 1
+  evidence: B
+  suggestion: combine
+  added: '2026-12-10'
+- id: lex-grapple
+  family: ai-vocab-verbs
+  kind: word
+  pattern: grapple
+  weight: 2
+  evidence: D
+  suggestion: struggle, deal with
+  added: '2026-12-10'
+- id: lex-prioritize
+  family: ai-vocab-verbs
+  kind: word
+  pattern: prioritize
+  weight: 2
+  evidence: C
+  era:
+  - gpt6
+  suggestion: put first
+  added: '2026-12-10'
+- id: lex-align-with
+  family: ai-vocab-verbs
+  kind: regex
+  pattern: \balign(?:s|ed|ing)? with\b
+  weight: 2
+  evidence: C
+  era:
+  - gpt4o
+  example: aligns with your goals
+  suggestion: fits
+  added: '2026-12-10'
+- id: lex-shed-light-on
+  family: ai-vocab-verbs
+  kind: regex
+  pattern: \bshed(?:s|ding)? light on\b
+  weight: 2
+  evidence: B
+  example: shed light on the issue
+  suggestion: explain
+  added: '2026-12-10'
+- id: lex-pave-the-way
+  family: ai-vocab-verbs
+  kind: regex
+  pattern: \bpav(?:e|es|ed|ing) the way\b
+  weight: 2
+  evidence: B
+  example: paving the way for
+  suggestion: make possible, lead to
+  added: '2026-12-10'
+- id: lex-tapestry
+  family: ai-vocab-nouns
+  kind: word
+  pattern: tapestry
+  weight: 4
+  evidence: A
+  era:
+  - gpt4
+  suggestion: mix, combination
+  added: '2026-12-10'
+- id: lex-testament
+  family: ai-vocab-nouns
+  kind: word
+  pattern: testament
+  weight: 3
+  evidence: C
+  era:
+  - gpt4
+  suggestion: proof, evidence
+  added: '2026-12-10'
+- id: lex-realm
+  family: ai-vocab-nouns
+  kind: word
+  pattern: realm
+  weight: 2
+  evidence: B
+  suggestion: area, field
+  added: '2026-12-10'
+- id: lex-landscape
+  family: ai-vocab-nouns
+  kind: word
+  pattern: landscape
+  weight: 1
+  evidence: C
+  era:
+  - gpt4
+  suggestion: field, market, situation
+  added: '2026-12-10'
+- id: lex-journey
+  family: ai-vocab-nouns
+  kind: word
+  pattern: journey
+  weight: 1
+  evidence: B
+  suggestion: process, path, trip
+  added: '2026-12-10'
+- id: lex-interplay
+  family: ai-vocab-nouns
+  kind: word
+  pattern: interplay
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  suggestion: relationship, interaction
+  added: '2026-12-10'
+- id: lex-intricacy
+  family: ai-vocab-nouns
+  kind: word
+  pattern: intricacy
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  suggestion: complexity, detail
+  added: '2026-12-10'
+- id: lex-symphony
+  family: ai-vocab-nouns
+  kind: word
+  pattern: symphony
+  weight: 2
+  evidence: B
+  suggestion: mix, blend
+  added: '2026-12-10'
+- id: lex-beacon
+  family: ai-vocab-nouns
+  kind: word
+  pattern: beacon
+  weight: 2
+  evidence: D
+  suggestion: example, guide
+  added: '2026-12-10'
+- id: lex-labyrinth
+  family: ai-vocab-nouns
+  kind: word
+  pattern: labyrinth
+  weight: 2
+  evidence: D
+  suggestion: maze, tangle
+  added: '2026-12-10'
+- id: lex-synergy
+  family: ai-vocab-nouns
+  kind: word
+  pattern: synergy
+  weight: 2
+  evidence: D
+  suggestion: cooperation, combined effect
+  added: '2026-12-10'
+- id: lex-paradigm
+  family: ai-vocab-nouns
+  kind: word
+  pattern: paradigm
+  weight: 1
+  evidence: D
+  suggestion: model, approach
+  added: '2026-12-10'
+- id: lex-myriad
+  family: ai-vocab-nouns
+  kind: word
+  pattern: myriad
+  weight: 2
+  evidence: D
+  suggestion: many
+  added: '2026-12-10'
+- id: lex-plethora
+  family: ai-vocab-nouns
+  kind: word
+  pattern: plethora
+  weight: 2
+  evidence: D
+  suggestion: many
+  added: '2026-12-10'
+- id: lex-camaraderie
+  family: ai-vocab-nouns
+  kind: word
+  pattern: camaraderie
+  weight: 2
+  evidence: A
+  suggestion: friendship, teamwork
+  added: '2026-12-10'
+- id: lex-transcendence
+  family: ai-vocab-nouns
+  kind: word
+  pattern: transcendence
+  weight: 2
+  evidence: B
+  suggestion: (rephrase) say what is actually exceeded
+  added: '2026-12-10'
+- id: lex-nuance
+  family: ai-vocab-nouns
+  kind: word
+  pattern: nuance
+  weight: 1
+  evidence: B
+  suggestion: detail, shade of meaning
+  added: '2026-12-10'
+- id: lex-game-changer
+  family: ai-vocab-nouns
+  kind: phrase
+  pattern: game-changer
+  weight: 2
+  evidence: D
+  example: game-changer
+  suggestion: big change (name the change)
+  added: '2026-12-10'
+- id: lex-deep-dive
+  family: ai-vocab-nouns
+  kind: phrase
+  pattern: deep dive
+  weight: 2
+  evidence: C
+  example: deep dive
+  suggestion: close look, detailed look
+  added: '2026-12-10'
+- id: lex-pivotal
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: pivotal
+  weight: 2
+  evidence: A
+  era:
+  - gpt4
+  - gpt4o
+  suggestion: important
+  added: '2026-12-10'
+- id: lex-crucial
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: crucial
+  weight: 1
+  evidence: A
+  era:
+  - gpt4
+  - gpt4o
+  suggestion: important, needed
+  added: '2026-12-10'
+- id: lex-vital
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: vital
+  weight: 1
+  evidence: D
+  suggestion: important, essential
+  added: '2026-12-10'
+- id: lex-paramount
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: paramount
+  weight: 2
+  evidence: D
+  suggestion: most important
+  added: '2026-12-10'
+- id: lex-intricate
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: intricate
+  weight: 3
+  evidence: A
+  era:
+  - gpt4
+  suggestion: complex, detailed
+  added: '2026-12-10'
+- id: lex-nuanced
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: nuanced
+  weight: 1
+  evidence: B
+  suggestion: subtle, detailed
+  added: '2026-12-10'
+- id: lex-multifaceted
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: multifaceted
+  weight: 2
+  evidence: C
+  era:
+  - gpt6
+  suggestion: complex, varied
+  added: '2026-12-10'
+- id: lex-comprehensive
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: comprehensive
+  weight: 1
+  evidence: A
+  suggestion: full, complete
+  added: '2026-12-10'
+- id: lex-robust
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: robust
+  weight: 1
+  evidence: C
+  suggestion: strong, reliable
+  added: '2026-12-10'
+- id: lex-seamless
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: seamless
+  weight: 2
+  evidence: B
+  suggestion: smooth, easy
+  added: '2026-12-10'
+- id: lex-vibrant
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: vibrant
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  - gpt4o
+  suggestion: lively, bright
+  added: '2026-12-10'
+- id: lex-bustling
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: bustling
+  weight: 1
+  evidence: D
+  suggestion: busy
+  added: '2026-12-10'
+- id: lex-meticulous
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: meticulous
+  weight: 3
+  evidence: A
+  era:
+  - gpt4
+  suggestion: careful
+  added: '2026-12-10'
+- id: lex-enduring
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: enduring
+  weight: 1
+  evidence: C
+  era:
+  - gpt4
+  - gpt4o
+  suggestion: lasting
+  added: '2026-12-10'
+- id: lex-valuable
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: valuable
+  weight: 1
+  evidence: C
+  era:
+  - gpt4
+  suggestion: useful
+  added: '2026-12-10'
+- id: lex-innovative
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: innovative
+  weight: 1
+  evidence: B
+  suggestion: new (name what is new)
+  added: '2026-12-10'
+- id: lex-invaluable
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: invaluable
+  weight: 2
+  evidence: B
+  suggestion: very useful
+  added: '2026-12-10'
+- id: lex-whimsical
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: whimsical
+  weight: 2
+  evidence: B
+  suggestion: playful, odd
+  added: '2026-12-10'
+- id: lex-transformative
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: transformative
+  weight: 2
+  evidence: D
+  suggestion: big, major (name the change)
+  added: '2026-12-10'
+- id: lex-profound
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: profound
+  weight: 2
+  evidence: D
+  suggestion: deep, major
+  added: '2026-12-10'
+- id: lex-unparalleled
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: unparalleled
+  weight: 2
+  evidence: D
+  suggestion: '(rephrase) give the comparison: the fastest in the test'
+  added: '2026-12-10'
+- id: lex-groundbreaking
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: groundbreaking
+  weight: 2
+  evidence: C
+  suggestion: new, first (name what is first)
+  added: '2026-12-10'
+- id: lex-captivating
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: captivating
+  weight: 2
+  evidence: D
+  suggestion: interesting, gripping
+  added: '2026-12-10'
+- id: lex-enchanting
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: enchanting
+  weight: 2
+  evidence: D
+  suggestion: charming
+  added: '2026-12-10'
+- id: lex-commendable
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: commendable
+  weight: 2
+  evidence: D
+  suggestion: good, praiseworthy
+  added: '2026-12-10'
+- id: lex-noteworthy
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: noteworthy
+  weight: 1
+  evidence: D
+  suggestion: notable, worth noting
+  added: '2026-12-10'
+- id: lex-intriguing
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: intriguing
+  weight: 1
+  evidence: D
+  suggestion: interesting
+  added: '2026-12-10'
+- id: lex-renowned
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: renowned
+  weight: 1
+  evidence: C
+  suggestion: well known
+  added: '2026-12-10'
+- id: lex-palpable
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: palpable
+  weight: 2
+  evidence: A
+  suggestion: clear, obvious
+  added: '2026-12-10'
+- id: lex-unspoken
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: unspoken
+  weight: 1
+  evidence: D
+  suggestion: unstated, silent
+  added: '2026-12-10'
+- id: lex-dependable
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: dependable
+  weight: 1
+  evidence: C
+  era:
+  - gpt6
+  suggestion: reliable
+  added: '2026-12-10'
+- id: lex-universally
+  family: ai-vocab-adjectives
+  kind: word
+  pattern: universally
+  weight: 1
+  evidence: C
+  era:
+  - gpt6
+  suggestion: everywhere, by everyone
+  added: '2026-12-10'
+- id: lex-cutting-edge
+  family: ai-vocab-adjectives
+  kind: phrase
+  pattern: cutting-edge
+  weight: 2
+  evidence: D
+  example: cutting-edge
+  suggestion: modern, latest
+  added: '2026-12-10'
+- id: lex-ever-evolving
+  family: ai-vocab-adjectives
+  kind: phrase
+  pattern: ever-evolving
+  weight: 2
+  evidence: D
+  example: ever-evolving
+  suggestion: changing
+  added: '2026-12-10'
+- id: lex-ever-changing
+  family: ai-vocab-adjectives
+  kind: phrase
+  pattern: ever-changing
+  weight: 1
+  evidence: D
+  example: ever-changing
+  suggestion: changing
+  added: '2026-12-10'
+- id: lex-fast-paced
+  family: ai-vocab-adjectives
+  kind: phrase
+  pattern: fast-paced
+  weight: 1
+  evidence: D
+  example: fast-paced
+  suggestion: busy, fast
+  added: '2026-12-10'
+- id: lex-notably
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: notably
+  weight: 1
+  evidence: A
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: lex-moreover
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: moreover
+  weight: 1
+  evidence: B
+  suggestion: also, and
+  added: '2026-12-10'
+- id: lex-furthermore
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: furthermore
+  weight: 1
+  evidence: D
+  suggestion: also, and
+  added: '2026-12-10'
+- id: lex-importantly
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: importantly
+  weight: 1
+  evidence: D
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: lex-crucially
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: crucially
+  weight: 1
+  evidence: D
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: lex-ultimately
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: ultimately
+  weight: 1
+  evidence: D
+  suggestion: in the end, or delete
+  added: '2026-12-10'
+- id: lex-essentially
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: essentially
+  weight: 1
+  evidence: D
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: lex-fundamentally
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: fundamentally
+  weight: 1
+  evidence: D
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: lex-effortlessly
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: effortlessly
+  weight: 1
+  evidence: D
+  suggestion: easily
+  added: '2026-12-10'
+- id: lex-arguably
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: arguably
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) state the claim and the evidence, or say it is your view
+  added: '2026-12-10'
+- id: lex-tirelessly
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: tirelessly
+  weight: 2
+  evidence: B
+  suggestion: hard, steadily
+  added: '2026-12-10'
+- id: lex-vividly
+  family: ai-vocab-adverbs
+  kind: word
+  pattern: vividly
+  weight: 1
+  evidence: B
+  suggestion: clearly
+  added: '2026-12-10'
+- id: lex-additionally-initial
+  family: ai-vocab-adverbs
+  kind: regex
+  pattern: (?:(?<=[.!?] )|^)additionally\b
+  weight: 1
+  evidence: A
+  era:
+  - gpt4
+  example: It works. Additionally, it scales.
+  suggestion: also, and
+  added: '2026-12-10'

@@ -1,0 +1,7 @@
+- id: clichefix
+  name: clichefix
+  description: Check prose files for LLM-style clichés
+  entry: clichefix check --fail-above 60
+  language: python
+  types: [text]
+  files: \.(md|txt|rst)$

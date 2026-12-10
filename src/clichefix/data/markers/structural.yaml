@@ -1,0 +1,86 @@
+category: structural
+markers:
+- id: str-key-takeaways
+  family: structural-blocks
+  kind: regex
+  pattern: ^\s*#*\s*\**(?:key takeaways|tl;dr|why it matters|final thoughts)\**\s*:?\s*$
+  weight: 3
+  evidence: D
+  example: Key takeaways
+  suggestion: (rephrase) cut the summary block if it only repeats the text
+  added: '2026-12-10'
+- id: str-stock-headings
+  family: structural-blocks
+  kind: regex
+  pattern: ^\s*#*\s*\**(?:awards and recognition|challenges and legacy|future outlook|looking ahead)\**\s*$
+  weight: 2
+  evidence: C
+  example: '## Future Outlook'
+  suggestion: (rephrase) use a heading that names the actual content
+  explanation_en: Stock encyclopedic section; 'Awards and recognition' is nearly universal in AI articles.
+  added: '2026-12-10'
+- id: str-disclaimer-line
+  family: structural-blocks
+  kind: regex
+  pattern: '^\s*(?:disclaimer|note to reader):'
+  weight: 2
+  evidence: D
+  example: 'Disclaimer: results may vary.'
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: str-option-n
+  family: structural-blocks
+  kind: regex
+  pattern: ^\s*option \d+\s*\((?:formal|casual|short|long)[^)]*\)
+  weight: 3
+  evidence: D
+  example: 'Option 1 (Formal):'
+  suggestion: (delete) choose one version; leftover from a chat
+  added: '2026-12-10'
+- id: str-conclusion-heading
+  family: structural-blocks
+  kind: regex
+  pattern: ^\s*#*\s*\**(?:conclusion|in conclusion|in summary|summary)\**\s*:?\s*$
+  weight: 1
+  evidence: D
+  example: '## Conclusion'
+  suggestion: (delete) drop the heading in a short text; end on the last real point
+  explanation_en: A summing-up heading in a short text; models add it by default (people use it in scientific
+    papers).
+  added: '2026-12-10'
+- id: str-bottom-line-label
+  family: structural-blocks
+  kind: regex
+  pattern: '^\s*#*\s*\**(?:the )?(?:bottom line|big picture|takeaway|verdict)\**\s*:'
+  weight: 2
+  evidence: D
+  example: '**The bottom line:** buy it.'
+  suggestion: (rephrase) state the conclusion as a normal sentence
+  added: '2026-12-10'
+- id: str-closing-remember
+  family: structural-blocks
+  kind: regex
+  pattern: ^\s*remember,\s
+  weight: 1
+  evidence: D
+  example: Remember, consistency is key.
+  suggestion: (rephrase) cut the closing advice or fold it into the body
+  added: '2026-12-10'
+- id: str-serves-as
+  family: copula-avoidance
+  kind: regex
+  pattern: \b(?:serves|stands|functions|operates) as\b
+  weight: 2
+  evidence: C
+  example: serves as a hub
+  suggestion: is
+  added: '2026-12-10'
+- id: str-refers-to-lead
+  family: copula-avoidance
+  kind: regex
+  pattern: ^[A-Z][^.\n]{2,60} refers to\b
+  weight: 1
+  evidence: C
+  example: Python refers to a language.
+  suggestion: '(rephrase) use is: Python is a language.'
+  added: '2026-12-10'

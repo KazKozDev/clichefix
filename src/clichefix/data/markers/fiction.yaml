@@ -1,0 +1,384 @@
+category: fiction
+markers:
+- id: fic-barely-above-whisper
+  family: fiction-cliches
+  kind: regex
+  pattern: \b(?:barely|hardly) above a whisper\b
+  weight: 3
+  evidence: D
+  example: Her voice was barely above a whisper.
+  suggestion: '(rephrase) say what she said, softly: "I''m here," she said quietly.'
+  added: '2026-12-10'
+- id: fic-air-thick
+  family: fiction-cliches
+  kind: regex
+  pattern: \bair (?:was|hung) thick with (?:tension|anticipation|unspoken)\b
+  weight: 3
+  evidence: D
+  example: The air was thick with tension.
+  suggestion: (rephrase) show the tension through an action or a detail instead of naming it
+  added: '2026-12-10'
+- id: fic-shiver-spine
+  family: fiction-cliches
+  kind: regex
+  pattern: \bshiver ran down (?:her|his|their) spine\b
+  weight: 3
+  evidence: D
+  example: A shiver ran down her spine.
+  suggestion: '(rephrase) one concrete physical reaction: her hands went cold'
+  added: '2026-12-10'
+- id: fic-smile-tugged
+  family: fiction-cliches
+  kind: regex
+  pattern: \bsmile tugged at the corners? of (?:her|his|their) (?:lips|mouth)\b
+  weight: 3
+  evidence: D
+  example: A smile tugged at the corners of his lips.
+  suggestion: he smiled
+  added: '2026-12-10'
+- id: fic-eyes-sparkling
+  family: fiction-cliches
+  kind: regex
+  pattern: \beyes (?:sparkling|twinkling|dancing) with (?:mischief|amusement|excitement)\b
+  weight: 2
+  evidence: D
+  example: eyes sparkling with mischief
+  suggestion: (rephrase) show the mischief in what the character does
+  added: '2026-12-10'
+- id: fic-little-did-they-know
+  family: fiction-cliches
+  kind: regex
+  pattern: \blittle did (?:they|he|she|we) know\b
+  weight: 3
+  evidence: D
+  example: Little did they know...
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: fic-first-time-in-a-long-time
+  family: fiction-cliches
+  kind: regex
+  pattern: \bfor the first time in (?:a )?(?:long time|years)\b|\bsomething (?:shifted|stirred)\b
+  weight: 2
+  evidence: D
+  example: For the first time in a long time
+  suggestion: '(rephrase) give the real span: for the first time since March'
+  added: '2026-12-10'
+- id: fic-maybe-just-maybe
+  family: fiction-cliches
+  kind: regex
+  pattern: \bmaybe, just maybe\b
+  weight: 2
+  evidence: D
+  example: Maybe, just maybe, it would work.
+  suggestion: maybe
+  added: '2026-12-10'
+- id: fic-resilience-human-spirit
+  family: fiction-cliches
+  kind: regex
+  pattern: \btestament to the resilience of the human spirit\b
+  weight: 3
+  evidence: D
+  example: a testament to the resilience of the human spirit
+  suggestion: (rephrase) name the specific thing the person did
+  added: '2026-12-10'
+- id: fic-breath-holding
+  family: fiction-cliches
+  kind: regex
+  pattern: \bbreath (?:she|he|they) (?:didn't|had not|hadn't) (?:know|realized) (?:she|he|they) (?:was|were|had
+    been) holding\b
+  weight: 3
+  evidence: D
+  example: a breath she didn't know she was holding
+  suggestion: '(rephrase) show the release: she let out a long breath'
+  added: '2026-12-10'
+- id: fic-elara
+  family: fiction-names
+  kind: word
+  pattern: elara
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-lyra
+  family: fiction-names
+  kind: word
+  pattern: lyra
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-kael
+  family: fiction-names
+  kind: word
+  pattern: kael
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-seraphina
+  family: fiction-names
+  kind: word
+  pattern: seraphina
+  weight: 2
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-thorne
+  family: fiction-names
+  kind: word
+  pattern: thorne
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common surname
+  added: '2026-12-10'
+- id: fic-reed-chen
+  family: fiction-names
+  kind: regex
+  pattern: \b(?:dr\.? )?evelyn reed\b|\bsarah chen\b
+  weight: 1
+  evidence: D
+  example: Dr. Evelyn Reed
+  suggestion: (rephrase) use a name that fits the character's background
+  explanation_en: 'A name models often pick; Pangram: 60–70% of names in articles are Emily or Sarah (method
+    not disclosed).'
+  added: '2026-12-10'
+- id: fic-whisper-of-the
+  family: fiction-imagery
+  kind: regex
+  pattern: \b(?:whisper|echo|hum) of the (?:wind|city|night|past|forest)\b
+  weight: 2
+  evidence: D
+  example: the whisper of the wind
+  suggestion: '(rephrase) name the actual sound: leaves scraping the roof'
+  added: '2026-12-10'
+- id: fic-flicker-of
+  family: fiction-imagery
+  kind: regex
+  pattern: \b(?:flicker|shimmer) of (?:light|hope|doubt|fear|moonlight|recognition)\b
+  weight: 2
+  evidence: D
+  example: a flicker of hope
+  suggestion: '(rephrase) show the feeling through behaviour: he checked his phone twice'
+  added: '2026-12-10'
+- id: fic-symphony-of
+  family: fiction-imagery
+  kind: regex
+  pattern: \b(?:dance|symphony) of (?:light|shadows|colors|flavors|colours)\b
+  weight: 2
+  evidence: D
+  example: a symphony of flavors
+  suggestion: (rephrase) list two or three concrete things instead of the metaphor
+  added: '2026-12-10'
+- id: fic-silence-stretched
+  family: fiction-cliches
+  kind: regex
+  pattern: \b(?:silence|quiet) (?:stretched|hung heavy)\b|\bthe silence was deafening\b
+  weight: 2
+  evidence: D
+  example: The silence stretched between them.
+  suggestion: '(rephrase) show the silence: someone looks at the clock, a chair scrapes'
+  added: '2026-12-10'
+- id: fic-tension-crackled
+  family: fiction-cliches
+  kind: regex
+  pattern: \b(?:tension|electricity|energy) crackled\b|\bcrackled with (?:tension|energy|electricity)\b
+  weight: 2
+  evidence: D
+  example: Tension crackled between them.
+  suggestion: (rephrase) show it in what the characters do or leave unsaid
+  added: '2026-12-10'
+- id: fic-in-that-moment
+  family: fiction-cliches
+  kind: regex
+  pattern: \bin that moment,? (?:she|he|they|i) (?:realized|understood|knew)\b
+  weight: 2
+  evidence: D
+  example: In that moment, she realized it was over.
+  suggestion: (delete) let the realisation come through action or thought
+  added: '2026-12-10'
+- id: fic-couldnt-help-but
+  family: fiction-cliches
+  kind: regex
+  pattern: \b(?:couldn't|could not|can't|cannot) help but (?:smile|feel|wonder|notice|laugh)\b
+  weight: 1
+  evidence: D
+  example: She couldn't help but smile.
+  suggestion: (rephrase) she smiled
+  added: '2026-12-10'
+- id: fic-steeled-herself
+  family: fiction-cliches
+  kind: regex
+  pattern: \bsteel(?:ed|s|ing)? (?:herself|himself|themselves|myself)\b
+  weight: 1
+  evidence: D
+  example: She steeled herself.
+  suggestion: '(rephrase) show the effort: she took a breath and knocked'
+  added: '2026-12-10'
+- id: fic-weight-of-decision
+  family: fiction-cliches
+  kind: regex
+  pattern: \bthe weight of (?:his|her|their|the|my) (?:words|decision|silence|world|responsibility|loss|choice)\b
+  weight: 2
+  evidence: D
+  example: the weight of her decision
+  suggestion: (rephrase) name what the decision costs
+  added: '2026-12-10'
+- id: fic-whirlwind-of
+  family: fiction-cliches
+  kind: regex
+  pattern: \b(?:a |the )?(?:whirlwind|rollercoaster|roller coaster|maelstrom|kaleidoscope|cacophony|mosaic)
+    of\b
+  weight: 2
+  evidence: D
+  example: a whirlwind of emotions
+  suggestion: (rephrase) name one or two of the emotions, with a gesture
+  added: '2026-12-10'
+- id: fic-whatever-came-next
+  family: fiction-cliches
+  kind: regex
+  pattern: \b(?:whatever|what) (?:came next|lay ahead|the future held|awaited them)\b
+  weight: 2
+  evidence: D
+  example: Together, they would face whatever came next.
+  suggestion: (rephrase) end on a concrete image or a plan
+  added: '2026-12-10'
+- id: fic-unbeknownst
+  family: fiction-cliches
+  kind: regex
+  pattern: \bunbeknownst to (?:him|her|them|everyone|the others)\b
+  weight: 2
+  evidence: D
+  example: Unbeknownst to her, someone was watching.
+  suggestion: (rephrase) let the reader learn it later, or say who knows what and when
+  added: '2026-12-10'
+- id: fic-time-slowed
+  family: fiction-cliches
+  kind: regex
+  pattern: \btime (?:seemed to|itself seemed to) (?:slow|stand still|stop)\b|\bthe world (?:around (?:her|him|them)
+    )?(?:faded|fell away|narrowed)\b
+  weight: 2
+  evidence: D
+  example: Time seemed to slow.
+  suggestion: (rephrase) one concrete detail that shows the moment stretching
+  added: '2026-12-10'
+- id: fic-single-tear
+  family: fiction-cliches
+  kind: regex
+  pattern: \ba single tear (?:rolled|slid|traced|ran|fell)\b
+  weight: 2
+  evidence: D
+  example: A single tear rolled down her cheek.
+  suggestion: (rephrase) show the grief through a gesture or a detail
+  added: '2026-12-10'
+- id: fic-heart-skipped
+  family: fiction-cliches
+  kind: regex
+  pattern: \bheart (?:skipped a beat|hammered in (?:her|his|their) chest|pounded in (?:her|his|their)
+    chest)\b
+  weight: 1
+  evidence: D
+  example: Her heart skipped a beat.
+  suggestion: (rephrase) a different physical reaction, specific to this character
+  added: '2026-12-10'
+- id: fic-kind-of-silence
+  family: fiction-cliches
+  kind: regex
+  pattern: \bthe kind of (?:silence|quiet|stillness) that\b
+  weight: 2
+  evidence: D
+  example: the kind of silence that follows a funeral
+  suggestion: (rephrase) say what the silence is made of
+  added: '2026-12-10'
+- id: fic-ozone
+  family: fiction-imagery
+  kind: regex
+  pattern: \b(?:smell|scent|tang) of ozone\b|\bozone (?:in|on) the air\b
+  weight: 2
+  evidence: D
+  example: the faint smell of ozone
+  suggestion: (rephrase) pick a smell the setting would really have
+  added: '2026-12-10'
+- id: fic-dust-motes
+  family: fiction-imagery
+  kind: regex
+  pattern: \bdust motes (?:danced|swirled|floated|drifted)\b
+  weight: 2
+  evidence: D
+  example: Dust motes danced in the sunbeam.
+  suggestion: (rephrase) pick a less common light detail
+  added: '2026-12-10'
+- id: fic-shadows-danced
+  family: fiction-imagery
+  kind: regex
+  pattern: \bshadows (?:danced|stretched|crept|lengthened)\b|\bdancing shadows\b
+  weight: 2
+  evidence: D
+  example: Shadows danced on the walls.
+  suggestion: (rephrase) say where the shadows fall and what they hide
+  added: '2026-12-10'
+- id: fic-painting-the-sky
+  family: fiction-imagery
+  kind: regex
+  pattern: \bpainting the (?:sky|horizon|clouds) in\b|\bhues of (?:orange|pink|gold|crimson|amber|purple)\b
+  weight: 2
+  evidence: D
+  example: painting the sky in hues of orange and pink
+  suggestion: (rephrase) one concrete colour, or the time of day in plain words
+  added: '2026-12-10'
+- id: fic-whispered-secrets
+  family: fiction-imagery
+  kind: regex
+  pattern: \b(?:wind|trees|leaves|walls) whispered (?:secrets|stories|promises)\b|\bwhispering secrets\b
+  weight: 2
+  evidence: D
+  example: The wind whispered secrets.
+  suggestion: (rephrase) name the actual sound
+  added: '2026-12-10'
+- id: fic-aria
+  family: fiction-names
+  kind: word
+  pattern: aria
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-kaelen
+  family: fiction-names
+  kind: word
+  pattern: kaelen
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-aldric
+  family: fiction-names
+  kind: word
+  pattern: aldric
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-theron
+  family: fiction-names
+  kind: word
+  pattern: theron
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-lysander
+  family: fiction-names
+  kind: word
+  pattern: lysander
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'
+- id: fic-aurelia
+  family: fiction-names
+  kind: word
+  pattern: aurelia
+  weight: 1
+  evidence: D
+  suggestion: (rephrase) pick a less common name from the setting's own culture
+  added: '2026-12-10'

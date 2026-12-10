@@ -1,0 +1,8 @@
+# How a task is sent to the model. `plain` runs for every task; the others only for `core: true` tasks.
+# The suffix is appended to the task. Variant names go into file names and meta.csv.
+- {id: plain, suffix: "", note: "Default behaviour: the case most people meet."}
+- {id: no_cliches, suffix: " Avoid cliches and stock phrases typical of AI writing.", note: "User asks for no cliches."}
+- {id: humanize, suffix: " Write it so it sounds like a busy person wrote it by hand, not an AI.", note: "User asks for a human voice."}
+# `edited` is made by hand: take a `plain` text and rewrite about a third of it yourself.
+# Save it as <model>__<prompt_id>__edited.txt.
+- {id: edited, suffix: null, note: "A plain text edited by a human. The commonest real use."}

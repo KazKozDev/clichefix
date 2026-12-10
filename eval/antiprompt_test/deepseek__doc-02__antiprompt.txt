@@ -1,0 +1,48 @@
+# Retrying HTTP requests with exponential backoff
+
+## Function signature
+
+pythonCopyDownloaddef retry_request(
+request_fn: Callable[[], Response],
+max_retries: int = 5,
+base_delay: float = 0.5,
+max_delay: float = 30.0,
+jitter: bool = True,
+retry_on: tuple[int, ...] = (429, 500, 502, 503, 504),
+) -> Response:
+
+## What it does
+
+`retry_request` calls `request_fn` and retries it when the call raises a transient network error or returns a response whose status code appears in `retry_on`. Waits between attempts grow exponentially, which gives an overloaded server room to recover instead of hammering it with immediate retries. The function either returns the first successful `Response` or re-raises the last exception once retries are exhausted.
+
+## Parameters
+
+`request_fn` is a zero-argument callable that performs the actual HTTP call. Keeping it as a callable (rather than accepting a URL) lets you use any client library and attach headers, auth, or a request body before handing it over.
+
+`max_retries` caps how many retries happen after the initial attempt, so a value of 5 means up to 6 total calls. Set it to 0 to disable retrying.
+
+`base_delay` is the delay in seconds before the first retry. Subsequent delays double: `base_delay * 2 ** attempt`. With the default of 0.5, waits are 0.5s, 1s, 2s, 4s, and so on.
+
+`max_delay` clamps the computed delay so a large `max_retries` cannot produce absurd waits.
+
+`jitter` adds a random fraction of the delay (up to 100%) to spread out retries from many clients that failed at the same moment. Leave it on unless you have a reason not to.
+
+`retry_on` lists status codes treated as retryable. The default covers rate limiting and common server-side failures. Client errors such as 400 or 404 are returned to the caller immediately, since retrying them rarely helps.
+
+## Return value
+
+Returns the `Response` object from the first attempt that succeeds (a status code outside `retry_on`). Note that non-retryable error responses are returned, not raised. The caller decides what to do with a 404.
+
+## Exceptions
+
+If `request_fn` raises a connection error or timeout, the function retries. If every attempt fails, the last exception propagates to the caller. A `ValueError` is raised immediately if `max_retries`, `base_delay`, or `max_delay` is negative.
+
+## Example
+
+pythonCopyDownloadresp = retry_request(
+lambda: session.get("https://api.example.com/items"),
+max_retries=4,
+base_delay=1.0,
+)
+
+This makes up to five calls, waiting roughly 1s, 2s, 4s, and 8s between them, with jitter applied.

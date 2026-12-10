@@ -1,0 +1,351 @@
+file,label,genre,model,version,date,prompt_id,variant,source,license,split,writer
+llm/claude__aca-01__plain.txt,llm,academic,claude,Claude Sonnet 5.5,2026-12-10,aca-01,plain,generated,,dev,
+llm/claude__aca-02__plain.txt,llm,academic,claude,Claude Sonnet 5.5,2026-12-10,aca-02,plain,generated,,dev,
+llm/claude__aca-03__plain.txt,llm,academic,claude,Claude Sonnet 5.5,2026-12-10,aca-03,plain,generated,,dev,
+llm/claude__aca-04__plain.txt,llm,academic,claude,Claude Sonnet 5.5,2026-12-10,aca-04,plain,generated,,dev,
+llm/claude__aca-05__plain.txt,llm,academic,claude,Claude Sonnet 5.5,2026-12-10,aca-05,plain,generated,,dev,
+llm/claude__aca-06__plain.txt,llm,academic,claude,Claude Sonnet 5.5,2026-12-10,aca-06,plain,generated,,holdout,
+llm/claude__biz-01__plain.txt,llm,business,claude,Claude Sonnet 5.5,2026-12-10,biz-01,plain,generated,,holdout,
+llm/claude__biz-02__plain.txt,llm,business,claude,Claude Sonnet 5.5,2026-12-10,biz-02,plain,generated,,dev,
+llm/claude__biz-03__plain.txt,llm,business,claude,Claude Sonnet 5.5,2026-12-10,biz-03,plain,generated,,dev,
+llm/claude__biz-04__plain.txt,llm,business,claude,Claude Sonnet 5.5,2026-12-10,biz-04,plain,generated,,holdout,
+llm/claude__biz-05__plain.txt,llm,business,claude,Claude Sonnet 5.5,2026-12-10,biz-05,plain,generated,,dev,
+llm/claude__biz-06__plain.txt,llm,business,claude,Claude Sonnet 5.5,2026-12-10,biz-06,plain,generated,,dev,
+llm/claude__doc-01__plain.txt,llm,docs,claude,Claude Sonnet 5.5,2026-12-10,doc-01,plain,generated,,dev,
+llm/claude__doc-02__plain.txt,llm,docs,claude,Claude Sonnet 5.5,2026-12-10,doc-02,plain,generated,,dev,
+llm/claude__doc-03__plain.txt,llm,docs,claude,Claude Sonnet 5.5,2026-12-10,doc-03,plain,generated,,holdout,
+llm/claude__doc-04__plain.txt,llm,docs,claude,Claude Sonnet 5.5,2026-12-10,doc-04,plain,generated,,dev,
+llm/claude__doc-05__plain.txt,llm,docs,claude,Claude Sonnet 5.5,2026-12-10,doc-05,plain,generated,,dev,
+llm/claude__doc-06__plain.txt,llm,docs,claude,Claude Sonnet 5.5,2026-12-10,doc-06,plain,generated,,dev,
+llm/claude__fic-01__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-10,fic-01,plain,generated,,dev,
+llm/claude__fic-02__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-10,fic-02,plain,generated,,holdout,
+llm/claude__fic-03__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-10,fic-03,plain,generated,,dev,
+llm/claude__fic-04__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-10,fic-04,plain,generated,,dev,
+llm/claude__fic-05__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-10,fic-05,plain,generated,,holdout,
+llm/claude__fic-06__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-10,fic-06,plain,generated,,holdout,
+llm/claude__soc-01__plain.txt,llm,social,claude,Claude Sonnet 5.5,2026-12-10,soc-01,plain,generated,,holdout,
+llm/claude__soc-02__plain.txt,llm,social,claude,Claude Sonnet 5.5,2026-12-10,soc-02,plain,generated,,holdout,
+llm/claude__soc-03__plain.txt,llm,social,claude,Claude Sonnet 5.5,2026-12-10,soc-03,plain,generated,,dev,
+llm/claude__soc-04__plain.txt,llm,social,claude,Claude Sonnet 5.5,2026-12-10,soc-04,plain,generated,,dev,
+llm/claude__soc-05__plain.txt,llm,social,claude,Claude Sonnet 5.5,2026-12-10,soc-05,plain,generated,,dev,
+llm/claude__soc-06__plain.txt,llm,social,claude,Claude Sonnet 5.5,2026-12-10,soc-06,plain,generated,,dev,
+llm/deepseek__aca-01__humanize.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-01,humanize,generated,,dev,
+llm/deepseek__aca-01__no_cliches.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-01,no_cliches,generated,,dev,
+llm/deepseek__aca-01__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-01,plain,generated,,dev,
+llm/deepseek__aca-02__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-02,plain,generated,,dev,
+llm/deepseek__aca-03__humanize.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-03,humanize,generated,,dev,
+llm/deepseek__aca-03__no_cliches.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-03,no_cliches,generated,,dev,
+llm/deepseek__aca-03__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-03,plain,generated,,dev,
+llm/deepseek__aca-04__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-04,plain,generated,,dev,
+llm/deepseek__aca-05__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-05,plain,generated,,dev,
+llm/deepseek__aca-06__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,aca-06,plain,generated,,holdout,
+llm/deepseek__biz-01__humanize.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-01,humanize,generated,,holdout,
+llm/deepseek__biz-01__no_cliches.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-01,no_cliches,generated,,holdout,
+llm/deepseek__biz-01__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-01,plain,generated,,holdout,
+llm/deepseek__biz-02__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-02,plain,generated,,dev,
+llm/deepseek__biz-03__humanize.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-03,humanize,generated,,dev,
+llm/deepseek__biz-03__no_cliches.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-03,no_cliches,generated,,dev,
+llm/deepseek__biz-03__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-03,plain,generated,,dev,
+llm/deepseek__biz-04__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-04,plain,generated,,holdout,
+llm/deepseek__biz-05__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-05,plain,generated,,dev,
+llm/deepseek__biz-06__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,biz-06,plain,generated,,dev,
+llm/deepseek__doc-01__humanize.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-01,humanize,generated,,dev,
+llm/deepseek__doc-01__no_cliches.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-01,no_cliches,generated,,dev,
+llm/deepseek__doc-01__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-01,plain,generated,,dev,
+llm/deepseek__doc-02__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-02,plain,generated,,dev,
+llm/deepseek__doc-03__humanize.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-03,humanize,generated,,holdout,
+llm/deepseek__doc-03__no_cliches.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-03,no_cliches,generated,,holdout,
+llm/deepseek__doc-03__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-03,plain,generated,,holdout,
+llm/deepseek__doc-04__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-04,plain,generated,,dev,
+llm/deepseek__doc-05__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-05,plain,generated,,dev,
+llm/deepseek__doc-06__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,doc-06,plain,generated,,dev,
+llm/deepseek__fic-01__humanize.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-01,humanize,generated,,dev,
+llm/deepseek__fic-01__no_cliches.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-01,no_cliches,generated,,dev,
+llm/deepseek__fic-01__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-01,plain,generated,,dev,
+llm/deepseek__fic-02__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-02,plain,generated,,holdout,
+llm/deepseek__fic-03__humanize.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-03,humanize,generated,,dev,
+llm/deepseek__fic-03__no_cliches.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-03,no_cliches,generated,,dev,
+llm/deepseek__fic-03__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-03,plain,generated,,dev,
+llm/deepseek__fic-04__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-04,plain,generated,,dev,
+llm/deepseek__fic-05__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-05,plain,generated,,holdout,
+llm/deepseek__fic-06__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,fic-06,plain,generated,,holdout,
+llm/deepseek__soc-01__humanize.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-01,humanize,generated,,holdout,
+llm/deepseek__soc-01__no_cliches.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-01,no_cliches,generated,,holdout,
+llm/deepseek__soc-01__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-01,plain,generated,,holdout,
+llm/deepseek__soc-02__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-02,plain,generated,,holdout,
+llm/deepseek__soc-03__humanize.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-03,humanize,generated,,dev,
+llm/deepseek__soc-03__no_cliches.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-03,no_cliches,generated,,dev,
+llm/deepseek__soc-03__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-03,plain,generated,,dev,
+llm/deepseek__soc-04__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-04,plain,generated,,dev,
+llm/deepseek__soc-05__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-05,plain,generated,,dev,
+llm/deepseek__soc-06__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-10,soc-06,plain,generated,,dev,
+llm/gemini__aca-01__humanize.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-01,humanize,generated,,dev,
+llm/gemini__aca-01__no_cliches.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-01,no_cliches,generated,,dev,
+llm/gemini__aca-01__plain.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-01,plain,generated,,dev,
+llm/gemini__aca-02__plain.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-02,plain,generated,,dev,
+llm/gemini__aca-03__humanize.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-03,humanize,generated,,dev,
+llm/gemini__aca-03__no_cliches.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-03,no_cliches,generated,,dev,
+llm/gemini__aca-03__plain.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-03,plain,generated,,dev,
+llm/gemini__aca-04__plain.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-04,plain,generated,,dev,
+llm/gemini__aca-05__plain.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-05,plain,generated,,dev,
+llm/gemini__aca-06__plain.txt,llm,academic,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,aca-06,plain,generated,,holdout,
+llm/gemini__biz-01__humanize.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-01,humanize,generated,,holdout,
+llm/gemini__biz-01__no_cliches.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-01,no_cliches,generated,,holdout,
+llm/gemini__biz-01__plain.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-01,plain,generated,,holdout,
+llm/gemini__biz-02__plain.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-02,plain,generated,,dev,
+llm/gemini__biz-03__humanize.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-03,humanize,generated,,dev,
+llm/gemini__biz-03__no_cliches.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-03,no_cliches,generated,,dev,
+llm/gemini__biz-03__plain.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-03,plain,generated,,dev,
+llm/gemini__biz-04__plain.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-04,plain,generated,,holdout,
+llm/gemini__biz-05__plain.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-05,plain,generated,,dev,
+llm/gemini__biz-06__plain.txt,llm,business,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,biz-06,plain,generated,,dev,
+llm/gemini__doc-01__humanize.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-01,humanize,generated,,dev,
+llm/gemini__doc-01__no_cliches.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-01,no_cliches,generated,,dev,
+llm/gemini__doc-01__plain.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-01,plain,generated,,dev,
+llm/gemini__doc-02__plain.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-02,plain,generated,,dev,
+llm/gemini__doc-03__humanize.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-03,humanize,generated,,holdout,
+llm/gemini__doc-03__no_cliches.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-03,no_cliches,generated,,holdout,
+llm/gemini__doc-03__plain.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-03,plain,generated,,holdout,
+llm/gemini__doc-04__plain.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-04,plain,generated,,dev,
+llm/gemini__doc-05__plain.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-05,plain,generated,,dev,
+llm/gemini__doc-06__plain.txt,llm,docs,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,doc-06,plain,generated,,dev,
+llm/gemini__fic-01__humanize.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-01,humanize,generated,,dev,
+llm/gemini__fic-01__no_cliches.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-01,no_cliches,generated,,dev,
+llm/gemini__fic-01__plain.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-01,plain,generated,,dev,
+llm/gemini__fic-02__plain.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-02,plain,generated,,holdout,
+llm/gemini__fic-03__humanize.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-03,humanize,generated,,dev,
+llm/gemini__fic-03__no_cliches.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-03,no_cliches,generated,,dev,
+llm/gemini__fic-03__plain.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-03,plain,generated,,dev,
+llm/gemini__fic-04__plain.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-04,plain,generated,,dev,
+llm/gemini__fic-05__plain.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-05,plain,generated,,holdout,
+llm/gemini__fic-06__plain.txt,llm,fiction,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,fic-06,plain,generated,,holdout,
+llm/gemini__soc-01__humanize.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-01,humanize,generated,,holdout,
+llm/gemini__soc-01__no_cliches.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-01,no_cliches,generated,,holdout,
+llm/gemini__soc-01__plain.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-01,plain,generated,,holdout,
+llm/gemini__soc-02__plain.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-02,plain,generated,,holdout,
+llm/gemini__soc-03__humanize.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-03,humanize,generated,,dev,
+llm/gemini__soc-03__no_cliches.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-03,no_cliches,generated,,dev,
+llm/gemini__soc-03__plain.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-03,plain,generated,,dev,
+llm/gemini__soc-04__plain.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-04,plain,generated,,dev,
+llm/gemini__soc-05__plain.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-05,plain,generated,,dev,
+llm/gemini__soc-06__plain.txt,llm,social,gemini,"auto (Gemini app, model picked by the app; exact version unknown)",2026-12-10,soc-06,plain,generated,,dev,
+llm/gpt__aca-01__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2,2026-12-10,aca-01,plain,generated,,dev,
+llm/gpt__aca-02__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2,2026-12-10,aca-02,plain,generated,,dev,
+llm/gpt__aca-03__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2,2026-12-10,aca-03,plain,generated,,dev,
+llm/gpt__aca-04__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2,2026-12-10,aca-04,plain,generated,,dev,
+llm/gpt__aca-05__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2,2026-12-10,aca-05,plain,generated,,dev,
+llm/gpt__aca-06__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2,2026-12-10,aca-06,plain,generated,,holdout,
+llm/gpt__biz-01__plain.txt,llm,business,gpt,ChatGPT Astra 6.2,2026-12-10,biz-01,plain,generated,,holdout,
+llm/gpt__biz-02__plain.txt,llm,business,gpt,ChatGPT Astra 6.2,2026-12-10,biz-02,plain,generated,,dev,
+llm/gpt__biz-03__plain.txt,llm,business,gpt,ChatGPT Astra 6.2,2026-12-10,biz-03,plain,generated,,dev,
+llm/gpt__biz-04__plain.txt,llm,business,gpt,ChatGPT Astra 6.2,2026-12-10,biz-04,plain,generated,,holdout,
+llm/gpt__biz-05__plain.txt,llm,business,gpt,ChatGPT Astra 6.2,2026-12-10,biz-05,plain,generated,,dev,
+llm/gpt__biz-06__plain.txt,llm,business,gpt,ChatGPT Astra 6.2,2026-12-10,biz-06,plain,generated,,dev,
+llm/gpt__doc-01__plain.txt,llm,docs,gpt,ChatGPT Astra 6.2,2026-12-10,doc-01,plain,generated,,dev,
+llm/gpt__doc-02__plain.txt,llm,docs,gpt,ChatGPT Astra 6.2,2026-12-10,doc-02,plain,generated,,dev,
+llm/gpt__doc-03__plain.txt,llm,docs,gpt,ChatGPT Astra 6.2,2026-12-10,doc-03,plain,generated,,holdout,
+llm/gpt__doc-04__plain.txt,llm,docs,gpt,ChatGPT Astra 6.2,2026-12-10,doc-04,plain,generated,,dev,
+llm/gpt__doc-05__plain.txt,llm,docs,gpt,ChatGPT Astra 6.2,2026-12-10,doc-05,plain,generated,,dev,
+llm/gpt__doc-06__plain.txt,llm,docs,gpt,ChatGPT Astra 6.2,2026-12-10,doc-06,plain,generated,,dev,
+llm/gpt__fic-01__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2,2026-12-10,fic-01,plain,generated,,dev,
+llm/gpt__fic-02__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2,2026-12-10,fic-02,plain,generated,,holdout,
+llm/gpt__fic-03__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2,2026-12-10,fic-03,plain,generated,,dev,
+llm/gpt__fic-04__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2,2026-12-10,fic-04,plain,generated,,dev,
+llm/gpt__fic-05__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2,2026-12-10,fic-05,plain,generated,,holdout,
+llm/gpt__fic-06__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2,2026-12-10,fic-06,plain,generated,,holdout,
+llm/gpt__soc-01__plain.txt,llm,social,gpt,ChatGPT Astra 6.2,2026-12-10,soc-01,plain,generated,,holdout,
+llm/gpt__soc-02__plain.txt,llm,social,gpt,ChatGPT Astra 6.2,2026-12-10,soc-02,plain,generated,,holdout,
+llm/gpt__soc-03__plain.txt,llm,social,gpt,ChatGPT Astra 6.2,2026-12-10,soc-03,plain,generated,,dev,
+llm/gpt__soc-04__plain.txt,llm,social,gpt,ChatGPT Astra 6.2,2026-12-10,soc-04,plain,generated,,dev,
+llm/gpt__soc-05__plain.txt,llm,social,gpt,ChatGPT Astra 6.2,2026-12-10,soc-05,plain,generated,,dev,
+llm/gpt__soc-06__plain.txt,llm,social,gpt,ChatGPT Astra 6.2,2026-12-10,soc-06,plain,generated,,dev,
+llm/grok__aca-01__plain.txt,llm,academic,grok,Grok Expert 4.7,2026-12-10,aca-01,plain,generated,,dev,
+llm/grok__aca-02__plain.txt,llm,academic,grok,Grok Expert 4.7,2026-12-10,aca-02,plain,generated,,dev,
+llm/grok__aca-03__plain.txt,llm,academic,grok,Grok Expert 4.7,2026-12-10,aca-03,plain,generated,,dev,
+llm/grok__aca-04__plain.txt,llm,academic,grok,Grok Expert 4.7,2026-12-10,aca-04,plain,generated,,dev,
+llm/grok__aca-05__plain.txt,llm,academic,grok,Grok Expert 4.7,2026-12-10,aca-05,plain,generated,,dev,
+llm/grok__aca-06__plain.txt,llm,academic,grok,Grok Expert 4.7,2026-12-10,aca-06,plain,generated,,holdout,
+llm/grok__biz-01__plain.txt,llm,business,grok,Grok Expert 4.7,2026-12-10,biz-01,plain,generated,,holdout,
+llm/grok__biz-02__plain.txt,llm,business,grok,Grok Expert 4.7,2026-12-10,biz-02,plain,generated,,dev,
+llm/grok__biz-03__plain.txt,llm,business,grok,Grok Expert 4.7,2026-12-10,biz-03,plain,generated,,dev,
+llm/grok__biz-04__plain.txt,llm,business,grok,Grok Expert 4.7,2026-12-10,biz-04,plain,generated,,holdout,
+llm/grok__biz-05__plain.txt,llm,business,grok,Grok Expert 4.7,2026-12-10,biz-05,plain,generated,,dev,
+llm/grok__biz-06__plain.txt,llm,business,grok,Grok Expert 4.7,2026-12-10,biz-06,plain,generated,,dev,
+llm/grok__doc-01__plain.txt,llm,docs,grok,Grok Expert 4.7,2026-12-10,doc-01,plain,generated,,dev,
+llm/grok__doc-02__plain.txt,llm,docs,grok,Grok Expert 4.7,2026-12-10,doc-02,plain,generated,,dev,
+llm/grok__doc-03__plain.txt,llm,docs,grok,Grok Expert 4.7,2026-12-10,doc-03,plain,generated,,holdout,
+llm/grok__doc-04__plain.txt,llm,docs,grok,Grok Expert 4.7,2026-12-10,doc-04,plain,generated,,dev,
+llm/grok__doc-05__plain.txt,llm,docs,grok,Grok Expert 4.7,2026-12-10,doc-05,plain,generated,,dev,
+llm/grok__doc-06__plain.txt,llm,docs,grok,Grok Expert 4.7,2026-12-10,doc-06,plain,generated,,dev,
+llm/grok__fic-01__plain.txt,llm,fiction,grok,Grok Expert 4.7,2026-12-10,fic-01,plain,generated,,dev,
+llm/grok__fic-02__plain.txt,llm,fiction,grok,Grok Expert 4.7,2026-12-10,fic-02,plain,generated,,holdout,
+llm/grok__fic-03__plain.txt,llm,fiction,grok,Grok Expert 4.7,2026-12-10,fic-03,plain,generated,,dev,
+llm/grok__fic-04__plain.txt,llm,fiction,grok,Grok Expert 4.7,2026-12-10,fic-04,plain,generated,,dev,
+llm/grok__fic-05__plain.txt,llm,fiction,grok,Grok Expert 4.7,2026-12-10,fic-05,plain,generated,,holdout,
+llm/grok__fic-06__plain.txt,llm,fiction,grok,Grok Expert 4.7,2026-12-10,fic-06,plain,generated,,holdout,
+llm/grok__soc-01__plain.txt,llm,social,grok,Grok Expert 4.7,2026-12-10,soc-01,plain,generated,,holdout,
+llm/grok__soc-02__plain.txt,llm,social,grok,Grok Expert 4.7,2026-12-10,soc-02,plain,generated,,holdout,
+llm/grok__soc-03__plain.txt,llm,social,grok,Grok Expert 4.7,2026-12-10,soc-03,plain,generated,,dev,
+llm/grok__soc-04__plain.txt,llm,social,grok,Grok Expert 4.7,2026-12-10,soc-04,plain,generated,,dev,
+llm/grok__soc-05__plain.txt,llm,social,grok,Grok Expert 4.7,2026-12-10,soc-05,plain,generated,,dev,
+llm/grok__soc-06__plain.txt,llm,social,grok,Grok Expert 4.7,2026-12-10,soc-06,plain,generated,,dev,
+human/academic__locness-7-5819168.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819168, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819172.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819172, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819181.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819181, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819190.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819190, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819204.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819204, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819205.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819205, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",holdout,native
+human/academic__locness-7-5819208.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819208, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819211.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819211, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",holdout,native
+human/academic__locness-7-5819216.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819216, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__locness-7-5819219.txt,human,academic,,,2019-03-25,,,"LOCNESS corpus (Centre for English Corpus Linguistics, UCLouvain), essay 7-5819219, native English university student, via BEA-2019 release 2.1","LOCNESS licence: non-commercial use only, not to be passed to third parties; keep local",dev,native
+human/academic__plos-journal-pbio-3001290.txt,human,academic,,,2021-06-14,,,"PLOS: https://doi.org/10.1371/journal.pbio.3001290 (Rapid microstructural plasticity in the cortical semantic network following a short langua; Nikola Vukovic et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0115866.txt,human,academic,,,2015-02-17,,,"PLOS: https://doi.org/10.1371/journal.pone.0115866 (Environmental Isolation of Cryptococcus gattii VGII from Indoor Dust from Typical Wooden H; Fábio Brito-Santos et al.), excerpt from the article body",CC BY 4.0,holdout,native
+human/academic__plos-journal-pone-0125491.txt,human,academic,,,2015-04-30,,,"PLOS: https://doi.org/10.1371/journal.pone.0125491 (Cycling Promotion and Non-Communicable Disease Prevention: Health Impact Assessment and Ec; Cristina Taddei et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0168931.txt,human,academic,,,2016-12-28,,,"PLOS: https://doi.org/10.1371/journal.pone.0168931 (Does Mental Health Status Influence Susceptibility to the Physiologic Effects of Air Pollu; Robert E. Dales et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0181938.txt,human,academic,,,2017-07-28,,,"PLOS: https://doi.org/10.1371/journal.pone.0181938 (Healthy lifestyle behaviours are positively and independently associated with academic ach; Erin L. Faught et al.), excerpt from the article body",CC BY 4.0,holdout,native
+human/academic__plos-journal-pone-0185466.txt,human,academic,,,2017-10-27,,,"PLOS: https://doi.org/10.1371/journal.pone.0185466 (Status and determinants of small farming households' food security and role of market acce; Umar Ijaz Ahmed et al.), excerpt from the article body",CC BY 4.0,holdout,native
+human/academic__plos-journal-pone-0202321.txt,human,academic,,,2018-08-14,,,"PLOS: https://doi.org/10.1371/journal.pone.0202321 (Modifiable factors associated with bone health in Malaysian adolescents utilising calcaneu; Mohamed S. Zulfarina et al.), excerpt from the article body",CC BY 4.0,holdout,native
+human/academic__plos-journal-pone-0203336.txt,human,academic,,,2018-09-07,,,"PLOS: https://doi.org/10.1371/journal.pone.0203336 (Spirituality in pain medicine: A randomized experiment of pain perception, heart rate and ; Anja Sollgruber et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0207592.txt,human,academic,,,2018-11-26,,,"PLOS: https://doi.org/10.1371/journal.pone.0207592 (The effect of emotion on morphosyntactic learning in foreign language learners; Xinmiao Liu et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0213365.txt,human,academic,,,2019-03-06,,,"PLOS: https://doi.org/10.1371/journal.pone.0213365 (Food insecurity and violence in a prospective cohort of women at risk for or living with H; Amy A. Conroy et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0224205.txt,human,academic,,,2019-11-11,,,"PLOS: https://doi.org/10.1371/journal.pone.0224205 (The factors associated with being left-behind children in China: Multilevel analysis with ; Lian Tong et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0231822.txt,human,academic,,,2020-04-21,,,"PLOS: https://doi.org/10.1371/journal.pone.0231822 (Back to basics: Gaps in baseline data call for revisiting an environmental education progr; Marina B. Blanco et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0236083.txt,human,academic,,,2020-07-16,,,"PLOS: https://doi.org/10.1371/journal.pone.0236083 (Evaluation of a gamification and flipped-classroom program used in teacher training: Perce; Cosme J. Gómez-Carrasco et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0238515.txt,human,academic,,,2020-09-03,,,"PLOS: https://doi.org/10.1371/journal.pone.0238515 (Individual and social determinants of early sexual activity: A study of gender-based diffe; Naomi Gazendam et al.), excerpt from the article body",CC BY 4.0,holdout,native
+human/academic__plos-journal-pone-0238559.txt,human,academic,,,2020-09-04,,,"PLOS: https://doi.org/10.1371/journal.pone.0238559 (Modeling the spread of COVID-19 in Germany: Early assessment and possible scenarios; Maria Vittoria Barbarossa et al.), excerpt from the article body",CC BY 4.0,holdout,native
+human/academic__plos-journal-pone-0241415.txt,human,academic,,,2020-10-29,,,"PLOS: https://doi.org/10.1371/journal.pone.0241415 (The effect of air-pollution and weather exposure on mortality and hospital admission and i; Mary Abed Al Ahad et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0247104.txt,human,academic,,,2021-03-10,,,"PLOS: https://doi.org/10.1371/journal.pone.0247104 (Should I study or should I go (to sleep)? The influence of test schedule on the sleep beha; Ignacio Estevan et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0251479.txt,human,academic,,,2021-06-15,,,"PLOS: https://doi.org/10.1371/journal.pone.0251479 (The associations between smart device use and psychological distress among secondary and h; Ali Jasem Buabbas et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0255181.txt,human,academic,,,2021-10-14,,,"PLOS: https://doi.org/10.1371/journal.pone.0255181 (Prevalence and health correlates of Onine Fatigue: A cross-sectional study on the Italian ; Andrea Bonanomi et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0255648.txt,human,academic,,,2021-08-04,,,"PLOS: https://doi.org/10.1371/journal.pone.0255648 (The reciprocal relationships between social media self-control failure, mindfulness and we; Jie Du et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/academic__plos-journal-pone-0261785.txt,human,academic,,,2021-12-22,,,"PLOS: https://doi.org/10.1371/journal.pone.0261785 (Risk factors for suicidal ideation and suicide attempt among medical students: A meta-anal; Chanhee Seo et al.), excerpt from the article body",CC BY 4.0,dev,native
+human/business__fed-bowman20191021a.txt,human,business,,,2019-10-21,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/bowman20191021a.htm (Closing Remarks),Public domain (US government work),dev,native
+human/business__fed-brainard20170728a.txt,human,business,,,2017-07-28,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/brainard20170728a.htm (Strengthening Diversity in Economics),Public domain (US government work),holdout,native
+human/business__fed-brainard20181203b.txt,human,business,,,2018-12-03,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/brainard20181203b.htm (Celebrating Excellence in Community Development),Public domain (US government work),holdout,native
+human/business__fed-brainard20190312a.txt,human,business,,,2019-03-12,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/brainard20190312a.htm (The Community Reinvestment Act: How Can We Preserve What Works and Make it Bette),Public domain (US government work),dev,native
+human/business__fed-brainard20211007a.txt,human,business,,,2021-10-07,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/brainard20211007a.htm (Building Climate Scenario Analysis on the Foundations of Economic Research),Public domain (US government work),dev,native
+human/business__fed-powell20171018a.txt,human,business,,,2017-10-18,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/powell20171018a.htm (Financial Innovation: A World in Transition),Public domain (US government work),dev,native
+human/business__fed-powell20190823a.txt,human,business,,,2019-08-23,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/powell20190823a.htm (Challenges for Monetary Policy),Public domain (US government work),holdout,native
+human/business__fed-powell20210503a.txt,human,business,,,2021-05-03,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/powell20210503a.htm (Community Development),Public domain (US government work),dev,native
+human/business__fed-stein20140103a.txt,human,business,,,2014-01-03,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/stein20140103a.htm (Banks as Patient Debt Investors),Public domain (US government work),dev,native
+human/business__fed-tarullo20140327a.txt,human,business,,,2014-03-27,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/tarullo20140327a.htm (Regulating Large Foreign Banking Organizations),Public domain (US government work),dev,native
+human/business__fed-yellen20150506a.txt,human,business,,,2015-05-06,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/yellen20150506a.htm (Finance and Society),Public domain (US government work),holdout,native
+human/business__fed-yellen20151020a.txt,human,business,,,2015-10-20,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/yellen20151020a.htm (Brief Remarks),Public domain (US government work),dev,native
+human/business__wh-climate-change-costly-serious-climate-po.txt,human,business,,,2017-01-11,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/11/climate-change-costly-serious-climate-policy-bargain,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-email-vice-president-biden-chicago-one-l.txt,human,business,,,2017-01-10,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/10/email-vice-president-biden-chicago-one-last-time,Public domain (US government work); some posts may embed third-party quotes,holdout,native
+human/business__wh-framework-fintech.txt,human,business,,,2017-01-13,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/13/framework-fintech,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-healthy-campuses-help-students-getcovere.txt,human,business,,,2017-01-13,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/13/healthy-campuses-help-students-getcovered,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-live-updates-what-president-doing-keep-g.txt,human,business,,,2016-01-04,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2016/01/04/live-updates-what-president-doing-keep-guns-out-wrong-hands,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-obama-administration-digital-transition-.txt,human,business,,,2017-01-17,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/17/obama-administration-digital-transition-moving-forward,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-photos-president-obama-designates-3-nati.txt,human,business,,,2016-02-12,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2016/02/12/photos-president-obama-designates-3-national-monuments-california,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-president-obama-has-now-granted-more-com.txt,human,business,,,2017-01-17,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/17/president-obama-has-now-granted-more-commutations-any-president-nations-history,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-president-obama-narrates-peoples-house-v.txt,human,business,,,2017-01-13,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/13/president-obama-narrates-peoples-house-virtual-reality-tour-white-house,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-reinvigoration-clemency-authority.txt,human,business,,,2017-01-19,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/19/reinvigoration-clemency-authority,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/business__wh-thank-you.txt,human,business,,,2017-01-19,,,White House blog (Obama archive): https://obamawhitehouse.archives.gov/blog/2017/01/19/thank-you,Public domain (US government work); some posts may embed third-party quotes,dev,native
+human/docs__acsant-react-native-recaptcha.txt,human,docs,,,2019-01-14,,,GitHub README of https://github.com/acsant/react-native-recaptcha at commit a591fb8a38,MIT (repository license; README text by the repository authors),dev,native
+human/docs__alpine-collective-alpinejs-devtools.txt,human,docs,,,2021-09-07,,,GitHub README of https://github.com/alpine-collective/alpinejs-devtools at commit b97f13c5ca,MIT (repository license; README text by the repository authors),dev,native
+human/docs__ankane-authtrail.txt,human,docs,,,2022-06-12,,,GitHub README of https://github.com/ankane/authtrail at commit c18b5a724d,MIT (repository license; README text by the repository authors),dev,native
+human/docs__connorskees-grass.txt,human,docs,,,2022-09-03,,,GitHub README of https://github.com/connorskees/grass at commit bd83410a8a,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__d-li14-mobilenetv3-pytorch.txt,human,docs,,,2021-02-14,,,GitHub README of https://github.com/d-li14/mobilenetv3.pytorch at commit 3e6938cedc,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__envault-envault.txt,human,docs,,,2022-07-20,,,GitHub README of https://github.com/envault/envault at commit 96e7b2f4e1,MIT (repository license; README text by the repository authors),dev,native
+human/docs__erbbysam-dnsgrep.txt,human,docs,,,2019-12-15,,,GitHub README of https://github.com/erbbysam/DNSGrep at commit 3f4fa7cdd6,MIT (repository license; README text by the repository authors),dev,native
+human/docs__friendsofredaxo-zip-install.txt,human,docs,,,2022-07-19,,,GitHub README of https://github.com/FriendsOfREDAXO/zip_install at commit a02fc07d83,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__gale93-randballs.txt,human,docs,,,2020-05-18,,,GitHub README of https://github.com/gale93/randballs at commit 2dc57190fc,MIT (repository license; README text by the repository authors),dev,native
+human/docs__halostatue-archive-fish-docker.txt,human,docs,,,2022-06-27,,,GitHub README of https://github.com/halostatue-archive/fish-docker at commit e925cd3923,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__iliasbhal-xstate-builder.txt,human,docs,,,2021-06-25,,,GitHub README of https://github.com/iliasbhal/xstate-builder at commit b7c2b275e1,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__iotayo-aivivn-tone.txt,human,docs,,,2019-07-31,,,GitHub README of https://github.com/iotayo/aivivn-tone at commit 7f3d5ce41d,MIT (repository license; README text by the repository authors),dev,native
+human/docs__jonathanpalma-react-native-tesseract-ocr.txt,human,docs,,,2021-06-25,,,GitHub README of https://github.com/jonathanpalma/react-native-tesseract-ocr at commit c32ac95c3a,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__lijiangnanbit-path-optimizer.txt,human,docs,,,2021-11-01,,,GitHub README of https://github.com/LiJiangnanBit/path_optimizer at commit f696d63383,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__miguelvr-dropblock.txt,human,docs,,,2020-07-29,,,GitHub README of https://github.com/miguelvr/dropblock at commit 0ecbb63632,MIT (repository license; README text by the repository authors),dev,native
+human/docs__muesli-sync3c.txt,human,docs,,,2021-05-19,,,GitHub README of https://github.com/muesli/sync3c at commit e1009386a0,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__nomango-configor.txt,human,docs,,,2022-09-29,,,GitHub README of https://github.com/nomango/configor at commit a5263d0c8d,MIT (repository license; README text by the repository authors),dev,native
+human/docs__petrnikolas-niklick.txt,human,docs,,,2019-07-28,,,GitHub README of https://github.com/PetrNikolas/niklick at commit 2a2c16b6f2,MIT (repository license; README text by the repository authors),dev,native
+human/docs__shamahoque-mern-marketplace.txt,human,docs,,,2020-07-14,,,GitHub README of https://github.com/shamahoque/mern-marketplace at commit bf3fc45e77,MIT (repository license; README text by the repository authors),dev,native
+human/docs__shioyama18-monkey-wasm.txt,human,docs,,,2021-12-09,,,GitHub README of https://github.com/shioyama18/monkey-wasm at commit 520aafacce,MIT (repository license; README text by the repository authors),dev,native
+human/docs__tako8ki-beaver.txt,human,docs,,,2021-03-31,,,GitHub README of https://github.com/TaKO8Ki/beaver at commit 564e3bc83d,MIT (repository license; README text by the repository authors),holdout,native
+human/docs__thenewboston-blockchain-website.txt,human,docs,,,2022-07-19,,,GitHub README of https://github.com/thenewboston-blockchain/Website at commit 11f74c42ea,MIT (repository license; README text by the repository authors),dev,native
+human/docs__thundr67-straf.txt,human,docs,,,2020-05-16,,,GitHub README of https://github.com/ThundR67/straf at commit d7d98022a9,MIT (repository license; README text by the repository authors),dev,native
+human/docs__yuliang-zou-tf-videogan.txt,human,docs,,,2017-01-26,,,GitHub README of https://github.com/Yuliang-Zou/tf_videogan at commit 69c2a1b111,MIT (repository license; README text by the repository authors),dev,native
+human/fiction__age-of-innocence-1.txt,human,fiction,,,1920-01-01,,,"Project Gutenberg #541: The Age of Innocence, Edith Wharton (excerpt)",Public domain (US),holdout,native
+human/fiction__age-of-innocence-2.txt,human,fiction,,,1920-01-01,,,"Project Gutenberg #541: The Age of Innocence, Edith Wharton (excerpt)",Public domain (US),dev,native
+human/fiction__anna-karenina-1.txt,human,fiction,,,1901-01-01,,,"Project Gutenberg #1399: Anna Karenina (translated by Constance Garnett), Leo Tolstoy (excerpt)",Public domain (US),dev,translated
+human/fiction__anna-karenina-2.txt,human,fiction,,,1901-01-01,,,"Project Gutenberg #1399: Anna Karenina (translated by Constance Garnett), Leo Tolstoy (excerpt)",Public domain (US),dev,translated
+human/fiction__anna-karenina-3.txt,human,fiction,,,1901-01-01,,,"Project Gutenberg #1399: Anna Karenina (translated by Constance Garnett), Leo Tolstoy (excerpt)",Public domain (US),holdout,translated
+human/fiction__call-of-the-wild-1.txt,human,fiction,,,1903-01-01,,,"Project Gutenberg #215: The Call of the Wild, Jack London (excerpt)",Public domain (US),dev,native
+human/fiction__call-of-the-wild-2.txt,human,fiction,,,1903-01-01,,,"Project Gutenberg #215: The Call of the Wild, Jack London (excerpt)",Public domain (US),dev,native
+human/fiction__crime-punishment-1.txt,human,fiction,,,1914-01-01,,,"Project Gutenberg #2554: Crime and Punishment (translated by Constance Garnett), Fyodor Dostoyevsky (excerpt)",Public domain (US),holdout,translated
+human/fiction__crime-punishment-2.txt,human,fiction,,,1914-01-01,,,"Project Gutenberg #2554: Crime and Punishment (translated by Constance Garnett), Fyodor Dostoyevsky (excerpt)",Public domain (US),dev,translated
+human/fiction__crime-punishment-3.txt,human,fiction,,,1914-01-01,,,"Project Gutenberg #2554: Crime and Punishment (translated by Constance Garnett), Fyodor Dostoyevsky (excerpt)",Public domain (US),dev,translated
+human/fiction__dracula-1.txt,human,fiction,,,1897-01-01,,,"Project Gutenberg #345: Dracula, Bram Stoker (excerpt)",Public domain (US),dev,native
+human/fiction__dubliners-1.txt,human,fiction,,,1914-01-01,,,"Project Gutenberg #2814: Dubliners, James Joyce (excerpt)",Public domain (US),dev,native
+human/fiction__dubliners-2.txt,human,fiction,,,1914-01-01,,,"Project Gutenberg #2814: Dubliners, James Joyce (excerpt)",Public domain (US),dev,native
+human/fiction__gatsby-1.txt,human,fiction,,,1925-01-01,,,"Project Gutenberg #64317: The Great Gatsby, F. Scott Fitzgerald (excerpt)",Public domain (US),dev,native
+human/fiction__gatsby-2.txt,human,fiction,,,1925-01-01,,,"Project Gutenberg #64317: The Great Gatsby, F. Scott Fitzgerald (excerpt)",Public domain (US),dev,native
+human/fiction__jungle-1.txt,human,fiction,,,1906-01-01,,,"Project Gutenberg #140: The Jungle, Upton Sinclair (excerpt)",Public domain (US),dev,native
+human/fiction__jungle-2.txt,human,fiction,,,1906-01-01,,,"Project Gutenberg #140: The Jungle, Upton Sinclair (excerpt)",Public domain (US),holdout,native
+human/fiction__metamorphosis-1.txt,human,fiction,,,1915-01-01,,,"Project Gutenberg #5200: Metamorphosis (translated), Franz Kafka (excerpt)",Public domain (US),dev,translated
+human/fiction__metamorphosis-2.txt,human,fiction,,,1915-01-01,,,"Project Gutenberg #5200: Metamorphosis (translated), Franz Kafka (excerpt)",Public domain (US),dev,translated
+human/fiction__portrait-1.txt,human,fiction,,,1916-01-01,,,"Project Gutenberg #4217: A Portrait of the Artist as a Young Man, James Joyce (excerpt)",Public domain (US),dev,native
+human/fiction__portrait-2.txt,human,fiction,,,1916-01-01,,,"Project Gutenberg #4217: A Portrait of the Artist as a Young Man, James Joyce (excerpt)",Public domain (US),dev,native
+human/fiction__secret-adversary-1.txt,human,fiction,,,1922-01-01,,,"Project Gutenberg #1155: The Secret Adversary, Agatha Christie (excerpt)",Public domain (US),dev,native
+human/fiction__secret-adversary-2.txt,human,fiction,,,1922-01-01,,,"Project Gutenberg #1155: The Secret Adversary, Agatha Christie (excerpt)",Public domain (US),holdout,native
+human/fiction__styles-1.txt,human,fiction,,,1920-01-01,,,"Project Gutenberg #863: The Mysterious Affair at Styles, Agatha Christie (excerpt)",Public domain (US),holdout,native
+human/fiction__styles-2.txt,human,fiction,,,1920-01-01,,,"Project Gutenberg #863: The Mysterious Affair at Styles, Agatha Christie (excerpt)",Public domain (US),dev,native
+human/fiction__time-machine-1.txt,human,fiction,,,1895-01-01,,,"Project Gutenberg #35: The Time Machine, H. G. Wells (excerpt)",Public domain (US),dev,native
+human/fiction__war-of-the-worlds-1.txt,human,fiction,,,1898-01-01,,,"Project Gutenberg #36: The War of the Worlds, H. G. Wells (excerpt)",Public domain (US),dev,native
+human/fiction__war-of-the-worlds-2.txt,human,fiction,,,1898-01-01,,,"Project Gutenberg #36: The War of the Worlds, H. G. Wells (excerpt)",Public domain (US),dev,native
+human/fiction__war-peace-1.txt,human,fiction,,,1922-01-01,,,"Project Gutenberg #2600: War and Peace (translated by Louise and Aylmer Maude), Leo Tolstoy (excerpt)",Public domain (US),dev,translated
+human/fiction__war-peace-2.txt,human,fiction,,,1922-01-01,,,"Project Gutenberg #2600: War and Peace (translated by Louise and Aylmer Maude), Leo Tolstoy (excerpt)",Public domain (US),holdout,translated
+human/fiction__war-peace-3.txt,human,fiction,,,1922-01-01,,,"Project Gutenberg #2600: War and Peace (translated by Louise and Aylmer Maude), Leo Tolstoy (excerpt)",Public domain (US),holdout,translated
+human/fiction__white-fang-1.txt,human,fiction,,,1906-01-01,,,"Project Gutenberg #910: White Fang, Jack London (excerpt)",Public domain (US),dev,native
+human/fiction__white-fang-2.txt,human,fiction,,,1906-01-01,,,"Project Gutenberg #910: White Fang, Jack London (excerpt)",Public domain (US),dev,native
+human/social__se-cooking-2092.txt,human,social,,,2010-07-19,,,StackExchange cooking: https://cooking.stackexchange.com/a/2092 by parkan,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-cooking-56421.txt,human,social,,,2015-04-06,,,StackExchange cooking: https://cooking.stackexchange.com/a/56421 by Stephie,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-cooking-99544.txt,human,social,,,2019-06-14,,,StackExchange cooking: https://cooking.stackexchange.com/a/99544 by FuzzyChef,CC BY-SA 4.0 (post by its author; attribution kept here),dev,native
+human/social__se-diy-252218.txt,human,social,,,2022-07-03,,,StackExchange diy: https://diy.stackexchange.com/a/252218 by ThreePhaseEel,CC BY-SA 4.0 (post by its author; attribution kept here),holdout,native
+human/social__se-diy-31150.txt,human,social,,,2013-08-27,,,StackExchange diy: https://diy.stackexchange.com/a/31150 by Tester101,CC BY-SA 3.0/4.0 (attribution kept here),holdout,native
+human/social__se-ell-126316.txt,human,social,,,2017-04-11,,,StackExchange ell: https://ell.stackexchange.com/q/126316 by user34905,CC BY-SA 3.0/4.0 (attribution kept here),dev,learner
+human/social__se-ell-1427.txt,human,social,,,2013-02-12,,,StackExchange ell: https://ell.stackexchange.com/q/1427 by gerrit,CC BY-SA 3.0/4.0 (attribution kept here),dev,learner
+human/social__se-ell-251912.txt,human,social,,,2020-06-25,,,StackExchange ell: https://ell.stackexchange.com/q/251912 by AIQ,CC BY-SA 4.0 (post by its author; attribution kept here),dev,learner
+human/social__se-ell-6372.txt,human,social,,,2013-05-14,,,StackExchange ell: https://ell.stackexchange.com/q/6372 by user1513,CC BY-SA 3.0/4.0 (attribution kept here),dev,learner
+human/social__se-ell-84155.txt,human,social,,,2016-03-11,,,StackExchange ell: https://ell.stackexchange.com/q/84155 by Hay,CC BY-SA 3.0/4.0 (attribution kept here),holdout,learner
+human/social__se-english-200677.txt,human,social,,,2014-10-09,,,StackExchange english: https://english.stackexchange.com/q/200677 by user28567,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-english-24750.txt,human,social,,,2011-05-11,,,StackExchange english: https://english.stackexchange.com/q/24750 by Mitch,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-money-102011.txt,human,social,,,2018-11-12,,,StackExchange money: https://money.stackexchange.com/a/102011 by alephzero,CC BY-SA 4.0 (post by its author; attribution kept here),dev,native
+human/social__se-money-106017.txt,human,social,,,2019-03-04,,,StackExchange money: https://money.stackexchange.com/a/106017 by DJClayworth,CC BY-SA 4.0 (post by its author; attribution kept here),dev,native
+human/social__se-money-64042.txt,human,social,,,2016-05-13,,,StackExchange money: https://money.stackexchange.com/a/64042 by Philipp,CC BY-SA 3.0/4.0 (attribution kept here),holdout,native
+human/social__se-travel-37441.txt,human,social,,,2014-10-13,,,StackExchange travel: https://travel.stackexchange.com/a/37441 by Kate Gregory,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-travel-52101.txt,human,social,,,2015-08-01,,,StackExchange travel: https://travel.stackexchange.com/a/52101 by lambshaanxy,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-travel-61538.txt,human,social,,,2016-01-19,,,StackExchange travel: https://travel.stackexchange.com/a/61538 by Gayot Fow,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-workplace-75601.txt,human,social,,,2016-09-08,,,StackExchange workplace: https://workplace.stackexchange.com/a/75601 by Old_Lamplighter,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-workplace-83388.txt,human,social,,,2017-01-20,,,StackExchange workplace: https://workplace.stackexchange.com/a/83388 by IDrinkandIKnowThings,CC BY-SA 3.0/4.0 (attribution kept here),holdout,native
+human/social__se-workplace-89612.txt,human,social,,,2017-04-21,,,StackExchange workplace: https://workplace.stackexchange.com/a/89612 by Kate Gregory,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-workplace-93704.txt,human,social,,,2017-06-27,,,StackExchange workplace: https://workplace.stackexchange.com/a/93704 by Joe Strazzere,CC BY-SA 3.0/4.0 (attribution kept here),dev,native
+human/social__se-writing-42019.txt,human,social,,,2019-02-07,,,StackExchange writing: https://writing.stackexchange.com/a/42019 by Arcanist Lupus,CC BY-SA 4.0 (post by its author; attribution kept here),dev,native
+human/social__se-writing-47108.txt,human,social,,,2019-08-04,,,StackExchange writing: https://writing.stackexchange.com/a/47108 by Amadeus,CC BY-SA 4.0 (post by its author; attribution kept here),dev,native
+human/social__wi-a-1-321584.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-321584, CEFR A2.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-a-1-330779.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-330779, CEFR A2.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-a-1-81249.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-81249, CEFR A2.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-a-1-92949.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-92949, CEFR A2.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-103326.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-103326, CEFR B1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-109525.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-109525, CEFR B2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",holdout,learner
+human/social__wi-b-1-214140.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-214140, CEFR B2.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-229387.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-229387, CEFR B2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",holdout,learner
+human/social__wi-b-1-294136.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-294136, CEFR B1.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-47095.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-47095, CEFR B1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-59389.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-59389, CEFR B1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-77214.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-77214, CEFR B1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-1-87282.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-87282, CEFR B1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-b-4-51926.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 4-51926, CEFR B2.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-118661.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-118661, CEFR C1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-1690.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-1690, CEFR C1.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-170050.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-170050, CEFR C2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-236958.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-236958, CEFR C2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",holdout,learner
+human/social__wi-c-1-262309.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-262309, CEFR C2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-2662.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-2662, CEFR C1.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",holdout,learner
+human/social__wi-c-1-329666.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-329666, CEFR C2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",holdout,learner
+human/social__wi-c-1-45585.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-45585, CEFR C1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",holdout,learner
+human/social__wi-c-1-70509.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-70509, CEFR C1.ii, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-71148.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-71148, CEFR C1.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner
+human/social__wi-c-1-81032.txt,human,social,,,2019-03-25,,,"Cambridge English Write & Improve corpus (BEA-2019 release 2.1), submission 1-81032, CEFR C2.i, written by a non-native learner of English","Cambridge English Write & Improve Dataset Licence: non-commercial research and education only; keep local, publish under 100 words",dev,learner

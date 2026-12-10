@@ -1,0 +1,1016 @@
+category: phrasal
+markers:
+- id: phr-certainly-heres
+  family: chat-openers
+  kind: regex
+  pattern: ^\s*(?:certainly|sure|absolutely|of course)!\s+here(?:'s| is)
+  weight: 5
+  evidence: B
+  example: Certainly! Here's a summary.
+  suggestion: (delete) start with the content itself
+  explanation_en: Automatic agreement before the answer; Pangram rate 70x.
+  added: '2026-12-10'
+- id: phr-heres-what-you-need
+  family: chat-openers
+  kind: regex
+  pattern: \bhere(?:'s| is) what you need to know\b
+  weight: 3
+  evidence: B
+  example: Here's what you need to know.
+  suggestion: (delete) start with the first fact
+  added: '2026-12-10'
+- id: phr-heres-a-breakdown
+  family: chat-openers
+  kind: regex
+  pattern: \bhere(?:'s| is) a (?:quick )?(?:breakdown|overview|summary|guide)\b
+  weight: 2
+  evidence: D
+  example: Here's a breakdown of the options.
+  suggestion: (delete) start with the first item
+  added: '2026-12-10'
+- id: phr-happy-to
+  family: chat-openers
+  kind: regex
+  pattern: \bi(?:'d| would) be happy to\b
+  weight: 1
+  evidence: B
+  example: I'd be happy to help.
+  suggestion: (delete) just do the thing
+  added: '2026-12-10'
+- id: phr-todays-fast-paced
+  family: empty-openers
+  kind: regex
+  pattern: \bin today(?:'s| s) (?:fast-paced|digital|modern|ever-changing)\b
+  weight: 4
+  evidence: B
+  example: In today's fast-paced world, ...
+  suggestion: (delete) start with the actual topic
+  added: '2026-12-10'
+- id: phr-ever-evolving-landscape
+  family: empty-openers
+  kind: regex
+  pattern: \bin the ever-evolving (?:landscape|world|realm) of\b
+  weight: 4
+  evidence: B
+  example: In the ever-evolving landscape of marketing
+  suggestion: (delete) start with the actual topic
+  added: '2026-12-10'
+- id: phr-in-an-ever-evolving-world
+  family: empty-openers
+  kind: regex
+  pattern: \bin (?:an|the) ever-(?:evolving|changing) world\b
+  weight: 3
+  evidence: D
+  example: in an ever-evolving world
+  suggestion: (delete) start with the actual topic
+  added: '2026-12-10'
+- id: phr-in-the-realm-of
+  family: empty-openers
+  kind: regex
+  pattern: \bin the realm of\b
+  weight: 2
+  evidence: D
+  example: in the realm of marketing
+  suggestion: in
+  added: '2026-12-10'
+- id: phr-when-it-comes-to
+  family: empty-openers
+  kind: regex
+  pattern: \bwhen it comes to\b
+  weight: 1
+  evidence: D
+  example: When it comes to coffee,
+  suggestion: for, with, on
+  added: '2026-12-10'
+- id: phr-ever-wondered
+  family: empty-openers
+  kind: regex
+  pattern: \bhave you ever wondered\b
+  weight: 2
+  evidence: D
+  example: Have you ever wondered why?
+  suggestion: (rephrase) state the point or the question directly
+  added: '2026-12-10'
+- id: phr-imagine-a-world
+  family: empty-openers
+  kind: regex
+  pattern: \bimagine a world where\b
+  weight: 2
+  evidence: D
+  example: Imagine a world where
+  suggestion: (rephrase) describe the situation directly
+  added: '2026-12-10'
+- id: phr-lets-dive-in
+  family: empty-openers
+  kind: regex
+  pattern: \blet(?:'s| us) (?:dive in|dive into|unpack|break (?:it|this) down|explore)\b
+  weight: 2
+  evidence: D
+  example: Let's dive in!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-important-to-note
+  family: signposting
+  kind: regex
+  pattern: \bit(?:'s| is) (?:important|crucial|worth|essential) (?:to )?(?:note|noting|mention|mentioning|remember)\b
+  weight: 3
+  evidence: B
+  example: It's important to note that
+  suggestion: (delete)
+  explanation_en: 'Stock emphasis before a fact; Pangram: ''it''s crucial to note that'' 22x.'
+  added: '2026-12-10'
+- id: phr-this-is-where
+  family: signposting
+  kind: regex
+  pattern: \bthis is where [^.]{1,30} comes? in\b
+  weight: 2
+  evidence: D
+  example: This is where AI comes in.
+  suggestion: '(rephrase) say what it does: AI can do this part'
+  added: '2026-12-10'
+- id: phr-that-being-said
+  family: signposting
+  kind: regex
+  pattern: \b(?:that being said|with that in mind|that said),
+  weight: 1
+  evidence: D
+  example: That being said, it works.
+  suggestion: but, however
+  added: '2026-12-10'
+- id: phr-short-answer
+  family: signposting
+  kind: regex
+  pattern: \bthe (?:short|long) answer is\b
+  weight: 2
+  evidence: D
+  example: The short answer is yes.
+  suggestion: '(rephrase) give the answer: Yes.'
+  added: '2026-12-10'
+- id: phr-think-of-it-as
+  family: signposting
+  kind: regex
+  pattern: \bthink of it (?:as|like)\b
+  weight: 1
+  evidence: D
+  example: Think of it as a toolbox.
+  suggestion: it is like, it works like
+  added: '2026-12-10'
+- id: phr-simply-put
+  family: signposting
+  kind: regex
+  pattern: \b(?:in other words|simply put|in essence),
+  weight: 1
+  evidence: D
+  example: Simply put, it works.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-heres-the-thing
+  family: faux-casual
+  kind: regex
+  pattern: \bhere(?:'s| is) the (?:thing|kicker|deal)\b
+  weight: 2
+  evidence: D
+  example: 'Here''s the thing:'
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-real-talk
+  family: faux-casual
+  kind: regex
+  pattern: \b(?:okay,? )?real talk\b|\bno fluff\b
+  weight: 2
+  evidence: D
+  example: 'Okay, real talk:'
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-honestly-q
+  family: faux-casual
+  kind: regex
+  pattern: (?:^|[.!?]\s)honestly\?
+  weight: 2
+  evidence: D
+  example: Honestly? It works.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-stands-as-testament
+  family: inflated-significance
+  kind: regex
+  pattern: \b(?:stands?|serves?|remains?) as (?:a|an) (?:testament|reminder|symbol)\b
+  weight: 4
+  evidence: C
+  example: stands as a testament to human resilience
+  suggestion: (rephrase) say what it shows, with a fact
+  added: '2026-12-10'
+- id: phr-is-a-testament
+  family: inflated-significance
+  kind: regex
+  pattern: \bis (?:a )?(?:testament|reminder) (?:to|of|that)\b
+  weight: 3
+  evidence: C
+  example: is a testament to their skill
+  suggestion: shows, proves
+  added: '2026-12-10'
+- id: phr-plays-a-role
+  family: inflated-significance
+  kind: regex
+  pattern: \bplays? (?:a|an) (?:crucial|pivotal|vital|significant|key|important) role\b
+  weight: 3
+  evidence: C
+  example: plays a pivotal role
+  suggestion: matters
+  added: '2026-12-10'
+- id: phr-underscores-importance
+  family: inflated-significance
+  kind: regex
+  pattern: \bunderscor(?:es|ing|ed) (?:its|the|their) (?:importance|significance)\b
+  weight: 4
+  evidence: C
+  example: underscores the importance of
+  suggestion: (rephrase) say why it matters, with a fact
+  added: '2026-12-10'
+- id: phr-highlights-importance
+  family: inflated-significance
+  kind: regex
+  pattern: \bhighlight(?:s|ing|ed) (?:its|the|their) (?:importance|significance)\b
+  weight: 3
+  evidence: C
+  example: highlights its significance
+  suggestion: (rephrase) say why it matters, with a fact
+  added: '2026-12-10'
+- id: phr-reflects-broader
+  family: inflated-significance
+  kind: regex
+  pattern: \breflect(?:s|ing) (?:the )?broader\b
+  weight: 3
+  evidence: C
+  example: reflects broader trends
+  suggestion: (rephrase) name the trend and give a source
+  added: '2026-12-10'
+- id: phr-setting-the-stage
+  family: inflated-significance
+  kind: regex
+  pattern: \bsetting the stage for\b
+  weight: 2
+  evidence: C
+  example: setting the stage for change
+  suggestion: led to, came before
+  added: '2026-12-10'
+- id: phr-turning-point
+  family: inflated-significance
+  kind: regex
+  pattern: \b(?:key|major|significant) turning point\b|\bmarks? a (?:shift|turning point)\b
+  weight: 3
+  evidence: C
+  example: marks a shift in how we work
+  suggestion: (rephrase) say what changed and when
+  added: '2026-12-10'
+- id: phr-indelible-mark
+  family: inflated-significance
+  kind: regex
+  pattern: \bindelible mark\b|\bdeeply rooted\b|\bfocal point\b
+  weight: 2
+  evidence: C
+  example: left an indelible mark
+  suggestion: (rephrase) say what changed because of it
+  added: '2026-12-10'
+- id: phr-evolving-landscape
+  family: inflated-significance
+  kind: regex
+  pattern: \bevolving landscape\b
+  weight: 3
+  evidence: C
+  example: the evolving landscape of AI
+  suggestion: (rephrase) say what changed
+  added: '2026-12-10'
+- id: phr-lasting-impact
+  family: inflated-significance
+  kind: regex
+  pattern: \b(?:lasting|enduring) (?:impact|legacy)\b
+  weight: 2
+  evidence: C
+  example: a lasting impact
+  suggestion: (rephrase) give an example of the effect
+  added: '2026-12-10'
+- id: phr-shaped-conversations
+  family: inflated-significance
+  kind: regex
+  pattern: \bhas shaped (?:conversations|discussions|debates?) (?:about|around)\b
+  weight: 3
+  evidence: C
+  example: has shaped conversations about
+  suggestion: (rephrase) say who talked about what
+  added: '2026-12-10'
+- id: phr-trailing-participle
+  family: superficial-analysis
+  kind: regex
+  pattern: ',\s+(?:highlighting|underscoring|emphasizing|ensuring|reflecting|symbolizing|contributing
+    to|cultivating|fostering|encompassing|enhancing|showcasing)\b'
+  weight: 2
+  evidence: C
+  example: It grew fast, highlighting its appeal.
+  suggestion: (rephrase) split into two sentences or state the result as a fact
+  explanation_en: Trailing participle clause instead of a conclusion; a common sign of shallow analysis.
+  added: '2026-12-10'
+- id: phr-valuable-insights
+  family: superficial-analysis
+  kind: regex
+  pattern: \bvaluable insights?\b
+  weight: 2
+  evidence: C
+  example: valuable insights
+  suggestion: (rephrase) say what was learned
+  added: '2026-12-10'
+- id: phr-in-connection-with
+  family: vague-connection
+  kind: regex
+  pattern: \b(?:in connection with|in association with|connected (?:with|to))\b
+  weight: 1
+  evidence: C
+  example: in connection with the project
+  suggestion: with, about
+  added: '2026-12-10'
+- id: phr-experts-argue
+  family: vague-attribution
+  kind: regex
+  pattern: \b(?:industry reports?|observers have (?:cited|noted)|experts (?:argue|say|believe)|some critics
+    argue|many experts)\b
+  weight: 2
+  evidence: C
+  example: Experts argue that
+  suggestion: (rephrase) name the expert and the source
+  added: '2026-12-10'
+- id: phr-studies-show
+  family: vague-attribution
+  kind: regex
+  pattern: \bstudies (?:show|suggest|have shown)\b
+  weight: 1
+  evidence: D
+  example: Studies show that
+  suggestion: '(rephrase) cite the study: a 2023 study of 900 patients found'
+  added: '2026-12-10'
+- id: phr-despite-challenges
+  family: challenges-formula
+  kind: regex
+  pattern: \bdespite (?:its|these|the|their) [^.]{0,40}?challenges\b
+  weight: 3
+  evidence: C
+  example: Despite these challenges, it grew.
+  suggestion: (rephrase) name the challenge and what happened next
+  added: '2026-12-10'
+- id: phr-faces-challenges
+  family: challenges-formula
+  kind: regex
+  pattern: \bfaces? (?:several|a number of|many) challenges\b
+  weight: 2
+  evidence: C
+  example: faces several challenges
+  suggestion: (rephrase) name the challenges
+  added: '2026-12-10'
+- id: phr-independent-coverage
+  family: notability-emphasis
+  kind: regex
+  pattern: \b(?:independent|national|regional|local) (?:coverage|media outlets?)\b
+  weight: 2
+  evidence: C
+  example: independent coverage
+  suggestion: (rephrase) cite the actual outlet and article
+  added: '2026-12-10'
+- id: phr-online-presence
+  family: notability-emphasis
+  kind: regex
+  pattern: \bmaintains? an? (?:active|strong) (?:digital|social media|online) presence\b
+  weight: 3
+  evidence: C
+  example: maintains an active social media presence
+  suggestion: (rephrase) give the actual number or link, or delete
+  added: '2026-12-10'
+- id: phr-records-identify
+  family: notability-emphasis
+  kind: regex
+  pattern: \b(?:databases|records|listings|filings) (?:identify|list|describe)\b
+  weight: 2
+  evidence: C
+  example: Records identify him as
+  suggestion: (rephrase) state the fact and cite the record
+  added: '2026-12-10'
+- id: phr-not-just-x-its-y
+  family: negative-parallelism
+  kind: regex
+  pattern: \b(?:it(?:'s| is)|this is|that(?:'s| is)) not just\b[^.]{3,80}?,?\s+(?:but|it(?:'s| is))
+  weight: 2
+  evidence: B
+  example: It's not just a tool, it's a mindset.
+  suggestion: '(rephrase) state the point once: It is a mindset.'
+  added: '2026-12-10'
+- id: phr-not-only-but-also
+  family: negative-parallelism
+  kind: regex
+  pattern: \bnot only\b[^.]{3,80}?\bbut (?:also)?\b
+  weight: 2
+  evidence: B
+  example: not only fast but also reliable
+  suggestion: 'and, or restructure: fast and reliable'
+  added: '2026-12-10'
+- id: phr-isnt-about-its-about
+  family: negative-parallelism
+  kind: regex
+  pattern: \b(?:this|it) (?:isn't|is not|wasn't) (?:just )?about\b[^.]{3,60}\.\s+(?:it(?:'s| is)|it was)
+    about\b
+  weight: 2
+  evidence: B
+  example: This isn't about speed. It's about trust.
+  suggestion: '(rephrase) state only the second half: It is about trust.'
+  added: '2026-12-10'
+- id: phr-the-result-q
+  family: drama-devices
+  kind: regex
+  pattern: \bthe (?:result|best part|catch|kicker|truth)\?
+  weight: 2
+  evidence: D
+  example: The result? Chaos.
+  suggestion: '(rephrase) join to the previous sentence: The result was chaos.'
+  added: '2026-12-10'
+- id: phr-let-that-sink-in
+  family: drama-devices
+  kind: regex
+  pattern: \blet that sink in\b|\band that(?:'s| is) the point\b
+  weight: 2
+  evidence: D
+  example: Let that sink in.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-in-conclusion
+  family: closing-summary
+  kind: regex
+  pattern: (?:^|[.!?]\s+)(?:in conclusion|in summary|to sum up|to summarize|all in all),
+  weight: 2
+  evidence: C
+  example: In conclusion, it works.
+  suggestion: (delete) end on the last real point
+  explanation_en: Obligatory closing summary; an older tell, still seen in cheaper models.
+  added: '2026-12-10'
+- id: phr-overall
+  family: closing-summary
+  kind: regex
+  pattern: (?:^|\n)\s*overall,
+  weight: 1
+  evidence: D
+  example: Overall, it works.
+  suggestion: (delete) end on the last real point
+  added: '2026-12-10'
+- id: phr-end-of-day
+  family: closing-summary
+  kind: regex
+  pattern: \bat the end of the day\b
+  weight: 1
+  evidence: D
+  example: At the end of the day, it works.
+  suggestion: in the end, or delete
+  added: '2026-12-10'
+- id: phr-depends-on-needs
+  family: non-commitment
+  kind: regex
+  pattern: \b(?:the choice|it|this) (?:ultimately )?depends on your (?:specific )?(?:needs|goals|situation)\b
+  weight: 2
+  evidence: D
+  example: It depends on your specific needs.
+  suggestion: (rephrase) say which option fits which case
+  added: '2026-12-10'
+- id: phr-both-have-merits
+  family: non-commitment
+  kind: regex
+  pattern: \bboth (?:approaches|options|sides) have their (?:merits|pros and cons)\b
+  weight: 2
+  evidence: D
+  example: Both approaches have their merits.
+  suggestion: (rephrase) pick one and say why
+  added: '2026-12-10'
+- id: phr-hope-this-helps
+  family: chat-leftovers
+  kind: regex
+  pattern: \bi hope this helps\b
+  weight: 4
+  evidence: C
+  example: I hope this helps!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-let-me-know
+  family: chat-leftovers
+  kind: regex
+  pattern: \blet me know if you(?:'d| would)? (?:like|need|want|have)\b
+  weight: 3
+  evidence: C
+  example: Let me know if you'd like more detail.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-would-you-like-me
+  family: chat-leftovers
+  kind: regex
+  pattern: \bwould you like me to\b
+  weight: 3
+  evidence: C
+  example: Would you like me to expand?
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-feel-free
+  family: chat-leftovers
+  kind: regex
+  pattern: \bfeel free to (?:ask|reach out)\b|\bis there anything else\b
+  weight: 2
+  evidence: C
+  example: Feel free to ask more.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-happy-coding
+  family: chat-leftovers
+  kind: regex
+  pattern: \b(?:happy (?:coding|writing)|good luck on your journey)!
+  weight: 2
+  evidence: D
+  example: Happy coding!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-as-an-ai
+  family: chat-leftovers
+  kind: regex
+  pattern: '\bas an ai(?: language model)?\b|\bas a large language model\b'
+  weight: 5
+  evidence: C
+  example: As an AI language model, I
+  suggestion: (delete) leftover from a chat; remove the whole sentence
+  added: '2026-12-10'
+- id: phr-knowledge-cutoff
+  family: chat-leftovers
+  kind: regex
+  pattern: '\bas of my (?:last )?(?:knowledge|training)(?: update| cutoff| data)?\b|\bup to my last training
+    update\b'
+  weight: 5
+  evidence: C
+  example: As of my last knowledge update
+  suggestion: (delete) leftover from a chat; give the date of the information instead
+  added: '2026-12-10'
+- id: phr-no-personal-opinions
+  family: chat-leftovers
+  kind: regex
+  pattern: \bi (?:don't|do not) have (?:personal )?(?:opinions|feelings|experiences)\b
+  weight: 3
+  evidence: D
+  example: I don't have personal opinions
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: phr-sorry-cant
+  family: chat-leftovers
+  kind: regex
+  pattern: \bi(?:'m| am) sorry, but i (?:can(?:'t|not)|am unable)\b
+  weight: 3
+  evidence: D
+  example: I'm sorry, but I can't assist with that.
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: phr-apologies
+  family: chat-leftovers
+  kind: regex
+  pattern: \b(?:my apologies for the confusion|apologies for the (?:oversight|confusion))
+  weight: 3
+  evidence: D
+  example: My apologies for the confusion.
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: phr-absolutely-right
+  family: chat-leftovers
+  kind: regex
+  pattern: \byou(?:'re| are) absolutely right\b
+  weight: 3
+  evidence: C
+  example: You're absolutely right!
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: phr-great-question
+  family: sycophancy
+  kind: regex
+  pattern: \b(?:great|excellent|fascinating|thoughtful|fantastic) question\b
+  weight: 4
+  evidence: C
+  example: Great question!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-what-a-fascinating
+  family: sycophancy
+  kind: regex
+  pattern: \bwhat an? (?:fascinating|thoughtful|great|interesting) (?:question|idea|point)\b
+  weight: 3
+  evidence: C
+  example: What a fascinating question!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-thats-a-great-point
+  family: sycophancy
+  kind: regex
+  pattern: \bthat(?:'s| is) a (?:great|excellent|commendable|fantastic) (?:point|goal|idea)\b
+  weight: 3
+  evidence: D
+  example: That's a great point!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-whether-youre-a
+  family: audience-sweep
+  kind: regex
+  pattern: \bwhether you(?:'re| are) an? [a-z ]{3,25} or an? [a-z ]{3,25}
+  weight: 2
+  evidence: D
+  example: whether you're a beginner or a seasoned pro
+  suggestion: (rephrase) name the real reader
+  added: '2026-12-10'
+- id: phr-scripted-empathy
+  family: scripted-empathy
+  kind: regex
+  pattern: \bi understand how (?:frustrating|difficult|hard|stressful)\b|\bit(?:'s| is) completely normal
+    to feel\b
+  weight: 2
+  evidence: D
+  example: I understand how frustrating this must be.
+  suggestion: (rephrase) say something specific to their situation
+  added: '2026-12-10'
+- id: phr-youve-got-this
+  family: motivational
+  kind: regex
+  pattern: \byou(?:'ve| have) got this\b|\bevery step forward counts\b|\byou(?:'re| are) not alone\b
+  weight: 2
+  evidence: D
+  example: You've got this!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-not-widely-documented
+  family: source-availability-hedge
+  kind: regex
+  pattern: \bnot (?:widely|extensively) (?:available|documented|disclosed|publicly available)\b|\b(?:limited|scarce)
+    in the (?:provided|available)\b|\bin the provided (?:sources|search results)\b|\bbased on (?:the )?available
+    information\b|\bwhile specific details are (?:limited|scarce|not available)\b
+  weight: 3
+  evidence: C
+  era:
+  - gpt5
+  - gpt6
+  example: Details are not widely documented.
+  suggestion: (rephrase) say what is known and cite it, or delete
+  explanation_en: Hedge about source availability; a leading sign of 2026 (Wikipedia).
+  added: '2026-12-10'
+- id: phr-does-not-establish
+  family: source-availability-hedge
+  kind: regex
+  pattern: \bdoes not (?:by itself )?establish\b|\bshould not be confused with\b
+  weight: 3
+  evidence: C
+  era:
+  - gpt6
+  example: does not by itself establish
+  suggestion: (rephrase) state what the source does show
+  added: '2026-12-10'
+- id: phr-treated-as-rather-than
+  family: source-availability-hedge
+  kind: regex
+  pattern: \bshould be (?:treated|presented|regarded) as [^.]{3,60}? rather than\b
+  weight: 3
+  evidence: C
+  era:
+  - gpt6
+  example: should be treated as speculative rather than verified
+  suggestion: (rephrase) say what is verified and what is not
+  added: '2026-12-10'
+- id: phr-consult-professional
+  family: didactic-caveat
+  kind: regex
+  pattern: \bit is crucial to differentiate\b|\balways consult (?:a|with a) (?:professional|doctor|lawyer|specialist)\b
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  example: Always consult a professional.
+  suggestion: (rephrase) say which professional and why, or delete
+  added: '2026-12-10'
+- id: phr-unlock-potential
+  family: marketing-cliche
+  kind: regex
+  pattern: \bunlock(?:ing)? (?:your|the) (?:full )?potential\b|\bunlock the full potential of\b
+  weight: 3
+  evidence: D
+  example: unlock your full potential
+  suggestion: (rephrase) say what the reader will be able to do
+  added: '2026-12-10'
+- id: phr-harness-the-power
+  family: marketing-cliche
+  kind: regex
+  pattern: \b(?:harness(?:ing)?|leverag(?:e|ing)) the power of\b
+  weight: 3
+  evidence: D
+  example: harness the power of AI
+  suggestion: use
+  added: '2026-12-10'
+- id: phr-navigate-complexities
+  family: marketing-cliche
+  kind: regex
+  pattern: \bnavigat(?:e|ing) the complexit(?:y|ies) of\b
+  weight: 3
+  evidence: D
+  example: navigate the complexities of
+  suggestion: handle, deal with
+  added: '2026-12-10'
+- id: phr-next-level
+  family: marketing-cliche
+  kind: regex
+  pattern: \btake [^.]{1,30} to the next level\b
+  weight: 2
+  evidence: D
+  example: take your skills to the next level
+  suggestion: (rephrase) say what improves, by how much
+  added: '2026-12-10'
+- id: phr-comprehensive-guide
+  family: marketing-cliche
+  kind: regex
+  pattern: \ba (?:deep dive|comprehensive guide) (?:into|to)\b
+  weight: 2
+  evidence: D
+  example: A comprehensive guide to Python
+  suggestion: guide, introduction
+  added: '2026-12-10'
+- id: phr-revolutionize-the-way
+  family: marketing-cliche
+  kind: regex
+  pattern: \brevolutioniz(?:e|es|ing) the way\b|\bgame-changer\b
+  weight: 3
+  evidence: D
+  example: will revolutionize the way you work
+  suggestion: change how
+  added: '2026-12-10'
+- id: phr-embark-on-journey
+  family: marketing-cliche
+  kind: regex
+  pattern: \bembark(?:ing)? on a journey\b|\bjourney of self-discovery\b
+  weight: 3
+  evidence: D
+  example: embark on a journey
+  suggestion: start, begin
+  added: '2026-12-10'
+- id: phr-nestled
+  family: promotional-style
+  kind: regex
+  pattern: \bnestled (?:in|within|among|between)\b|\bin the heart of\b|\bnatural beauty\b
+  weight: 2
+  evidence: C
+  example: nestled in the heart of the valley
+  suggestion: in, near
+  added: '2026-12-10'
+- id: phr-rich-history
+  family: promotional-style
+  kind: regex
+  pattern: \b(?:rich (?:history|cultural heritage|tapestry)|diverse array|commitment to)\b
+  weight: 2
+  evidence: C
+  era:
+  - gpt4
+  example: a rich history
+  suggestion: (rephrase) give one dated fact about the place
+  added: '2026-12-10'
+- id: phr-bcomplex-tapestry-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bcomplex tapestry\b
+  weight: 2
+  evidence: B
+  example: a complex tapestry
+  suggestion: mix, combination
+  added: '2026-12-10'
+- id: phr-bblur-s-red-ring-the-lines-between-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bblur(?:s|red|ring)? the lines? between\b
+  weight: 2
+  evidence: B
+  example: blur the line between
+  suggestion: (rephrase) say what overlaps with what
+  added: '2026-12-10'
+- id: phr-bcan-vary-depending-on-the-specific-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bcan vary depending on the specific\b
+  weight: 2
+  evidence: B
+  example: can vary depending on the specific
+  suggestion: depends on
+  added: '2026-12-10'
+- id: phr-bhighly-recommend-ed-for-anyone-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bhighly recommend(?:ed)? for anyone\b
+  weight: 2
+  evidence: B
+  example: highly recommend for anyone
+  suggestion: (rephrase) say who will enjoy it and why
+  added: '2026-12-10'
+- id: phr-bi-am-writing-to-provide-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bi am writing to provide\b
+  weight: 2
+  evidence: B
+  example: I am writing to provide
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-bis-a-compelling-read-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bis a compelling read\b
+  weight: 2
+  evidence: B
+  example: is a compelling read
+  suggestion: (rephrase) say what makes it worth reading
+  added: '2026-12-10'
+- id: phr-bprofound-connection-between-b-boffering
+  family: pangram-phrases
+  kind: regex
+  pattern: \bprofound connection between\b|\boffering profound\b
+  weight: 2
+  evidence: B
+  example: offering profound insights
+  suggestion: (rephrase) say what the connection is
+  added: '2026-12-10'
+- id: phr-bread-for-anyone-interested-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bread for anyone interested\b
+  weight: 2
+  evidence: B
+  example: a must-read for anyone interested
+  suggestion: (rephrase) say who it is for
+  added: '2026-12-10'
+- id: phr-brecently-had-the-pleasure-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \brecently had the pleasure\b
+  weight: 2
+  evidence: B
+  example: recently had the pleasure of
+  suggestion: recently
+  added: '2026-12-10'
+- id: phr-byou-or-someone-you-know-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \byou or someone you know\b
+  weight: 2
+  evidence: B
+  example: If you or someone you know
+  suggestion: (rephrase) address the reader directly
+  added: '2026-12-10'
+- id: phr-byou-re-are-touching-on-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \byou(?:'re| are) touching on\b
+  weight: 2
+  evidence: B
+  example: You're touching on
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-bis-a-great-question-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bis a great question\b
+  weight: 2
+  evidence: B
+  example: That is a great question
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-ba-sense-of-purpose-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \ba sense of purpose\b
+  weight: 2
+  evidence: B
+  example: a sense of purpose
+  suggestion: purpose
+  added: '2026-12-10'
+- id: phr-bare-committed-to-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bare committed to\b
+  weight: 2
+  evidence: B
+  example: we are committed to
+  suggestion: (rephrase) say what you do, not that you are committed
+  added: '2026-12-10'
+- id: phr-bweight-of-unspoken-b
+  family: pangram-phrases
+  kind: regex
+  pattern: \bweight of unspoken\b
+  weight: 2
+  evidence: B
+  example: the weight of unspoken words
+  suggestion: (rephrase) say what was left unsaid
+  added: '2026-12-10'
+- id: phr-absolutely-opener
+  family: chat-openers
+  kind: regex
+  pattern: ^\s*absolutely!
+  weight: 2
+  evidence: D
+  example: Absolutely! Let's begin.
+  suggestion: (delete) start with the content itself
+  added: '2026-12-10'
+- id: phr-heres-why
+  family: chat-openers
+  kind: regex
+  pattern: '\bhere(?:''s| is) why:'
+  weight: 2
+  evidence: D
+  example: 'Here''s why:'
+  suggestion: because
+  added: '2026-12-10'
+- id: phr-hope-helps-short
+  family: chat-leftovers
+  kind: regex
+  pattern: \bhope this helps\b
+  weight: 3
+  evidence: C
+  example: Hope this helps!
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-cant-browse
+  family: chat-leftovers
+  kind: regex
+  pattern: \bi can(?:'t|not) browse the internet\b
+  weight: 3
+  evidence: D
+  example: I can't browse the internet, but
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: phr-detailed-breakdown
+  family: chat-leftovers
+  kind: regex
+  pattern: \bmore detailed breakdown\b|\bhere is a [^.]{0,40}(?:check|verify|confirm)[^.]{0,40}before
+    (?:publishing|submitting)\b
+  weight: 3
+  evidence: C
+  example: Here is a version to check before publishing.
+  suggestion: (delete) leftover from a chat
+  added: '2026-12-10'
+- id: phr-by-doing-you-can
+  family: chat-leftovers
+  kind: regex
+  pattern: \bby (?:doing|using|following|implementing) [^,.]{3,40}, you can\b
+  weight: 1
+  evidence: D
+  example: By following these steps, you can win.
+  suggestion: '(rephrase) say the result directly: Following these steps wins.'
+  added: '2026-12-10'
+- id: phr-cornerstone
+  family: inflated-significance
+  kind: regex
+  pattern: \b(?:serves|stands) as (?:a|the) cornerstone of\b
+  weight: 3
+  evidence: D
+  example: serves as a cornerstone of modern life
+  suggestion: (rephrase) say what it supports, with a fact
+  added: '2026-12-10'
+- id: phr-and-honestly
+  family: drama-devices
+  kind: regex
+  pattern: \band honestly\?
+  weight: 2
+  evidence: D
+  example: And honestly? That's okay.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-at-its-core
+  family: marketing-cliche
+  kind: regex
+  pattern: \bat its core\b|\ba nod to\b|\bdive deeper\b|\bworth flagging\b
+  weight: 1
+  evidence: D
+  example: At its core, it is a tool.
+  suggestion: '(delete) or say it plainly: it is a tool'
+  added: '2026-12-10'
+- id: phr-want-to-be-careful
+  family: marketing-cliche
+  kind: regex
+  pattern: \bi want to be careful here\b
+  weight: 2
+  evidence: D
+  example: I want to be careful here.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-hope-email
+  family: pangram-phrases
+  kind: regex
+  pattern: \bi hope this (?:email|message) finds you well\b
+  weight: 2
+  evidence: B
+  example: I hope this email finds you well.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: phr-is-listed-in
+  family: notability-emphasis
+  kind: regex
+  pattern: \b(?:is listed in|their professional profile lists)\b
+  weight: 2
+  evidence: C
+  example: He is listed in several registries.
+  suggestion: (rephrase) say what the listing proves, or delete
+  added: '2026-12-10'

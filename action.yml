@@ -1,0 +1,55 @@
+name: clichefix
+description: Flag stock LLM phrasing in docs and pull request descriptions. An editing aid, not an AI detector.
+branding:
+  icon: edit-3
+  color: yellow
+inputs:
+  paths:
+    description: Files or folders to check, separated by spaces.
+    default: "."
+  fail-above:
+    description: Fail the job if the worst score is above this number (0-100). Empty means report only.
+    default: ""
+  mode:
+    description: Text type (general, business, fiction, social, docs, auto). Empty uses the config file.
+    default: ""
+  check-pr-body:
+    description: Also check the pull request description ("true" or "false").
+    default: "false"
+  python-version:
+    description: Python version to run with.
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install clichefix
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+    - name: Check files
+      shell: bash
+      env:
+        CF_PATHS: ${{ inputs.paths }}
+        CF_FAIL: ${{ inputs.fail-above }}
+        CF_MODE: ${{ inputs.mode }}
+      run: |
+        args=()
+        [ -n "$CF_FAIL" ] && args+=(--fail-above "$CF_FAIL")
+        [ -n "$CF_MODE" ] && args+=(--mode "$CF_MODE")
+        # shellcheck disable=SC2086  # paths are split on spaces on purpose
+        clichefix check $CF_PATHS "${args[@]}"
+    - name: Check pull request description
+      if: ${{ inputs.check-pr-body == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        CF_PR_BODY: ${{ github.event.pull_request.body }}
+        CF_FAIL: ${{ inputs.fail-above }}
+        CF_MODE: ${{ inputs.mode }}
+      run: |
+        args=()
+        [ -n "$CF_FAIL" ] && args+=(--fail-above "$CF_FAIL")
+        [ -n "$CF_MODE" ] && args+=(--mode "$CF_MODE")
+        if [ -z "${CF_PR_BODY//[[:space:]]/}" ]; then echo "The pull request description is empty, nothing to check."; exit 0; fi
+        printf '%s' "$CF_PR_BODY" | clichefix check --no-config "${args[@]}"

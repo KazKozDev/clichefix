@@ -1,0 +1,110 @@
+category: tonal
+markers:
+- id: ton-right-to
+  family: sycophancy
+  kind: regex
+  pattern: \byou(?:'re| are) absolutely right to\b
+  weight: 3
+  evidence: C
+  example: You're absolutely right to ask.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: ton-revolutionize
+  family: hype
+  kind: regex
+  pattern: \bthis will revolutionize\b|\bexciting opportunit(?:y|ies) for growth\b
+  weight: 3
+  evidence: D
+  example: an exciting opportunity for growth
+  suggestion: (rephrase) say what changes and for whom
+  added: '2026-12-10'
+- id: ton-empower-teams
+  family: hype
+  kind: regex
+  pattern: \bempower(?:s|ing)? (?:teams|users|businesses|people) to\b
+  weight: 2
+  evidence: D
+  example: empower teams to achieve more
+  suggestion: (rephrase) say what the teams can now do
+  added: '2026-12-10'
+- id: ton-approach-responsibly
+  family: non-commitment
+  kind: regex
+  pattern: \bit(?:'s| is) important to approach this responsibly\b
+  weight: 2
+  evidence: D
+  example: It's important to approach this responsibly.
+  suggestion: (rephrase) say the specific risk
+  added: '2026-12-10'
+- id: ton-faux-casual-slang
+  family: faux-casual
+  kind: regex
+  pattern: \b(?:no (?:fluff|nonsense)|lowkey|real talk)\b
+  weight: 1
+  evidence: D
+  example: No fluff, just results.
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: ton-apologize-confusion
+  family: sycophancy
+  kind: regex
+  pattern: \bi apologi[sz]e for (?:the|any) (?:confusion|inconvenience|misunderstanding)\b
+  weight: 2
+  evidence: D
+  example: I apologize for the confusion.
+  suggestion: (delete) a chat leftover; correct the text instead
+  added: '2026-12-10'
+- id: ton-great-choice
+  family: sycophancy
+  kind: regex
+  pattern: \b(?:great|excellent|smart|wise) (?:choice|move|decision)[!.]
+  weight: 1
+  evidence: D
+  example: Great choice!
+  suggestion: (delete) praise for the reader's choice adds nothing
+  added: '2026-12-10'
+- id: ton-rest-assured
+  family: sycophancy
+  kind: regex
+  pattern: \brest assured\b
+  weight: 1
+  evidence: D
+  example: Rest assured, we are on it.
+  suggestion: (rephrase) state the fact or the date instead of reassuring
+  added: '2026-12-10'
+- id: ton-thrilled-to-announce
+  family: hype
+  kind: regex
+  pattern: \bwe(?:'re| are) (?:thrilled|excited|delighted|proud|pleased) to (?:announce|introduce|share)\b
+  weight: 2
+  evidence: D
+  example: We are thrilled to announce
+  suggestion: '(rephrase) just announce it: ''We opened ...'''
+  added: '2026-12-10'
+- id: ton-dedicated-to-providing
+  family: hype
+  kind: regex
+  pattern: \b(?:dedicated|committed) to (?:providing|delivering|excellence|serving)\b
+  weight: 2
+  evidence: D
+  example: dedicated to providing exceptional service
+  suggestion: (rephrase) say what you actually do, with a number or an example
+  added: '2026-12-10'
+- id: ton-passionate-about
+  family: hype
+  kind: regex
+  pattern: \b(?:we are|i am|i'm) passionate about\b
+  weight: 1
+  evidence: D
+  example: We are passionate about quality.
+  suggestion: (rephrase) show it with a specific detail instead of saying it
+  added: '2026-12-10'
+- id: ton-hedge-potentially
+  family: non-commitment
+  kind: regex
+  pattern: \b(?:may|might|could) potentially\b
+  weight: 1
+  evidence: D
+  example: may potentially lead to
+  suggestion: may / could (drop 'potentially')
+  added: '2026-12-10'

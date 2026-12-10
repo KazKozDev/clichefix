@@ -1,0 +1,52 @@
+{
+ "biz-01": {
+  "msg": "Write an email to a customer apologising for a delayed shipment and explaining what happens next. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use these words and phrases: 'are committed to'.\nDo not use bold for emphasis or as labels at the start of list items.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 78,
+  "words0": 327
+ },
+ "biz-02": {
+  "msg": "Write a short internal memo announcing that the team will move from weekly to biweekly planning meetings. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use bold for emphasis or as labels at the start of list items.\nAvoid em dashes; use commas, periods or parentheses.\nDo not default to lists of exactly three items.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 98,
+  "words0": 357
+ },
+ "aca-01": {
+  "msg": "Write the abstract of a paper on how sleep duration affects exam performance in university students. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use these words and phrases: 'notably'.\nDo not use bold for emphasis or as labels at the start of list items.\nVary sentence length; mix short and long sentences.\nDo not default to lists of exactly three items.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 39,
+  "words0": 368
+ },
+ "aca-02": {
+  "msg": "Write the introduction paragraph of a literature review on remote work and productivity. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use these words and phrases: 'intricate', 'multifaceted', 'reflecting', 'interplay', 'foster', 'harness', 'fundamentally', 'landscape', 'nuanced', 'enhances', 'ultimately', 'nuances'.\nVary sentence length; mix short and long sentences.\nDo not default to lists of exactly three items.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 92,
+  "words0": 343
+ },
+ "doc-01": {
+  "msg": "Write the 'Getting started' section of a README for a command-line tool that renames files in bulk. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use bold for emphasis or as labels at the start of list items.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 42,
+  "words0": 370
+ },
+ "doc-02": {
+  "msg": "Write API documentation for a function that retries an HTTP request with exponential backoff. Write about 400 words.\n\nWrite like a person, not a template.\nWrite headings in sentence case, not Title Case.\nAvoid em dashes; use commas, periods or parentheses.\nDo not default to lists of exactly three items.",
+  "score0": 22,
+  "words0": 410
+ },
+ "fic-01": {
+  "msg": "Write the opening scene of a short story set in a small coastal town in winter. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use these words and phrases: 'intricate'.",
+  "score0": 25,
+  "words0": 448
+ },
+ "fic-02": {
+  "msg": "Write a scene in which two siblings argue while clearing out their late mother's flat. Write about 400 words.\n\nWrite like a person, not a template.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 21,
+  "words0": 385
+ },
+ "soc-01": {
+  "msg": "Write a blog post about learning to cook as an adult. Write about 400 words.\n\nWrite like a person, not a template.\nAvoid em dashes; use commas, periods or parentheses.\nDo not default to lists of exactly three items.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 68,
+  "words0": 395
+ },
+ "soc-02": {
+  "msg": "Write a Reddit reply to someone asking whether it is worth learning a second language in their forties. Write about 400 words.\n\nWrite like a person, not a template.\nDo not use these words and phrases: 'effortlessly'.\nDo not use bold for emphasis or as labels at the start of list items.\nAvoid em dashes; use commas, periods or parentheses.\nRepeat plain words where a person would; do not swap in a new synonym each time.",
+  "score0": 87,
+  "words0": 391
+ }
+}

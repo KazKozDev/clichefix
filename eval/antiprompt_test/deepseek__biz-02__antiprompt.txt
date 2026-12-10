@@ -1,0 +1,23 @@
+Subject: Planning meeting moving to every other week
+
+Hi everyone,
+
+A quick note about a change to our planning meeting. Starting the week after next, we'll move from meeting every week to meeting every other week. Same day, same time, same agenda, just half as often.
+
+This isn't a decision I made lightly, and it isn't a signal that planning matters less. If anything, it's the opposite. For a while now the weekly meeting has felt like it was running on momentum rather than need. We'd gather, go around the room, and a lot of what got said was either too early to decide or already handled in Slack. Meanwhile the actual work kept getting squeezed. So we're going to try giving the work more room and the meeting less, and see how it goes.
+
+A few practical things:
+
+The off weeks aren't free-for-all weeks. If something urgent comes up that genuinely needs the whole team, we can still call a meeting. Just flag it to me and we'll find time. I'd rather we do that occasionally than sit through a standing meeting that isn't earning its slot.
+
+Planning documents should still be updated as you go. The meeting is where we align, not where the planning happens. Keep notes current so the biweekly meeting can focus on decisions and tradeoffs instead of status updates.
+
+I know some of you like the weekly rhythm, and I get that. It's a useful forcing function. If after a month or two it's clear we're drifting or things are falling through the cracks, we'll revisit it. This is an experiment, not a permanent law.
+
+One more thing. The first biweekly meeting will be a little longer than usual so we can cover two weeks of ground and settle into the new format. After that we'll aim to keep it tight.
+
+If you have thoughts or concerns, come talk to me. I'd rather hear them now than after we've been doing this for a while and everyone's quietly annoyed.
+
+Thanks,
+
+[Your name]

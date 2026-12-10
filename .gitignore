@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+eval/corpus/**/*.txt
+!eval/corpus/**/.gitkeep
+eval/results/*
+!eval/results/.gitkeep
+eval/corpus/meta.csv.bak
+eval/edit_me/*.txt

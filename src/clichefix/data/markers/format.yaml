@@ -1,0 +1,209 @@
+category: format
+markers:
+- id: fmt-bold-label-bullet
+  family: markdown
+  kind: regex
+  pattern: ^\s*[-*]\s+\*\*[^*\n]{1,40}:?\*\*:?
+  weight: 3
+  evidence: B
+  example: '- **Scalability:** grows with you'
+  suggestion: (rephrase) write the points as plain sentences or a plain list without bold labels
+  explanation_en: 'Bold label at the start of a list item; Pangram: bold type 43x.'
+  added: '2026-12-10'
+- id: fmt-bold-inline
+  family: markdown
+  kind: regex
+  pattern: \*\*[^*\n]{2,60}\*\*
+  weight: 1
+  evidence: B
+  example: This is **crucial** for success
+  suggestion: remove the bold unless it is a real warning or term
+  added: '2026-12-10'
+- id: fmt-horizontal-rule
+  family: markdown
+  kind: regex
+  pattern: ^\s*(?:-{3,}|\*{3,}|_{3,})\s*$
+  weight: 1
+  evidence: C
+  example: '---'
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: fmt-numbered-bold
+  family: markdown
+  kind: regex
+  pattern: ^\s*\d+\.\s+\*\*[^*\n]{1,50}\*\*
+  weight: 2
+  evidence: B
+  example: '1. **Plan**: decide scope'
+  suggestion: (rephrase) keep the numbered list, drop the bold
+  added: '2026-12-10'
+- id: fmt-check-cross-rocket
+  family: emoji-symbols
+  kind: regex
+  pattern: '[✅❌🚀💡✔]'
+  weight: 3
+  evidence: B
+  example: ✅ Save time
+  suggestion: (delete)
+  explanation_en: 'Specific symbols: ✅ 167x, 🚀 26x, ❌ 24x (Pangram). Emoji in general are barely above
+    normal.'
+  added: '2026-12-10'
+- id: fmt-keycap-digits
+  family: emoji-symbols
+  kind: regex
+  pattern: '[0-9]️?⃣'
+  weight: 3
+  evidence: B
+  example: 1️⃣ First step
+  suggestion: '1.'
+  added: '2026-12-10'
+- id: fmt-arrows-and-symbols
+  family: emoji-symbols
+  kind: regex
+  pattern: '[→⚠≈─]'
+  weight: 2
+  evidence: B
+  example: Input → Output
+  suggestion: '(rephrase) use words: to, becomes, leads to'
+  explanation_en: 'Rare symbols: ─ 940x, ≈ 241x, ⚠ 57x, → 48x; may also mean the text was ''humanized''.'
+  added: '2026-12-10'
+- id: fmt-emoji-heading
+  family: emoji-symbols
+  kind: regex
+  pattern: ^#{1,4}\s*[\U0001F300-\U0001FAFF]
+  weight: 2
+  evidence: C
+  example: '## 🚀 Getting started'
+  suggestion: remove the emoji from the heading
+  added: '2026-12-10'
+- id: fmt-spaced-em-dash
+  family: typography
+  kind: regex
+  pattern: \w\s—\s\w
+  weight: 2
+  evidence: C
+  example: It works — mostly.
+  suggestion: use a comma, colon or full stop
+  explanation_en: Spaced em dash; depends on model and date (Gemini 3 Pro uses it less than people).
+  added: '2026-12-10'
+- id: fmt-unspaced-em-dash
+  family: typography
+  kind: regex
+  pattern: \w—\w
+  weight: 1
+  evidence: B
+  example: It's simple—yet powerful.
+  suggestion: use a comma, colon or full stop
+  added: '2026-12-10'
+- id: fmt-title-case-line
+  family: typography
+  kind: regex
+  pattern: ^(?-i:(?:[A-Z][a-z']*\s){3,}[A-Z][a-z']*)\s*$
+  weight: 2
+  evidence: C
+  example: How To Build A Successful Brand
+  suggestion: 'use sentence case: How to build a successful brand'
+  added: '2026-12-10'
+- id: fmt-invisible-unicode
+  family: technical-traces
+  kind: regex
+  pattern: '[​‌‍⁠  ]'
+  weight: 2
+  evidence: B
+  example: zero​width
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: fmt-utm-source
+  family: technical-traces
+  kind: regex
+  pattern: utm_source=(?:chatgpt\.com|openai|copilot\.com)|referrer=grok\.com
+  weight: 5
+  evidence: C
+  example: https://example.com/?utm_source=chatgpt.com
+  suggestion: (delete) remove the utm_source parameter
+  explanation_en: 'Tracking tag in a link: a chatbot took part in finding the source (does not prove authorship).'
+  added: '2026-12-10'
+- id: fmt-oaicite
+  family: technical-traces
+  kind: regex
+  pattern: contentReference\[oaicite:\d+\]|\bturn\d+(?:search|view)\d+\b
+  weight: 5
+  evidence: C
+  example: contentReference[oaicite:1]{index=1}
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: fmt-backref-arrow
+  family: technical-traces
+  kind: regex
+  pattern: ↩\d*
+  weight: 3
+  evidence: C
+  example: footnote ↩2
+  suggestion: (delete)
+  added: '2026-12-10'
+- id: fmt-code-fence-open
+  family: technical-traces
+  kind: regex
+  pattern: '```[a-z]*\n'
+  weight: 2
+  evidence: C
+  example: '```python
+
+    '
+  suggestion: (rephrase) check that the fence was meant to be in the text
+  added: '2026-12-10'
+- id: fmt-reversed-link
+  family: markdown
+  kind: regex
+  pattern: \[https?://[^\]\s]+\]\([^)\s]+\)
+  weight: 3
+  evidence: C
+  example: '[https://example.org](Example)'
+  suggestion: 'swap the order: [text](url)'
+  explanation_en: 'Link with swapped order [url](text): a typical error when copying out of a chat.'
+  added: '2026-12-10'
+- id: fmt-example-com-source
+  family: technical-traces
+  kind: regex
+  pattern: \bexample\.com/(?:\w+/)*\w*source\w*\b
+  weight: 2
+  evidence: C
+  example: https://example.com/source1
+  suggestion: replace with the real source URL or remove the claim
+  added: '2026-12-10'
+- id: fmt-bracket-placeholder
+  family: placeholders
+  kind: regex
+  pattern: \[(?:Your|Insert|Add|Describe|Enter|Evidence to be)[^\]\n]{2,50}\]
+  weight: 4
+  evidence: C
+  example: '[Your Email Address]'
+  suggestion: fill in the placeholder or remove it
+  added: '2026-12-10'
+- id: fmt-date-placeholder
+  family: placeholders
+  kind: regex
+  pattern: \b(?:20\d\d|19\d\d)-(?:XX|xx)(?:-(?:XX|xx))?\b
+  weight: 4
+  evidence: C
+  example: 2025-XX-XX
+  suggestion: fill in the real date
+  added: '2026-12-10'
+- id: fmt-upper-placeholder
+  family: placeholders
+  kind: regex
+  pattern: \b(?:INSERT|PASTE)_[A-Z0-9_]{3,40}\b
+  weight: 4
+  evidence: C
+  example: INSERT_SOURCE_URL_1
+  suggestion: fill in the real value
+  added: '2026-12-10'
+- id: fmt-add-your-placeholder
+  family: placeholders
+  kind: regex
+  pattern: \(Add your [^)]{3,40}\)
+  weight: 4
+  evidence: C
+  example: (Add your channel URL here)
+  suggestion: fill in the real value or remove it
+  added: '2026-12-10'

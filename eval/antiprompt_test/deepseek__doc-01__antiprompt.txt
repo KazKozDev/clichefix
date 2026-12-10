@@ -1,0 +1,29 @@
+## Getting started
+
+Install it with pip:
+
+textCopyDownloadpip install bulkname
+
+That gives you a `bulkname` command. Check it worked:
+
+textCopyDownloadbulkname --version
+
+Now find a folder with some files you'd like to rename. Don't point it at anything important the first time. Make a test folder, copy a handful of files into it, and play there.
+
+The basic idea is that you give `bulkname` a pattern, and the pattern can contain placeholders that get filled in for each file. Say you have a folder of photos named `IMG_0001.jpg` and so on, and you want them named by date taken. From inside that folder:
+
+textCopyDownloadbulkname --pattern "{date:%Y-%m-%d}_{n}.jpg"
+
+`{date}` pulls the date from the file's metadata, `{n}` is a counter that starts at 1, and the rest is literal text. Every file gets a new name in one go.
+
+By default `bulkname` does a dry run. It prints what it would rename and exits without touching anything. Look at the output. If it looks right, run the same command again with `--go`:
+
+textCopyDownloadbulkname --pattern "{date:%Y-%m-%d}_{n}.jpg" --go
+
+Other placeholders you'll probably want: `{name}` is the original filename without its extension, `{ext}` is the extension, and `{parent}` is the name of the containing folder. You can use several in one pattern. A common one is `{parent}_{n}{ext}`, which numbers files within each folder and keeps the original extension.
+
+If your files are spread across subfolders, add `--recursive`. If a rename would collide with an existing file, `bulkname` skips that file and tells you, rather than overwriting. You can pass `--on-collision=skip|suffix|overwrite` to change that behaviour; the default is `skip`.
+
+To undo the last run, there's `bulkname --undo`. It reads the log it wrote on the previous `--go` run and puts everything back. It only remembers the most recent run, so if you're doing something elaborate, commit or copy the folder first.
+
+Run `bulkname --help` for the full list of placeholders and flags.

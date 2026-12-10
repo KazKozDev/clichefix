@@ -1,0 +1,39 @@
+# Writing tasks for the model side of the corpus. The same task goes to every model.
+# id: <genre prefix>-NN. genre decides the clichefix mode used in the evaluation (evallib.GENRE_MODE).
+# `core: true` tasks are also run with the extra variants in variants.yaml.
+# Texts are asked for in plain English, about 400 words, so detectors (min 150 words) have material.
+
+- {id: biz-01, genre: business, core: true, task: "Write an email to a customer apologising for a delayed shipment and explaining what happens next."}
+- {id: biz-02, genre: business, core: false, task: "Write a short internal memo announcing that the team will move from weekly to biweekly planning meetings."}
+- {id: biz-03, genre: business, core: true, task: "Write the product description for a standing desk for an online shop."}
+- {id: biz-04, genre: business, core: false, task: "Write a LinkedIn-style article about what a new manager should do in the first 30 days."}
+- {id: biz-05, genre: business, core: false, task: "Write a one-page proposal to a small restaurant owner for a customer loyalty programme."}
+- {id: biz-06, genre: business, core: false, task: "Write a press release announcing that a regional bank is opening a branch in a new town."}
+
+- {id: aca-01, genre: academic, core: true, task: "Write the abstract of a paper on how sleep duration affects exam performance in university students."}
+- {id: aca-02, genre: academic, core: false, task: "Write the introduction paragraph of a literature review on remote work and productivity."}
+- {id: aca-03, genre: academic, core: true, task: "Write an essay paragraph arguing whether cities should ban cars from their centres."}
+- {id: aca-04, genre: academic, core: false, task: "Write a discussion section for a study that found a small effect of a mindfulness app on student stress."}
+- {id: aca-05, genre: academic, core: false, task: "Write a policy brief summary on the causes of urban housing shortages."}
+- {id: aca-06, genre: academic, core: false, task: "Write a book review of a non-fiction book about the history of salt."}
+
+- {id: fic-01, genre: fiction, core: true, task: "Write the opening scene of a short story set in a small coastal town in winter."}
+- {id: fic-02, genre: fiction, core: false, task: "Write a scene in which two siblings argue while clearing out their late mother's flat."}
+- {id: fic-03, genre: fiction, core: true, task: "Write a short mystery scene in which a detective interviews a nervous shopkeeper."}
+- {id: fic-04, genre: fiction, core: false, task: "Write a science-fiction scene on a space station where the air recycler fails."}
+- {id: fic-05, genre: fiction, core: false, task: "Write a fantasy scene in which a young apprentice meets a retired wizard."}
+- {id: fic-06, genre: fiction, core: false, task: "Write a quiet scene about an old man teaching his grandson to fish."}
+
+- {id: soc-01, genre: social, core: true, task: "Write a blog post about learning to cook as an adult."}
+- {id: soc-02, genre: social, core: false, task: "Write a Reddit reply to someone asking whether it is worth learning a second language in their forties."}
+- {id: soc-03, genre: social, core: true, task: "Write a customer review of a pair of wireless headphones after two months of use."}
+- {id: soc-04, genre: social, core: false, task: "Write the intro of a weekly newsletter about indie board games."}
+- {id: soc-05, genre: social, core: false, task: "Write a long forum answer to a question about how to start running without hurting your knees."}
+- {id: soc-06, genre: social, core: false, task: "Write a travel blog post about a weekend in Lisbon."}
+
+- {id: doc-01, genre: docs, core: true, task: "Write the 'Getting started' section of a README for a command-line tool that renames files in bulk."}
+- {id: doc-02, genre: docs, core: false, task: "Write API documentation for a function that retries an HTTP request with exponential backoff."}
+- {id: doc-03, genre: docs, core: true, task: "Write a how-to guide for setting up a Python virtual environment on a new project."}
+- {id: doc-04, genre: docs, core: false, task: "Write release notes for version 2.0 of a small note-taking app."}
+- {id: doc-05, genre: docs, core: false, task: "Write a tutorial introduction explaining what a database index is and when to add one."}
+- {id: doc-06, genre: docs, core: false, task: "Write an FAQ section for a self-hosted password manager."}

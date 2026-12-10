@@ -1,0 +1,87 @@
+# Legitimate technical or literal uses that must not count as clichés.
+# Read by dictionary.load_markers(): each context is added to the marker's `exclude` list,
+# and a marker hit inside one of its contexts is ignored. Matching is case-insensitive.
+# The context must contain the marker's word (checked at load time). Add one entry per phrase.
+
+# robust: statistics / optimisation
+- {marker: lex-robust, context: "robust standard errors"}
+- {marker: lex-robust, context: "robust standard error"}
+- {marker: lex-robust, context: "robust regression"}
+- {marker: lex-robust, context: "robust statistics"}
+- {marker: lex-robust, context: "robust optimization"}
+- {marker: lex-robust, context: "robust optimisation"}
+- {marker: lex-robust, context: "robust estimator"}
+- {marker: lex-robust, context: "robust estimators"}
+# pivotal: clinical research
+- {marker: lex-pivotal, context: "pivotal trial"}
+- {marker: lex-pivotal, context: "pivotal trials"}
+- {marker: lex-pivotal, context: "pivotal study"}
+- {marker: lex-pivotal, context: "pivotal studies"}
+- {marker: lex-pivotal, context: "pivotal quantity"}
+# landscape: page orientation, photography, architecture
+- {marker: lex-landscape, context: "landscape photography"}
+- {marker: lex-landscape, context: "landscape orientation"}
+- {marker: lex-landscape, context: "landscape mode"}
+- {marker: lex-landscape, context: "landscape architecture"}
+- {marker: lex-landscape, context: "landscape painting"}
+# underscore: the character
+- {marker: lex-underscore, context: "underscore character"}
+- {marker: lex-underscore, context: "underscore characters"}
+- {marker: lex-underscore, context: "leading underscore"}
+- {marker: lex-underscore, context: "trailing underscore"}
+- {marker: lex-underscore, context: "double underscore"}
+- {marker: lex-underscore, context: "single underscore"}
+# tapestry: the fabric
+- {marker: lex-tapestry, context: "Bayeux Tapestry"}
+- {marker: lex-tapestry, context: "tapestry weaving"}
+- {marker: lex-tapestry, context: "woven tapestry"}
+# beacon: devices and protocols
+- {marker: lex-beacon, context: "bluetooth beacon"}
+- {marker: lex-beacon, context: "bluetooth beacons"}
+- {marker: lex-beacon, context: "beacon frame"}
+- {marker: lex-beacon, context: "beacon frames"}
+- {marker: lex-beacon, context: "tracking beacon"}
+# testament: the Bible, wills
+- {marker: lex-testament, context: "Old Testament"}
+- {marker: lex-testament, context: "New Testament"}
+- {marker: lex-testament, context: "last will and testament"}
+# foster: care system
+- {marker: lex-foster, context: "foster care"}
+- {marker: lex-foster, context: "foster parent"}
+- {marker: lex-foster, context: "foster parents"}
+- {marker: lex-foster, context: "foster home"}
+- {marker: lex-foster, context: "foster child"}
+- {marker: lex-foster, context: "foster children"}
+# leverage: finance
+- {marker: lex-leverage, context: "financial leverage"}
+- {marker: lex-leverage, context: "operating leverage"}
+- {marker: lex-leverage, context: "leveraged buyout"}
+# harness: hardware and testing
+- {marker: lex-harness, context: "safety harness"}
+- {marker: lex-harness, context: "wiring harness"}
+- {marker: lex-harness, context: "test harness"}
+# realm: software and networks
+- {marker: lex-realm, context: "Kerberos realm"}
+- {marker: lex-realm, context: "authentication realm"}
+- {marker: lex-realm, context: "Realm database"}
+# paradigm: programming
+- {marker: lex-paradigm, context: "programming paradigm"}
+- {marker: lex-paradigm, context: "programming paradigms"}
+# symphony: music
+- {marker: lex-symphony, context: "symphony orchestra"}
+- {marker: lex-symphony, context: "Symphony No"}
+# vital: medicine
+- {marker: lex-vital, context: "vital signs"}
+- {marker: lex-vital, context: "vital sign"}
+- {marker: lex-vital, context: "vital statistics"}
+# seamless: manufacturing
+- {marker: lex-seamless, context: "seamless pipe"}
+- {marker: lex-seamless, context: "seamless tube"}
+- {marker: lex-seamless, context: "seamless steel"}
+# journey: UX terms
+- {marker: lex-journey, context: "user journey"}
+- {marker: lex-journey, context: "customer journey"}
+- {marker: lex-journey, context: "journey map"}
+# elevate: privileges
+- {marker: lex-elevate, context: "elevate privileges"}
+- {marker: lex-elevate, context: "elevated privileges"}

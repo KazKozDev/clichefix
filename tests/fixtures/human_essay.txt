@@ -1,0 +1,7 @@
+We moved the whole team home in March 2020 and I hated it for about four months. Not the work. The work was fine. What I missed was walking past Priya's desk and hearing her swear at the build server, which told me more about the state of the release than any status meeting ever did.
+
+By June we'd settled into a rhythm of sorts. Standup moved to 9:40 because Tomasz does school drop-off, and nobody argued. We tried Slack huddles, then gave up on them after a week because half of us kept muting. Plain old email got a second life, and honestly it was fine, perhaps even better, since you could write a proper paragraph instead of a chat fragment.
+
+Some things never did work. Pairing on a bad connection is miserable. Onboarding the two juniors we hired in autumn was the hardest part of the year; Dana spent most of October on calls with them, and I think she aged a little.
+
+What I would tell a manager starting this today is simple. Pay for decent headsets. Write things down in order to avoid explaining them five times. Check in with people individually, because the quiet ones will not tell you they are struggling in a group call. And let the schedule be a bit loose. The fact that someone answers at 7pm does not mean they should.

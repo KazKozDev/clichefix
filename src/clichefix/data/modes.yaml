@@ -1,0 +1,7 @@
+# Weight multipliers per category for each text mode (applied to matches and signals; see modes.py).
+# 'human' holds counter-signals, kept at 1.0.
+general:  {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.0, tonal: 1.0, fiction: 0.3, human: 1.0}
+business: {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.0, tonal: 1.0, fiction: 0.0, human: 1.0}
+fiction:  {lexical: 0.5, phrasal: 0.5, structural: 0.5, format: 0.0, tonal: 0.5, fiction: 1.5, human: 1.0}
+social:   {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.2, tonal: 1.0, fiction: 0.0, human: 1.0}
+docs:     {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 0.3, tonal: 1.0, fiction: 0.0, human: 1.0}

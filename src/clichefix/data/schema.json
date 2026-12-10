@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "clichefix marker file",
+  "type": "object",
+  "required": ["category", "markers"],
+  "properties": {
+    "category": {"enum": ["lexical", "phrasal", "structural", "format", "tonal", "fiction"]},
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "kind", "pattern", "weight", "evidence", "example"],
+        "properties": {
+          "id": {"type": "string"},
+          "family": {"type": "string"},
+          "kind": {"enum": ["word", "phrase", "regex"]},
+          "pattern": {"type": "string"},
+          "weight": {"type": "integer", "minimum": 1, "maximum": 5},
+          "evidence": {"enum": ["A", "B", "C", "D"]},
+          "era": {"type": "array", "items": {"type": "string"}},
+          "example": {"type": "string"},
+          "explanation_en": {"type": "string"},
+          "suggestion": {"type": "string"},
+          "exclude": {"type": "array", "items": {"type": "string"}},
+          "added": {"type": "string"}
+        }
+      }
+    }
+  }
+}
