@@ -9,13 +9,14 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import antiprompt, fixer
+from . import antiprompt, fixer, gitscope, initcmd
 from .api import analyze
 from .config import Config, ConfigError, find_config, load_config
 from .detectors.classifier import ClassifierUnavailable
 from .detectors.grammar import GrammarUnavailable
 from .models import CATEGORIES
 from .modes import load_modes
+from .report.formats import github_annotations, sarif
 from .report.html import render_html
 from .report.jsonout import envelope, to_dict
 from .report.terminal import render_terminal
@@ -31,7 +32,13 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("check", help="analyze a file or stdin")
     c.add_argument("paths", nargs="*", metavar="PATH",
                    help="a text file, a folder, or several of them (table, worst first); omit to read stdin")
-    c.add_argument("--json", action="store_true", help="machine-readable output")
+    c.add_argument("--json", action="store_true", help="machine-readable output (same as --format json)")
+    c.add_argument("--format", choices=("text", "json", "github", "sarif"), default=None,
+                   help="output: text (default), json, github (workflow annotations for Actions), "
+                        "sarif (code scanning)")
+    c.add_argument("--diff-base", metavar="REV",
+                   help="only count hits on lines changed since this git revision (for pull requests); "
+                        "whole-text signals are switched off")
     c.add_argument("--fail-above", type=int, metavar="N", help="exit 1 if score > N (for CI)")
     c.add_argument("--mode", default=None, choices=[*load_modes(), "auto"],
                    help="text type: weights per category (docs lowers Markdown markers); "
@@ -77,7 +84,28 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--dictionary", type=Path, help="folder with extra marker YAML files")
     d.add_argument("--config", type=Path, metavar="FILE", help="config file")
     d.add_argument("--no-config", action="store_true", help="ignore any config file")
+    i = sub.add_parser("init", help="write a starter .clichefix.toml and a steering block for coding agents")
+    i.add_argument("folder", nargs="?", default=".", help="project folder (default: here)")
+    i.add_argument("--force", action="store_true", help="overwrite an existing .clichefix.toml")
+    i.add_argument("--agents-file", default="AGENTS.md", metavar="NAME",
+                   help="file that gets the agent block (default AGENTS.md; CLAUDE.md for Claude Code)")
+    i.add_argument("--no-agents", action="store_true", help="write only the config file")
+    i.add_argument("--remove-agents", action="store_true", help="remove the agent block and do nothing else")
     return p
+
+
+def _init(args) -> int:
+    folder = Path(args.folder)
+    if not folder.is_dir():
+        print(f"clichefix: {folder} is not a folder", file=sys.stderr)
+        return 2
+    if args.remove_agents:
+        print(initcmd.remove_agents(folder, args.agents_file))
+        return 0
+    print(initcmd.write_config(folder, args.force))
+    if not args.no_agents:
+        print(initcmd.write_agents(folder, args.agents_file))
+    return 0
 
 
 def _summary(done) -> str:
@@ -144,6 +172,16 @@ def _expand(paths: list[str]) -> tuple[list[Path], Path | None]:
     return files, base
 
 
+def _format(args) -> str:
+    return "json" if args.json else (args.format or "text")
+
+
+def _scoped(args, path: Path, text: str, report):
+    if not args.diff_base:
+        return report
+    return gitscope.restrict(report, text, gitscope.added_lines(args.diff_base, path))
+
+
 def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
     if not files:
         print(f"clichefix: no text files ({', '.join(sorted(TEXT_SUFFIXES))}) in {', '.join(args.paths)}", file=sys.stderr)
@@ -162,11 +200,22 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
         except ValueError as exc:  # bad --era or --categories
             print(f"clichefix: {exc}", file=sys.stderr)
             return 2
-        results.append((path, report))
+        try:
+            report = _scoped(args, path, text, report)
+        except gitscope.GitScopeError as exc:
+            print(f"clichefix: {exc}", file=sys.stderr)
+            return 2
+        results.append((path, report, text))
     fail_above = args.fail_above if args.fail_above is not None else cfg.fail_above
-    if args.json:
-        print(json.dumps({**envelope(), "files": [{"file": str(p), **asdict(r)} for p, r in results]},
+    fmt = _format(args)
+    if fmt == "json":
+        print(json.dumps({**envelope(), "files": [{"file": str(p), **asdict(r)} for p, r, _ in results]},
                          ensure_ascii=False, indent=2))
+    elif fmt == "github":
+        for p, r, t in results:
+            print("\n".join(github_annotations(str(p), t, r)))
+    elif fmt == "sarif":
+        print(json.dumps(sarif([(str(p), t, r) for p, r, t in results]), ensure_ascii=False, indent=2))
     else:
         from rich.console import Console
         from rich.table import Table
@@ -174,14 +223,14 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
         table = Table(title=f"{base or 'files'}: {len(results)} files, worst first")
         for col, right in (("file", False), ("score", True), ("label", False), ("words", True), ("hits", True)):
             table.add_column(col, justify="right" if right else "left")
-        for p, r in sorted(results, key=lambda x: -x[1].score):
+        for p, r, _ in sorted(results, key=lambda x: -x[1].score):
             table.add_row(str(p.relative_to(base)) if base else str(p), str(r.score), r.label, str(r.words), str(len(r.matches)))
         Console().print(table)
-        short = sum(r.words < SHORT_TEXT_WORDS for _, r in results)
+        short = sum(r.words < SHORT_TEXT_WORDS for _, r, _ in results)
         if short:
             print(f"{short} file(s) are under {SHORT_TEXT_WORDS} words: their score is less reliable.")
         print(NOTE)
-    worst = max((r.score for _, r in results), default=0)
+    worst = max((r.score for _, r, _ in results), default=0)
     return 1 if fail_above is not None and worst > fail_above else 0
 
 
@@ -230,6 +279,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "diff":
         return _diff(args)
+    if args.command == "init":
+        return _init(args)
     try:
         cfg = _config_for(args)
     except (ConfigError, OSError) as exc:
@@ -276,13 +327,27 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:  # bad --era, missing spaCy or model
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2
+    if args.diff_base:
+        if not args.file:
+            print("clichefix: --diff-base needs a file, not stdin", file=sys.stderr)
+            return 2
+        try:
+            report = _scoped(args, Path(args.file), text, report)
+        except gitscope.GitScopeError as exc:
+            print(f"clichefix: {exc}", file=sys.stderr)
+            return 2
     if args.html:
         args.html.write_text(render_html(text, report, f"clichefix: {args.file or 'stdin'}"), encoding="utf-8")
         print(f"clichefix: wrote {args.html}", file=sys.stderr)
     fail_above = args.fail_above if args.fail_above is not None else cfg.fail_above
-    if args.json:
+    fmt = _format(args)
+    if fmt == "json":
         extra = {"anti_prompt": antiprompt.build(report)} if args.anti_prompt else {}
         print(json.dumps(to_dict(report, **extra), ensure_ascii=False, indent=2))
+    elif fmt == "github":
+        print("\n".join(github_annotations(args.file or "stdin", text, report)))
+    elif fmt == "sarif":
+        print(json.dumps(sarif([(args.file or "stdin", text, report)]), ensure_ascii=False, indent=2))
     else:
         if report.mode_detected:
             print(f"mode: {report.mode} (detected)")

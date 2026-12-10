@@ -13,6 +13,12 @@ inputs:
   mode:
     description: Text type (general, business, fiction, social, docs, auto). Empty uses the config file.
     default: ""
+  format:
+    description: "Output: text, json, github (annotations on the changed files in the pull request) or sarif."
+    default: "text"
+  diff-base:
+    description: "Only count hits on lines changed since this git revision, e.g. origin/main. Needs fetch-depth: 0 in checkout."
+    default: ""
   check-pr-body:
     description: Also check the pull request description ("true" or "false").
     default: "false"
@@ -34,10 +40,13 @@ runs:
         CF_PATHS: ${{ inputs.paths }}
         CF_FAIL: ${{ inputs.fail-above }}
         CF_MODE: ${{ inputs.mode }}
+        CF_FORMAT: ${{ inputs.format }}
+        CF_DIFF_BASE: ${{ inputs.diff-base }}
       run: |
-        args=()
+        args=(--format "$CF_FORMAT")
         [ -n "$CF_FAIL" ] && args+=(--fail-above "$CF_FAIL")
         [ -n "$CF_MODE" ] && args+=(--mode "$CF_MODE")
+        [ -n "$CF_DIFF_BASE" ] && args+=(--diff-base "$CF_DIFF_BASE")
         # shellcheck disable=SC2086  # paths are split on spaces on purpose
         clichefix check $CF_PATHS "${args[@]}"
     - name: Check pull request description

@@ -27,6 +27,9 @@ model what to avoid next time.
     clichefix check draft.txt --fix           # apply them to the file (invisible characters, no-break spaces, utm_* in URLs)
     clichefix check draft.txt --anti-prompt   # also print an instruction that bans the clichés found
     clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # only these categories, only the strong hits
+    clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
+    clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif for code scanning)
+    clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request
     clichefix check draft.txt --grammar       # spaCy grammar signals (pip install 'clichefix[nlp]')
 
     from clichefix import analyze
@@ -104,7 +107,8 @@ measuring tool only (no signal, see docs/detectors.md).
     # .github/workflows/prose.yml
     - uses: actions/checkout@v4
     - uses: <owner>/clichefix@v0      # not published yet; replace with the repository path
-      with: {paths: "docs README.md", fail-above: 60, check-pr-body: true}
+      with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
+    # checkout with fetch-depth: 0 so that diff-base can see the base branch
 
 For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files).
 

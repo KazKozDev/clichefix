@@ -34,4 +34,5 @@
 - English only: removed `explanation_ru` (markers, families, detectors, schema) and the `--lang-explain` flag. The 13 markers that had a specific Russian note now carry it in English. `tools/build_dictionary.py` regenerates the same dictionary.
 - README repositioned: clean up LLM-assisted drafts; the score is not proof of authorship.
 - Eval corpus: 44 more human texts (25 non-native learner essays, 10 native student essays, 9 translated Russian prose excerpts), a `writer` column (`native`, `learner`, `translated`) in `human_sources.csv` and `meta.csv`, and a per-writer false-positive table in `run_eval.py`. `eval/extract_extra_human.py` adds them; `eval/make_edit_batch.py` picks 15 model texts for a person to edit by hand (variant `edited`).
+- `clichefix init` (starter `.clichefix.toml`, a managed block for coding agents in `AGENTS.md` or another file, refreshable and removable), `--format github|sarif` (workflow annotations and SARIF 2.1.0 with line and column), `--diff-base REV` (count only changed lines; whole-text signals off), and the matching inputs of `action.yml`.
 

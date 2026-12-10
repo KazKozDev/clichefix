@@ -50,7 +50,8 @@ def score_with(tool: str, text: str) -> tuple[float, str]:
         # text is passed as Markdown (the most generous reading: formatting rules can fire); exit 1 only means
         # "below threshold", exit 2 means Vale did not run, which we record
         out = subprocess.run([os.environ.get("SLOPVAC_BIN", "slopvac"), "lint", "--stdin", "--language", "markdown",
-                              "--format", "json"], input=text, capture_output=True, text=True, timeout=300)
+                              "--format", "json"], check=False, input=text, capture_output=True, text=True,
+                             timeout=300)
         data = json.loads(out.stdout)
         return 100.0 - float(data["summary"]["score"]), "incomplete" if out.returncode == 2 else ""
     raise SystemExit(f"unknown tool {tool!r}")
