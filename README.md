@@ -72,6 +72,13 @@ to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
 - Of 292 markers, 218 never occur in our corpus and 60 more occur fewer than five times: their weights come from
   published word lists, not from our data.
 
+## Compared with similar tools
+
+On our corpus, with default settings, slop-guard and defluff do not separate model texts from human ones (AUC 0.43 and
+0.41 against 0.80 for clichefix, which was tuned on part of these texts; on the held-back part 0.55, 0.46 and 0.75).
+They answer a different question (is there filler in this text, whoever wrote it), so this is not a verdict on them.
+Table of features, method and caveats: [docs/comparison.md](docs/comparison.md).
+
 ## Status
 
 Early version. Working: a 292-marker dictionary with evidence grades, matching with word forms, whole-text detectors
