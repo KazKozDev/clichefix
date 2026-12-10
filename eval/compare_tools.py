@@ -3,11 +3,13 @@
     # in an environment that has the other tool installed (each tool is scored where it lives):
     python eval/compare_tools.py score slop-guard results/cmp_slop-guard.csv
     python eval/compare_tools.py score defluff    results/cmp_defluff.csv
+    # programs run as processes (set SLOPVAC_BIN / SLOP_CHOP_BIN to their paths; slopvac also needs Vale on PATH):
+    SLOPVAC_BIN=.../slopvac SLOP_CHOP_BIN=.../slop-chop python eval/compare_tools.py score slopvac results/cmp_slopvac.csv
     # in the clichefix environment:
     python eval/compare_tools.py report results/cmp_slop-guard.csv results/cmp_defluff.csv
 
 `score` needs only the standard library plus the tool itself. A score is "how much slop", higher = more, 0..100.
-(slop-guard rates 100 = clean, so it is inverted.) `report` prints, for dev, holdout and all texts: AUC (a model
+(slop-guard and slopvac rate 100 = clean, so they are inverted; slop-chop's `score` is already 0 = none.) `report` prints, for dev, holdout and all texts: AUC (a model
 text scores above a human text), and the share of model texts caught when the threshold lets 5% or 10% of human
 texts through. Thresholds are picked on the same texts for every tool, so no tool gets a favourable cut-off.
 Tools see the same text; clichefix is shown twice, once told the genre (as run_eval.py does) and once in `general` mode.
@@ -16,6 +18,9 @@ Tools see the same text; clichefix is shown twice, once told the genre (as run_e
 from __future__ import annotations
 
 import csv
+import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -37,6 +42,17 @@ def score_with(tool: str, text: str) -> tuple[float, str]:
 
         r = detect(text)
         return 100.0 * r.slop_score, "low-confidence" if r.low_confidence else ""
+    if tool == "slop-chop":
+        out = subprocess.run([os.environ.get("SLOP_CHOP_BIN", "slop-chop"), "score", "--json"], input=text,
+                             capture_output=True, text=True, check=True, timeout=120)
+        return float(json.loads(out.stdout)["value"]), ""
+    if tool == "slopvac":
+        # text is passed as Markdown (the most generous reading: formatting rules can fire); exit 1 only means
+        # "below threshold", exit 2 means Vale did not run, which we record
+        out = subprocess.run([os.environ.get("SLOPVAC_BIN", "slopvac"), "lint", "--stdin", "--language", "markdown",
+                              "--format", "json"], input=text, capture_output=True, text=True, timeout=300)
+        data = json.loads(out.stdout)
+        return 100.0 - float(data["summary"]["score"]), "incomplete" if out.returncode == 2 else ""
     raise SystemExit(f"unknown tool {tool!r}")
 
 
