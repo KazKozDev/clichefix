@@ -42,9 +42,13 @@ rewrites by calling Claude.
 - **Whole-text signals** (sentence rhythm, vocabulary richness, repeated devices) next to the word and phrase lists.
   slop-guard and dslop also have rhythm-type rules.
 - **Text types.** Modes for docs, business, fiction and social text change the weights.
-- **Not ahead.** clichefix is unpublished and has no users yet. It has no rewrite mode (slop-chop, unsloppify, unslop
-  do), no Vale integration (slopvac, vale-ai-tells), no MCP server (slop-guard, defluff), no web page (slop-chop,
-  FeedHive), and is English only like all of them. slopvac is further along on CI and agent setup.
+- **Now at parity on features (10.12.2026), not on maturity.** clichefix has a text-rewrite option (`--fix-words` for a short
+  safe list, `clichefix rewrite` through an LLM with your own key), a Vale style export, an MCP server, an in-browser page,
+  `init` for agent setup, GitHub annotations and SARIF output and a changed-lines-only check. Those were added after the
+  comparison and are tested here, but none of them has real users yet, the GitHub Action and pre-commit hook have not been
+  run on a real repository, and the MCP server has not been tried in a particular client.
+- **Still not ahead.** clichefix is unpublished and has no users, and is English only like all of them. Their rewriters use
+  far more of the model than our `--fix-words` list, and slopvac's Vale integration is its core, ours is an export.
 
 ## How well each separates human from model texts
 
