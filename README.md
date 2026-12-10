@@ -95,3 +95,7 @@ For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md
 
 See [docs/architecture.md](docs/architecture.md). Marker format: [docs/marker-schema.md](docs/marker-schema.md).
 Evidence behind the dictionary: [docs/evidence-base.md](docs/evidence-base.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The evaluation texts in `eval/corpus/` are not part of the repository and keep their own licences.

@@ -7,6 +7,8 @@ name = "clichefix"
 version = "0.1.0"
 description = "Highlights stylistic clichés typical of LLM-written English text. An editing aid, not an AI detector."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 keywords = ["llm", "style", "linter", "editing", "writing", "cliche"]
 dependencies = [
