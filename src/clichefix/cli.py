@@ -95,6 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="file that gets the agent block (default AGENTS.md; CLAUDE.md for Claude Code)")
     i.add_argument("--no-agents", action="store_true", help="write only the config file")
     i.add_argument("--remove-agents", action="store_true", help="remove the agent block and do nothing else")
+    sub.add_parser("mcp", help="run as an MCP server over stdio, so coding agents can call check/explain/anti_prompt/fix")
     w = sub.add_parser("rewrite", help="ask an LLM (your own ANTHROPIC_API_KEY) to rewrite the draft; prints the result")
     w.add_argument("file", help="text file to rewrite (never modified)")
     w.add_argument("--model", default=None, help="Anthropic model id (default: CLICHEFIX_REWRITE_MODEL or claude-sonnet-5-5)")
@@ -317,6 +318,10 @@ def main(argv: list[str] | None = None) -> int:
         return _diff(args)
     if args.command == "init":
         return _init(args)
+    if args.command == "mcp":
+        from .mcp_server import serve
+
+        return serve()
     if args.command == "rewrite":
         return _rewrite(args)
     try:

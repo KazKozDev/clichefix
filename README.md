@@ -29,6 +29,7 @@ model what to avoid next time.
     clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # only these categories, only the strong hits
     clichefix check draft.md --fix-words --diff     # swap a short list of stock words for plain ones (leverage -> use), shows the diff
     ANTHROPIC_API_KEY=... clichefix rewrite draft.md > better.md   # optional: LLM rewrite with your own key (sends the text to the API)
+    clichefix mcp                                   # MCP server for coding agents (check, explain, anti_prompt, fix); see docs/mcp.md
     clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
     clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif for code scanning)
     clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request

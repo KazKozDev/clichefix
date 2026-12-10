@@ -37,4 +37,4 @@
 - `clichefix init` (starter `.clichefix.toml`, a managed block for coding agents in `AGENTS.md` or another file, refreshable and removable), `--format github|sarif` (workflow annotations and SARIF 2.1.0 with line and column), `--diff-base REV` (count only changed lines; whole-text signals off), and the matching inputs of `action.yml`.
 - `--fix-words`: swaps about 30 stock words for the plain word (exact forms only; not inside URLs, names, compounds or code; case and a/an kept; idempotent). Checked on the 350-text corpus: 48 texts changed, no damage found after fixing four problems it exposed (a URL, a product name, "an useful", "highest-use").
 - `clichefix rewrite FILE`: optional LLM rewrite with your own `ANTHROPIC_API_KEY`. Prints the result, never touches the file, warns when numbers or links are lost or the length changes, and shows the score before and after.
-
+- `clichefix mcp`: an MCP server over stdio with the tools `check`, `explain`, `anti_prompt` and `fix`; no dependencies, works offline (`docs/mcp.md`).
