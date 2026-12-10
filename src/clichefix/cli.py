@@ -99,6 +99,8 @@ def build_parser() -> argparse.ArgumentParser:
     v.add_argument("folder", help="Vale StylesPath: the style folder is created inside it")
     v.add_argument("--name", default="Clichefix", help="style name (default Clichefix)")
     v.add_argument("--min-weight", type=int, default=1, help="leave out markers lighter than this (1-5)")
+    wp = sub.add_parser("export-web", help="write one self-contained HTML page that checks text in the browser (nothing is uploaded)")
+    wp.add_argument("out", type=Path, nargs="?", default=Path("clichefix.html"), help="output file (default clichefix.html)")
     sub.add_parser("mcp", help="run as an MCP server over stdio, so coding agents can call check/explain/anti_prompt/fix")
     w = sub.add_parser("rewrite", help="ask an LLM (your own ANTHROPIC_API_KEY) to rewrite the draft; prints the result")
     w.add_argument("file", help="text file to rewrite (never modified)")
@@ -330,6 +332,12 @@ def main(argv: list[str] | None = None) -> int:
         for mid, why in res.skipped:
             print(f"  left out {mid}: {why}")
         print(f"Use it with:\n  StylesPath = {Path(args.folder)}\n  [*.md]\n  BasedOnStyles = {args.name}")
+        return 0
+    if args.command == "export-web":
+        from .export_web import export as export_web
+
+        n, skipped = export_web(args.out)
+        print(f"wrote {args.out}: {n} markers" + (f"; left out {', '.join(skipped)}" if skipped else ""))
         return 0
     if args.command == "mcp":
         from .mcp_server import serve

@@ -31,6 +31,7 @@ model what to avoid next time.
     ANTHROPIC_API_KEY=... clichefix rewrite draft.md > better.md   # optional: LLM rewrite with your own key (sends the text to the API)
     clichefix mcp                                   # MCP server for coding agents (check, explain, anti_prompt, fix); see docs/mcp.md
     clichefix export-vale styles                    # the dictionary as a Vale style (docs teams); see docs/vale.md
+    clichefix export-web clichefix.html             # one HTML page that checks text in the browser, nothing uploaded; see docs/web.md
     clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
     clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif for code scanning)
     clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request

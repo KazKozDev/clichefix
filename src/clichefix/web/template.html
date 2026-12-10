@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>clichefix: find stock LLM phrasing in your text</title>
+<style>
+:root{--bg:#fbfbf9;--fg:#1d1d1b;--mut:#6b6b66;--line:#dcdcd5;--card:#fff;--lex:#fde68a;--phr:#fecaca;--str:#bfdbfe;--fmt:#ddd6fe;--ton:#fbcfe8;--fic:#bbf7d0}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ececE6;--mut:#9a9a92;--line:#34342f;--card:#1e1e1b;--lex:#6b5a14;--phr:#7a2d2d;--str:#1f4a7a;--fmt:#4a3f7a;--ton:#7a2d5a;--fic:#1f6a3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:0 20px}header{padding-top:28px}
+h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select,button{font:inherit;padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px}
+button{cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+textarea,.out{width:100%;min-height:340px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:15px/1.6 ui-serif,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.out{overflow:auto;max-height:70vh}textarea{resize:vertical}
+mark{border-radius:3px;padding:0 1px;color:inherit;cursor:help}
+.c-lexical{background:var(--lex)}.c-phrasal{background:var(--phr)}.c-structural{background:var(--str)}.c-format{background:var(--fmt)}.c-tonal{background:var(--ton)}.c-fiction{background:var(--fic)}
+.score{display:flex;gap:16px;align-items:baseline;margin:18px 0 6px}.num{font-size:2.6rem;font-weight:700;line-height:1}.lab{font-size:1.1rem}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}.meter i{display:block;height:100%;background:var(--fg);width:0;transition:width .2s}
+.note{color:var(--mut);font-size:.9rem}.warn{color:#b45309}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:.95rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.legend span{display:inline-block;margin:0 8px 4px 0;padding:0 8px;border-radius:3px;font-size:.85rem}
+footer{max-width:1100px;margin:30px auto;padding:0 20px;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<h1>clichefix</h1>
+<p class="sub">Paste a draft. It marks stock phrasing typical of LLM text and says why. An editing aid, not an AI detector. Everything runs in this page: your text is never sent anywhere.</p>
+<div class="bar">
+<label>Text type <select id="mode"><option value="general">general</option><option value="business">business</option><option value="fiction">fiction</option><option value="social">social</option><option value="docs">docs</option></select></label>
+<button id="clear" type="button">Clear</button>
+<span class="legend" id="legend"></span>
+</div>
+</header>
+<main>
+<div class="grid"><textarea id="in" placeholder="Paste or type your text here" spellcheck="false" aria-label="Your text"></textarea><div class="out" id="out" aria-live="polite" aria-label="Highlighted text"></div></div>
+<div class="score"><span class="num" id="num">0</span><span class="lab" id="lab">clean</span><span class="note" id="meta"></span></div>
+<div class="meter"><i id="bar"></i></div>
+<p class="note warn" id="warn"></p>
+<table id="hits" hidden><thead><tr><th>Found</th><th>Why</th><th>Try</th><th>Weight</th></tr></thead><tbody></tbody></table>
+</main>
+<footer>
+Dictionary __DICT_VERSION__ (__COUNT__ markers), clichefix __VERSION__. This page checks the dictionary only; the command line version also measures sentence rhythm, vocabulary spread and other whole-text signals, so its score can be higher. A low score does not prove a text is good, and a high one does not prove it was written by a model.
+</footer>
+<script>
+const DATA = __DATA__;
+__ENGINE__
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  const compiled = compile(DATA.markers);
+  const CAT = {lexical:"Words", phrasal:"Phrases", structural:"Structure", format:"Formatting", tonal:"Tone", fiction:"Fiction"};
+  $("legend").innerHTML = Object.entries(CAT).map(([k, v]) => '<span class="c-' + k + '">' + v + "</span>").join("");
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function render() {
+    const text = $("in").value, r = analyze(text, DATA, compiled, $("mode").value);
+    // merge overlapping hits into one mark so the text is never duplicated
+    const spans = [];
+    for (const m of r.matches) {
+      const last = spans[spans.length - 1];
+      if (last && m.start < last.end) { last.end = Math.max(last.end, m.end); last.items.push(m); }
+      else spans.push({ start: m.start, end: m.end, items: [m] });
+    }
+    let html = "", pos = 0;
+    for (const s of spans) {
+      html += esc(text.slice(pos, s.start));
+      const tip = s.items.map(m => m.text + ": " + m.why + (m.suggestion ? " Try: " + m.suggestion : "")).join("\n");
+      html += '<mark class="c-' + s.items[0].category + '" title="' + esc(tip) + '">' + esc(text.slice(s.start, s.end)) + "</mark>";
+      pos = s.end;
+    }
+    $("out").innerHTML = html + esc(text.slice(pos)) + (text ? "" : '<span class="note">Highlights appear here.</span>');
+    $("num").textContent = r.score; $("lab").textContent = r.label; $("bar").style.width = r.score + "%";
+    $("meta").textContent = r.words + " words, " + r.matches.length + " hits";
+    $("warn").textContent = text.trim() ? r.warnings.join(" ") : "";
+    const rows = [...r.matches].sort((a, b) => b.weight - a.weight || a.start - b.start).slice(0, 60);
+    $("hits").hidden = !rows.length;
+    $("hits").tBodies[0].innerHTML = rows.map(m => "<tr><td>" + esc(m.text) + "</td><td>" + esc(m.why) + "</td><td>" + esc(m.suggestion || "") + "</td><td>" + m.weight.toFixed(1) + "</td></tr>").join("");
+  }
+  let t; $("in").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 150); });
+  $("mode").addEventListener("change", render);
+  $("clear").addEventListener("click", () => { $("in").value = ""; render(); $("in").focus(); });
+  render();
+}
+</script>
+</body>
+</html>

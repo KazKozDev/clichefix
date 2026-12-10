@@ -39,3 +39,4 @@
 - `clichefix rewrite FILE`: optional LLM rewrite with your own `ANTHROPIC_API_KEY`. Prints the result, never touches the file, warns when numbers or links are lost or the length changes, and shows the score before and after.
 - `clichefix mcp`: an MCP server over stdio with the tools `check`, `explain`, `anti_prompt` and `fix`; no dependencies, works offline (`docs/mcp.md`).
 - `clichefix export-vale DIR`: the dictionary as a Vale style (290 `existence` rules; two markers that need look-behind are left out). Same hits as clichefix on 759 of 776 corpus hits with Vale 3.30.0 (`docs/vale.md`).
+- `clichefix export-web`: one self-contained HTML page that checks text in the browser (JavaScript port of the matcher and score; no network, Content-Security-Policy forbids connections). 1750 of 1750 corpus comparisons with the Python package identical (`docs/web.md`).
