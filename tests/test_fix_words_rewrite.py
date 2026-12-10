@@ -88,3 +88,8 @@ def test_names_urls_compounds_and_article_sound_are_safe():
     assert not swap(t).changed
     assert swap("It is a valuable aid.").text == "It is a useful aid."
     assert swap("Elevate your day.").text == "Improve your day."
+
+
+def test_swap_at_the_very_start_and_end_of_the_text():
+    assert swap("Elevate").text == "Improve"
+    assert swap("it is crucial").text == "it is important"

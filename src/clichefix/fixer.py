@@ -119,13 +119,12 @@ def _is_safe_spot(text: str, start: int, end: int, urls: list[tuple[int, int]]) 
         return False
     before = text[start - 1] if start else ""
     after = text[end] if end < len(text) else ""
-    if before in "-/_@=#%<$\\" or after in "-/_@=%>\\":
+    if (before and before in "-/_@=#%<$\\") or (after and after in "-/_@=%>\\"):
         return False  # part of a compound, a path, a handle ("highest-leverage")
     if after == "." and text[end + 1:end + 2].isalnum():
         return False  # file name or dotted name
-    if text[start].isupper() and not _SENTENCE_START.search(text[max(0, start - 12):start]):
-        return False  # a capital in mid-sentence is probably a name: "the Elevate Pro"
-    return True
+    # a capital in mid-sentence is probably a name: "the Elevate Pro"
+    return not (text[start].isupper() and not _SENTENCE_START.search(text[max(0, start - 12):start]))
 
 
 def fix_words(text: str, matches) -> FixResult:
