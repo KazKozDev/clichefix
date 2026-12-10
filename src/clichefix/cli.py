@@ -10,6 +10,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import antiprompt, fixer, gitscope, initcmd
+from . import rewrite as rewrite_mod
 from .api import analyze
 from .config import Config, ConfigError, find_config, load_config
 from .detectors.classifier import ClassifierUnavailable
@@ -55,6 +56,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help="also report a ready-made AI-text classifier's estimate (does not change the score; "
                         "pip install 'clichefix[classifier]' and a model)")
     c.add_argument("--classifier-model", metavar="DIR", help="classifier model folder or cached name (implies --classifier)")
+    c.add_argument("--fix-words", action="store_true",
+                   help="also swap a short list of stock words for the plain word (leverage -> use; exact form only, "
+                        "see docs); with --fix, --diff or alone; stdin prints the result")
     c.add_argument("--fix", action="store_true",
                    help="apply the safe automatic fixes (invisible characters, no-break spaces, utm_* in URLs) "
                         "to the file in place; from stdin it prints the fixed text and nothing else")
@@ -91,7 +95,39 @@ def build_parser() -> argparse.ArgumentParser:
                    help="file that gets the agent block (default AGENTS.md; CLAUDE.md for Claude Code)")
     i.add_argument("--no-agents", action="store_true", help="write only the config file")
     i.add_argument("--remove-agents", action="store_true", help="remove the agent block and do nothing else")
+    w = sub.add_parser("rewrite", help="ask an LLM (your own ANTHROPIC_API_KEY) to rewrite the draft; prints the result")
+    w.add_argument("file", help="text file to rewrite (never modified)")
+    w.add_argument("--model", default=None, help="Anthropic model id (default: CLICHEFIX_REWRITE_MODEL or claude-sonnet-5-5)")
+    w.add_argument("--out", type=Path, default=None, help="write the rewritten text here instead of stdout")
+    w.add_argument("--mode", default="general", help="mode used for the check that guides the rewrite")
+    w.add_argument("--no-config", action="store_true", help=argparse.SUPPRESS)
+    w.add_argument("--config", type=Path, default=None, help=argparse.SUPPRESS)
     return p
+
+
+def _rewrite(args) -> int:
+    try:
+        text = Path(args.file).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"clichefix: cannot read {args.file}: {exc}", file=sys.stderr)
+        return 2
+    before = analyze(text, mode=args.mode)
+    print(f"clichefix: sending {before.words} words to api.anthropic.com with your own API key "
+          f"(score before: {before.score}).", file=sys.stderr)
+    try:
+        done = rewrite_mod.rewrite(text, before, model=args.model)
+    except rewrite_mod.RewriteError as exc:
+        print(f"clichefix: {exc}", file=sys.stderr)
+        return 2
+    after = analyze(done.text, mode=args.mode)
+    for w in done.warnings:
+        print(f"clichefix: warning: {w}", file=sys.stderr)
+    print(f"clichefix: score {before.score} -> {after.score}. Read the result before you use it.", file=sys.stderr)
+    if args.out:
+        args.out.write_text(done.text, encoding="utf-8")
+    else:
+        sys.stdout.write(done.text)
+    return 0
 
 
 def _init(args) -> int:
@@ -281,6 +317,8 @@ def main(argv: list[str] | None = None) -> int:
         return _diff(args)
     if args.command == "init":
         return _init(args)
+    if args.command == "rewrite":
+        return _rewrite(args)
     try:
         cfg = _config_for(args)
     except (ConfigError, OSError) as exc:
@@ -288,8 +326,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     args.file = args.paths[0] if len(args.paths) == 1 else None
     if len(args.paths) > 1 or (args.file and Path(args.file).is_dir()):
-        if args.fix or args.diff or args.html:
-            print("clichefix: --fix, --diff and --html work on one file, not a folder or several files", file=sys.stderr)
+        if args.fix or args.diff or args.html or args.fix_words:
+            print("clichefix: --fix, --fix-words, --diff and --html work on one file, not a folder or several files", file=sys.stderr)
             return 2
         files, base = _expand(args.paths)
         return _check_many(args, cfg, files, base)
@@ -305,8 +343,15 @@ def main(argv: list[str] | None = None) -> int:
     if not text.strip():
         print(f"clichefix: {args.file or 'stdin'} is empty, nothing to check.", file=sys.stderr)
         return 2
-    if args.fix or args.diff:
-        done = fixer.fix(text)
+    if args.fix or args.diff or args.fix_words:
+        done = fixer.fix(text) if (args.fix or args.diff) else fixer.FixResult(text)
+        if args.fix_words:
+            try:
+                swapped = fixer.fix_words(done.text, analyze(done.text, **_opts(args, cfg, args.file)).matches)
+            except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:
+                print(f"clichefix: {exc}", file=sys.stderr)
+                return 2
+            done = fixer.FixResult(swapped.text, {**done.changes, **swapped.changes})
         if args.diff:
             diff = difflib.unified_diff(text.splitlines(keepends=True), done.text.splitlines(keepends=True),
                                         args.file or "stdin", (args.file or "stdin") + " (fixed)")
