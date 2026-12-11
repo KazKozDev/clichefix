@@ -1,10 +1,10 @@
-# clichefix — Python library for finding LLM cliches in English text
+# clichefix — Python linter for AI slop and LLM cliches in English text
 
-clichefix is a Python library that finds the stock phrases that make LLM-written text sound templated.
+clichefix is a Python library and linter that finds AI slop: the stock phrases that make text written by ChatGPT, Claude and other LLMs sound templated.
 
 Such text is easy to spot: the same stock phrases keep coming back. Readers notice them and trust the text less, as if the author did not put in the effort. Reading a draft for these by eye is slow, and after a while you stop seeing them yourself.
 
-clichefix does that read-through for you. It shows where the text sounds like an LLM and suggests plainer wording. Then you edit the text yourself, or ask the model to rewrite it using a "do not use these words" list that clichefix makes. It can also apply the safe fixes for you.
+clichefix does that read-through for you. It shows where the text sounds like ChatGPT or another LLM, which overused words and phrases give it away (*delve*, *leverage*, "it's not X, it's Y"), and suggests plainer wording. Then you edit the text yourself, or ask the model to rewrite it using a "do not use these words" list that clichefix makes. It can also apply the safe fixes for you.
 
 ![The clichefix web page: a draft is pasted, stock phrases are highlighted with a score, a menu swaps stock words and the score drops](https://raw.githubusercontent.com/KazKozDev/clichefix/main/docs/img/demo.gif)
 
@@ -46,9 +46,11 @@ Details: [docs/corpus-checks.md](docs/corpus-checks.md).
 
 We ran four similar tools on the same texts. A low number does not mean the others are bad: they answer a different question. Details: [docs/comparison.md](docs/comparison.md).
 
-## Good to know
+## Is it an AI text detector?
 
-clichefix is an editing aid, not an AI detector: the score shows how templated a text sounds, not who wrote it. English only. Not on PyPI yet. Windows is untested.
+Not quite. If you came looking for an AI text detector: clichefix does the closest honest thing. It shows which phrases sound like an LLM and why, but it cannot prove who wrote a text. The score says how templated a text sounds, and people write that way too.
+
+Other limits: English only. Not on PyPI yet. Windows is untested.
 
 <div align="center">
 

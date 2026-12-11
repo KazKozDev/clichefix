@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "clichefix"
 dynamic = ["version"]
-description = "Python library for finding LLM cliches in English text and suggesting plainer wording"
+description = "Python linter for AI slop and LLM cliches in English text: finds stock phrases, suggests fixes"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
