@@ -27,11 +27,3 @@ def test_word_forms_cover_british_double_l_and_new_markers():
     assert "ton-apologize-confusion" in ids("I apologize for the confusion.")
     assert "str-conclusion-heading" in ids("Intro text.\n\n## Conclusion\n\nDone.")
     assert "str-bottom-line-label" in ids("**The bottom line:** buy it.")
-
-
-def test_perplexity_normalize_and_no_thresholds_means_no_signal():
-    from clichefix.detectors import perplexity
-
-    raw = "## Title\n\n- **Bold** point with [Name] and “curly” — dash [link](http://x.y)"
-    assert perplexity.normalize(raw).split() == ["Title", "Bold", "point", "with", "and", '"curly"', "-", "dash", "link"]
-    assert perplexity.detect("word " * 300) == []  # no thresholds: never loads a model

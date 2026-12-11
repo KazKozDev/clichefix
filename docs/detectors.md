@@ -60,7 +60,7 @@ The first guess was the wrong way round: models reuse words *less* than people, 
 
 **Classifier** (`--classifier`). A ready-made Hugging Face model for AI text (default Fakespot RoBERTa-base, Apache-2.0, about 0.5 GB; `--classifier-model DIR` for another folder). It fills `ai_likelihood` (0 to 1) and never changes the score, because it is a black box and the score has to stay explainable. On the dev corpus AUC is 0.67 for Fakespot and 0.73 for Desklib (DeBERTa-large, MIT, 1.7 GB, measured only). Claude texts are caught (Desklib 0.85), but GPT-5/6 texts look human to both. Texts under 50 words give no value.
 
-**Perplexity** (`perplexity.py`, `eval/ppl_probe.py`). It measures how surprising each token is to a local language model. It is not part of `analyze`. On the dev corpus (251 texts), AUC with model texts as positive:
+**Perplexity** (`eval/perplexity.py`, `eval/ppl_probe.py`). It measures how surprising each token is to a local language model. It is not part of `analyze`. On the dev corpus (251 texts), AUC with model texts as positive:
 
 | model | result |
 |---|---|

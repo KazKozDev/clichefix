@@ -1,10 +1,9 @@
-"""Predictability of a text under a small local language model (optional: `pip install clichefix[perplexity]`).
+"""Predictability of a text under a small local language model (a measuring tool for the evaluation; not part of clichefix itself).
 
 Idea (GLTR, DetectGPT line of work): model text is more predictable than human text, so its
 perplexity is lower and the per-token surprise varies less ("burstiness"). Pangram and others call
 perplexity/burstiness detectors unreliable (false positives on formal, famous or non-native text),
-so this is one weak signal among many, off by default, and its thresholds come from the eval corpus
-(see docs/detectors.md), not from the literature.
+so it is not used in the score (see docs/detectors.md for the numbers).
 
 Needs `torch`, `transformers` and a causal language model on disk or in the Hugging Face cache.
 The default is GPT-2 small (`gpt2`, about 550 MB). A directory path also works. Nothing is
@@ -19,23 +18,13 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from ..models import Signal
-from ._text import words
-
 DEFAULT_MODEL = "gpt2"
 MIN_WORDS = 100
 MAX_TOKENS = 2048  # only the head of a long text is scored, to bound time
 CHUNK = 512
 INSTALL_HINT = ("perplexity needs torch, transformers and a local language model: "
-                "pip install 'clichefix[perplexity]' and put GPT-2 small in the Hugging Face cache "
+                "pip install torch transformers and put GPT-2 small in the Hugging Face cache "
                 "(or pass a model directory)")
-
-# (limit, weight): ppl / surprise std below the limit is a signal. EMPTY ON PURPOSE: on the dev corpus
-# GPT-2 small gave the opposite direction (model texts less predictable than human ones, AUC 0.33), so
-# there is no honest threshold. Fill these only after a modern model gives the expected direction
-# (see docs/detectors.md and eval/ppl_probe.py).
-PPL_LIMITS: tuple[tuple[float, float], ...] = ()
-STD_LIMITS: tuple[tuple[float, float], ...] = ()
 
 
 class PerplexityUnavailable(RuntimeError):
@@ -112,27 +101,3 @@ def measure(text: str, name: str = DEFAULT_MODEL) -> Stats | None:
     mean = sum(surprises) / n
     var = sum((s - mean) ** 2 for s in surprises) / n
     return Stats(tokens=n, perplexity=math.exp(mean), surprise_std=math.sqrt(var), top10_share=top10 / n)
-
-
-def detect(text: str, name: str = DEFAULT_MODEL) -> list[Signal]:
-    out: list[Signal] = []
-    if not (PPL_LIMITS or STD_LIMITS) or len(words(text)) < MIN_WORDS:
-        return out
-    stats = measure(text, name)
-    if stats is None:
-        return out
-    for limit, weight in PPL_LIMITS:
-        if stats.perplexity < limit:
-            out.append(Signal(
-                id="ppl-low-perplexity", category="structural", family="predictability",
-                weight=weight, evidence="D", value=round(stats.perplexity, 1), threshold=limit,
-                explanation_en="The text is very predictable to a small language model (low perplexity)."))
-            break
-    for limit, weight in STD_LIMITS:
-        if stats.surprise_std < limit:
-            out.append(Signal(
-                id="ppl-low-burstiness", category="structural", family="predictability",
-                weight=weight, evidence="D", value=round(stats.surprise_std, 2), threshold=limit,
-                explanation_en="Word predictability is even: almost no surprising words."))
-            break
-    return out

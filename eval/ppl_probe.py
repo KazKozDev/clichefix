@@ -17,9 +17,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+import perplexity
 from evallib import ROOT, auc, load_docs, mean
 
-from clichefix.detectors import perplexity
 from clichefix.detectors._text import prose, words
 
 STATS = ("perplexity", "surprise_std", "top10_share")
