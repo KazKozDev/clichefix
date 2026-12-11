@@ -49,7 +49,7 @@ def load_model(name: str = DEFAULT_MODEL):
     local_only = not Path(name).is_dir()  # never download: a name must already be in the HF cache
     try:
         tok = AutoTokenizer.from_pretrained(name, local_files_only=local_only)
-        model = AutoModelForCausalLM.from_pretrained(name, local_files_only=local_only)
+        model = AutoModelForCausalLM.from_pretrained(name, local_files_only=local_only, dtype=torch.bfloat16)  # half the memory
     except (OSError, ValueError) as exc:
         raise PerplexityUnavailable(f"language model {name!r} not found. {INSTALL_HINT}") from exc
     device = "mps" if torch.backends.mps.is_available() else "cpu"

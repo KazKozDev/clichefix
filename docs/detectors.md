@@ -62,12 +62,15 @@ The first guess was the wrong way round: models reuse words *less* than people, 
 
 **Perplexity** (`eval/perplexity.py`, `eval/ppl_probe.py`). It measures how surprising each token is to a local language model. It is not part of `analyze`. On the dev corpus (251 texts), AUC with model texts as positive:
 
-| model | result |
+| model | AUC (perplexity / spread of surprise) |
 |---|---|
-| GPT-2 small (2019) | 0.33, the wrong way round: it does not know 2025-2026 text |
-| Qwen3.5-0.8B-Base (Feb 2026, 1.7 GB, Apache-2.0) | perplexity 0.58, spread of surprise 0.62: the right way, but weak |
+| GPT-2 small (2019) | 0.33 / n/a: the wrong way round, it does not know 2025-2026 text |
+| Qwen3.5-0.8B-Base (Feb 2026, 1.7 GB, Apache-2.0) | 0.58 / 0.62: the right way, but weak |
+| Qwen3.5-4B-Base (Apr 2026, 9.3 GB, Apache-2.0, half precision) | 0.75 / 0.76: clearly better |
 
-With Qwen: Claude and DeepSeek texts 0.72, Gemini and Grok 0.57-0.58, GPT texts 0.22 (less predictable than human). By genre: docs 0.69-0.85, social 0.40, business 0.46. Added to the clichefix score (AUC 0.816) it gives at most 0.829: within noise, and the weight was chosen on the same texts. Not worth a 1.7 GB model and the slowdown. Run it with `python eval/ppl_probe.py --model DIR` (nothing is downloaded). Pangram also calls burstiness and perplexity detectors unreliable.
+A bigger model helps a lot. With the 4B model, by LLM: DeepSeek 0.91, Claude 0.87-0.89, Grok 0.82-0.87, Gemini 0.77 / 0.68, but GPT texts **0.29 / 0.42**: GPT texts are *less* predictable than human ones, so for them the signal points the wrong way. By genre: docs 0.83-0.92, fiction 0.79, academic 0.73-0.79, business 0.63-0.71, social 0.62-0.68.
+
+Added to the clichefix score (AUC 0.818 on the same 251 texts), with no fitted weights (the two ranks are simply added): 0.850 with the spread of surprise, 0.841 with perplexity. It helps most where clichefix is weak (Claude 0.68 to 0.85) and hurts on GPT (0.76 to 0.63). This was measured on the dev part only, and the choice of which statistic to add was made after seeing it on the same texts, so treat +0.03 as an upper estimate. It is still not in `analyze`: it needs a 9 GB model and seconds per text. Run it with `python eval/ppl_probe.py --model DIR` (a model folder; nothing is downloaded; loaded in half precision). Pangram also calls burstiness and perplexity detectors unreliable.
 
 **Empty attribution** (*studies show*, *experts argue*) is handled by dictionary markers, not by a detector.
 
