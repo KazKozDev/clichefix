@@ -50,6 +50,28 @@ README comes from a run that can be repeated with the commands above.
   will go stale.
 - **Learner and translated texts are few** (30 and 11), so their false-positive rates have wide intervals.
 
+## Two weak spots, looked at marker by marker (11 December 2026)
+
+Run on the main corpus with the dictionary of that day (no change was made afterwards, so these are also the current numbers).
+
+**Writers who are not native speakers.** All 30 learner essays are *social* (Write & Improve), so the comparison is with the
+19 native social texts, which had no text at 40 or more. One learner text of 30 reaches 40 (3%; native texts overall 7%,
+mean score 19.2 against 15.6). It is flagged for *moreover*, *furthermore* and *in conclusion*, the connectors that essay
+courses teach, plus low concreteness. The learners' most frequent markers are the same three connectors (4, 3 and 3 texts
+of 30). So the risk is real but small here: a learner who writes a school-style essay can pick up a few points from
+connectors that a model also loves. The earlier worry of 17% against 8% does not reproduce on this corpus; the fresh set
+has only 2 learner texts (one flagged), which says nothing either way. What we cannot rule out: learners writing in other
+genres, and a larger sample. The README says so.
+
+**Fiction.** 33 human and 38 model stories. No human story reaches 40; 2 model stories do (5%), 21 of 38 reach 15.
+The marker that fires most in model stories, the unspaced em dash, also fires in human stories: 15 of 33 human against
+10 of 38 model texts, so in fiction it does not separate the groups (per 1000 words people use 5.4, Claude and GPT 0,
+Gemini 8.8). The named-character markers (*Elara*, *Kaelen*, ...) fire in 4 model stories and in no human story, but are
+rare. `find_markers.py --genre fiction` found no new tell: the top candidates on `dev` are plain narrative words (*dark*,
+*pulled*, *against the*, *above the*) that come from the prompts and from the human side being 19th-century books, and
+none of them repeats on `holdout`. With 15 model stories per split nothing here is strong enough to put in the dictionary,
+so the dictionary was left as it is. Use the score on fiction as a weak hint and read the places it marks.
+
 ## Open checks
 
 - Robustness: how much the score falls after a model paraphrases the text (plan 2.2.5).

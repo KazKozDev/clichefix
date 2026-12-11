@@ -91,9 +91,10 @@ to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
 - It catches some models far better than others: 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and
   Grok texts. Texts written with "avoid clichés" or "sound human" in the prompt still reach 40 half the time.
 - By type of text: strongest on academic and social writing (AUC 0.92 and 0.88), weakest on fiction (0.78; in `fiction`
-  mode only 4% of model texts reach 40).
+  mode only 4% of model texts reach 40, and the em dash does not tell the groups apart there). See
+  [docs/corpus-checks.md](docs/corpus-checks.md).
 - Non-native writers are not flagged more often than native ones here (4% against 7% at 40), but only 23 learner texts
-  are in `dev`, so this is weak evidence. We have no model texts that a person then edited.
+  are in `dev`, all of them essays, and the one flagged is flagged for *moreover/furthermore/in conclusion*, so this is weak evidence. We have no model texts that a person then edited.
 - Of 292 markers, 218 never occur in our corpus and 60 more occur fewer than five times: their weights come from
   published word lists, not from our data.
 

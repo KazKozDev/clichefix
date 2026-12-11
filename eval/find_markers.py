@@ -4,7 +4,7 @@ Exploratory, on the dev split by default. Topic words are filtered by requiring 
 in texts for several different prompts; the human side has other topics, so read the list as
 candidates, not findings. Confirm any candidate on the holdout split before it goes to the dictionary.
 
-    python eval/find_markers.py [--split dev] [--model gpt] [--n 1 2 3] [--min-prompts 4]
+    python eval/find_markers.py [--split dev] [--model gpt] [--genre fiction] [--n 1 2 3] [--min-prompts 4]
                                 [--top 25] [--csv eval/results/candidate_markers.csv]
 """
 
@@ -88,6 +88,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", type=Path, default=evallib.CORPUS)
     ap.add_argument("--split", default="dev", choices=["dev", "holdout", "all"])
+    ap.add_argument("--genre", help="only this genre (business, academic, fiction, social, docs)")
     ap.add_argument("--model", help="only this model's texts (default: all models)")
     ap.add_argument("--variant", default="plain", help="variant of the model texts; 'all' for every one")
     ap.add_argument("--n", type=int, nargs="+", default=[1, 2, 3])
@@ -96,7 +97,7 @@ def main(argv=None) -> int:
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--csv", type=Path)
     args = ap.parse_args(argv)
-    docs = evallib.load_docs(args.corpus, args.split)
+    docs = evallib.load_docs(args.corpus, args.split, args.genre)
     docs = [d for d in docs if d.label == "human" or (
         (not args.model or d.model == args.model) and (args.variant == "all" or d.variant == args.variant))]
     rows, nh, nm = find(docs, tuple(args.n), args.min_prompts, args.min_docs)
