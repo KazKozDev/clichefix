@@ -6,12 +6,6 @@ Such text is easy to spot: the same stock phrases keep coming back. Readers noti
 
 clichefix does that read-through for you. It shows where the text sounds like an LLM and suggests plainer wording. Then you edit the text yourself, or ask the model to rewrite it using a "do not use these words" list that clichefix makes. It can also apply the safe fixes for you.
 
-> **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
-
-```bash
-pip install git+https://github.com/KazKozDev/clichefix
-```
-
 ![The clichefix web page: a draft is pasted, stock phrases are highlighted with a score, a menu swaps stock words and the score drops](https://raw.githubusercontent.com/KazKozDev/clichefix/main/docs/img/demo.gif)
 
 Offline by default · 292 markers with reasons · Open source
