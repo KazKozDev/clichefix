@@ -1,0 +1,12 @@
+{
+  "name": "clichefix",
+  "description": "clichefix: marks stock LLM phrasing in prose, an editing aid, not an AI detector",
+  "owner": {"name": "KazKozDev"},
+  "plugins": [
+    {
+      "name": "clichefix",
+      "source": "./plugins/clichefix",
+      "description": "Skill and MCP server that let Claude Code check its own prose for stock LLM phrasing"
+    }
+  ]
+}

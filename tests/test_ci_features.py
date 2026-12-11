@@ -105,3 +105,13 @@ def test_init_other_agents_file_and_no_agents(tmp_path, name):
     assert not (tmp_path / name).exists()
     main(["init", str(tmp_path), "--agents-file", name])
     assert (tmp_path / name).exists() and not (tmp_path / "AGENTS.md").exists()
+
+
+def test_init_cursor_rule_is_written_refreshed_and_never_overwrites_a_foreign_file(tmp_path):
+    assert main(["init", str(tmp_path), "--cursor"]) == 0
+    rule = tmp_path / initcmd.CURSOR_RULE_PATH
+    text = rule.read_text(encoding="utf-8")
+    assert text.startswith("---\ndescription:") and "alwaysApply: false" in text and initcmd.CURSOR_MARK in text
+    assert initcmd.write_cursor_rule(tmp_path).endswith("is up to date")
+    rule.write_text("my own rule\n", encoding="utf-8")
+    assert "kept" in initcmd.write_cursor_rule(tmp_path) and rule.read_text(encoding="utf-8") == "my own rule\n"

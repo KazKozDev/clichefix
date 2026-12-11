@@ -123,6 +123,10 @@ Optional: `--classifier` adds a ready-made AI-text classifier's estimate next to
 and a model on disk; not part of the score). Output format: [docs/json-output.md](docs/json-output.md). Perplexity:
 measuring tool only (no signal, see docs/detectors.md).
 
+## Coding agents
+
+A Claude Code plugin (skill + MCP server), a Cursor rule (`clichefix init --cursor`), the MCP server and an `AGENTS.md` block: see [docs/agents.md](docs/agents.md).
+
 ## CI and pre-commit
 
     # .github/workflows/prose.yml

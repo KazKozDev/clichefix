@@ -103,6 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
     i.add_argument("--agents-file", default="AGENTS.md", metavar="NAME",
                    help="file that gets the agent block (default AGENTS.md; CLAUDE.md for Claude Code)")
     i.add_argument("--no-agents", action="store_true", help="write only the config file")
+    i.add_argument("--cursor", action="store_true", help="also write the Cursor rule .cursor/rules/clichefix.mdc")
     i.add_argument("--remove-agents", action="store_true", help="remove the agent block and do nothing else")
     v = sub.add_parser("export-vale", help="write the dictionary as a Vale style (one rule per marker)")
     v.add_argument("folder", help="Vale StylesPath: the style folder is created inside it")
@@ -157,6 +158,8 @@ def _init(args) -> int:
     print(initcmd.write_config(folder, args.force))
     if not args.no_agents:
         print(initcmd.write_agents(folder, args.agents_file))
+    if args.cursor:
+        print(initcmd.write_cursor_rule(folder))
     return 0
 
 

@@ -1,0 +1,9 @@
+{
+  "name": "clichefix",
+  "displayName": "clichefix",
+  "version": "0.1.0",
+  "description": "Check prose for stock LLM phrasing (delve, tapestry, 'it's not X, it's Y' and more) and rewrite it in plain words. An editing aid, not an AI detector.",
+  "author": {"name": "KazKozDev"},
+  "license": "MIT",
+  "keywords": ["writing", "style", "linter", "editing", "llm"]
+}

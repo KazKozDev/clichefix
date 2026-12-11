@@ -34,6 +34,36 @@ When you write or edit prose in this repository (docs, README, changelog, PR des
 """
 
 
+CURSOR_RULE_PATH = Path(".cursor") / "rules" / "clichefix.mdc"
+CURSOR_MARK = "<!-- clichefix:managed -->"
+CURSOR_RULE = f"""\
+---
+description: Check prose you write (docs, README, changelog, PR descriptions, commit messages) for stock LLM phrasing with clichefix and rewrite flagged places in plain words
+globs:
+alwaysApply: false
+---
+{CURSOR_MARK}
+## Writing prose with clichefix
+
+1. Run `clichefix check <file>` (or the `check` tool of the clichefix MCP server). Use `--format json` to read the findings.
+2. Rewrite the flagged places in plain words. Do not swap one stock phrase for another.
+3. Keep facts, numbers, names and links as they were.
+4. The score shows how templated the text sounds, not who wrote it.
+"""
+
+
+def write_cursor_rule(folder: Path) -> str:
+    """Write .cursor/rules/clichefix.mdc; an existing file that is not ours is left alone."""
+    path = folder / CURSOR_RULE_PATH
+    if path.exists() and CURSOR_MARK not in path.read_text(encoding="utf-8"):
+        return f"kept {path} (it is not a clichefix file)"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.read_text(encoding="utf-8") == CURSOR_RULE:
+        return f"{path} is up to date"
+    path.write_text(CURSOR_RULE, encoding="utf-8")
+    return f"wrote {path}"
+
+
 def write_config(folder: Path, force: bool = False) -> str:
     path = folder / CONFIG_NAME
     if path.exists() and not force:
