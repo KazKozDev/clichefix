@@ -20,6 +20,20 @@ Measurement in Education 31:3), student essays from LOCNESS (Centre for English 
 the BEA-2019 release. Their licences allow non-commercial research only and forbid passing the texts on: they stay in
 the git-ignored `corpus/human/`, and no more than 100 words of any one may be quoted in public.
 
+## Fresh check set
+
+`corpus_fresh/` is a separate small set (20 human + 20 DeepSeek texts, 4 per genre, new tasks in
+`prompts/prompts_fresh.yaml`), built after the weights were fixed so it could not be used for tuning. Build and run:
+
+```
+python eval/build_meta.py --corpus eval/corpus_fresh --prompts eval/prompts/prompts_fresh.yaml --split fresh
+python eval/run_eval.py --corpus eval/corpus_fresh
+```
+
+It was read once (2026-12-11): AUC 0.841, 95% bootstrap interval 0.71-0.96. Do not tune on it and do not mix it into
+`corpus/`; if the dictionary or weights change, the numbers are no longer independent. Model side: DeepSeek only.
+Texts are git-ignored (`corpus_fresh/**/*.txt`); `corpus_fresh/meta.csv` and `human_sources.csv` record the sources.
+
 Files: `evallib.py` (shared code), `prompts/prompts.yaml` and `variants.yaml` (tasks and how they are phrased),
 `results/` (outputs, git-ignored).
 

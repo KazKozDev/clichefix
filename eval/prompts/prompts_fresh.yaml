@@ -1,0 +1,28 @@
+# Writing tasks for the FRESH set (eval/corpus_fresh): written after the main corpus was tuned on, never used for tuning.
+# Different topics and shapes from prompts.yaml on purpose. Same task goes to every model, `plain` variant only.
+# Ids use the numbers 11 and up so they cannot be confused with the main tasks.
+
+- {id: biz-11, genre: business, core: false, task: "Write a cover letter for a junior data analyst applying to a logistics company."}
+- {id: biz-12, genre: business, core: false, task: "Write an announcement to staff about a change in the office parking rules."}
+- {id: biz-13, genre: business, core: false, task: "Write an email to a customer who asks for a refund after the 30-day window has passed, explaining the policy and what you can offer instead."}
+- {id: biz-14, genre: business, core: false, task: "Write the 'About us' page for a family-run plumbing company."}
+
+- {id: aca-11, genre: academic, core: false, task: "Write the methods paragraph of a study comparing two teaching methods for high-school algebra."}
+- {id: aca-12, genre: academic, core: false, task: "Write an essay paragraph on whether standardised tests measure learning."}
+- {id: aca-13, genre: academic, core: false, task: "Write the abstract of a paper on the effect of urban green space on residents' reported wellbeing."}
+- {id: aca-14, genre: academic, core: false, task: "Write the limitations section of a survey study on how adults use podcasts to learn."}
+
+- {id: fic-11, genre: fiction, core: false, task: "Write a scene in which a night-shift nurse notices something odd on the ward."}
+- {id: fic-12, genre: fiction, core: false, task: "Write a scene at a train station where two former friends meet by accident."}
+- {id: fic-13, genre: fiction, core: false, task: "Write a scene in which a teenager sneaks back home after midnight and finds her father awake."}
+- {id: fic-14, genre: fiction, core: false, task: "Write a scene from a western in which a stranger rides into a dusty town."}
+
+- {id: soc-11, genre: social, core: false, task: "Write a Stack Exchange-style answer explaining why bread dough sometimes does not rise."}
+- {id: soc-12, genre: social, core: false, task: "Write a forum post asking for advice on whether to quit a stable job to open a bakery."}
+- {id: soc-13, genre: social, core: false, task: "Write a Reddit comment sharing your experience of switching from an iPhone to an Android phone."}
+- {id: soc-14, genre: social, core: false, task: "Write a blog post about your first year of keeping bees."}
+
+- {id: doc-11, genre: docs, core: false, task: "Write the installation and usage section of a README for a Python library that converts CSV files to JSON."}
+- {id: doc-12, genre: docs, core: false, task: "Write a CONTRIBUTING.md for a small open-source project."}
+- {id: doc-13, genre: docs, core: false, task: "Write a troubleshooting guide for a home Wi-Fi router that keeps disconnecting."}
+- {id: doc-14, genre: docs, core: false, task: "Write the changelog for version 1.3 of a command-line to-do list app."}

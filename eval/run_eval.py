@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from pathlib import Path
 
 from evallib import (
     THRESHOLDS,
@@ -143,8 +144,10 @@ def print_report(res) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--split", choices=("dev", "holdout", "all"), default="dev",
-                    help="default dev: look at holdout only for the final check")
+    ap.add_argument("--split", choices=("dev", "holdout", "all"), default=None,
+                    help="default dev: look at holdout only for the final check; with --corpus the default is all")
+    ap.add_argument("--corpus", type=Path, default=None,
+                    help="another corpus folder, e.g. eval/corpus_fresh (read once, never tune on it)")
     ap.add_argument("--genre")
     ap.add_argument("--threshold", type=int, default=40)
     ap.add_argument("--no-detectors", action="store_true")
@@ -158,7 +161,8 @@ def main(argv=None) -> int:
     ap.add_argument("--boot", type=int, default=1000, help="bootstrap resamples")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
-    docs = load_docs(split=args.split, genre=args.genre)
+    split = args.split or ("all" if args.corpus else "dev")
+    docs = load_docs(*([args.corpus] if args.corpus else []), split=split, genre=args.genre)
     if not docs:
         raise SystemExit("no texts selected")
     res = evaluate(docs, detectors=not args.no_detectors, threshold=args.threshold,

@@ -45,6 +45,13 @@ translated prose (Gutenberg) from files you downloaded; the first two licences a
 and forbid passing the texts on, so they stay local. `build_meta.py` refuses
 human files that are missing from it or are dated 2022-11-30 or later.
 
+## Fresh set
+
+`eval/corpus_fresh/` follows the same rules with new tasks (`prompts/prompts_fresh.yaml`) and new human sources (different
+PLOS articles, Fed speeches, Gutenberg books, StackExchange posts, GitHub READMEs, none of them in `corpus/`). Model
+answers were saved from the chat as shown (Markdown rebuilt from the page, chat intro lines kept). It is run once and
+not used for tuning; see `eval/README.md`.
+
 ## Splits
 
 `build_meta.py` assigns each prompt (all its models and variants) or human file to `dev` (70%) or `holdout` (30%)

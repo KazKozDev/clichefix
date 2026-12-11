@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- `eval/corpus_fresh/`: separate 40-text check set (20 human, 20 DeepSeek, new tasks), `--corpus` option for `build_meta.py` and `run_eval.py`. First read: AUC 0.841 (95% interval 0.71-0.96).
 - Project skeleton: dictionary, matcher, scoring, CLI.
 - Term exclusions: `exclude` field and `data/terms_allowlist.yaml` ("robust standard errors" is not flagged).
 - A `suggestion` for every marker (replacement, `(delete)` or `(rephrase)`).

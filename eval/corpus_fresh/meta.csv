@@ -1,0 +1,41 @@
+file,label,genre,model,version,date,prompt_id,variant,source,license,split,writer
+llm/deepseek__aca-11__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,aca-11,plain,generated,,fresh,
+llm/deepseek__aca-12__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,aca-12,plain,generated,,fresh,
+llm/deepseek__aca-13__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,aca-13,plain,generated,,fresh,
+llm/deepseek__aca-14__plain.txt,llm,academic,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,aca-14,plain,generated,,fresh,
+llm/deepseek__biz-11__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,biz-11,plain,generated,,fresh,
+llm/deepseek__biz-12__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,biz-12,plain,generated,,fresh,
+llm/deepseek__biz-13__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,biz-13,plain,generated,,fresh,
+llm/deepseek__biz-14__plain.txt,llm,business,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,biz-14,plain,generated,,fresh,
+llm/deepseek__doc-11__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,doc-11,plain,generated,,fresh,
+llm/deepseek__doc-12__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,doc-12,plain,generated,,fresh,
+llm/deepseek__doc-13__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,doc-13,plain,generated,,fresh,
+llm/deepseek__doc-14__plain.txt,llm,docs,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,doc-14,plain,generated,,fresh,
+llm/deepseek__fic-11__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,fic-11,plain,generated,,fresh,
+llm/deepseek__fic-12__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,fic-12,plain,generated,,fresh,
+llm/deepseek__fic-13__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,fic-13,plain,generated,,fresh,
+llm/deepseek__fic-14__plain.txt,llm,fiction,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,fic-14,plain,generated,,fresh,
+llm/deepseek__soc-11__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,soc-11,plain,generated,,fresh,
+llm/deepseek__soc-12__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,soc-12,plain,generated,,fresh,
+llm/deepseek__soc-13__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,soc-13,plain,generated,,fresh,
+llm/deepseek__soc-14__plain.txt,llm,social,deepseek,"DeepSeek V4.1 Flash (user's best recollection, not confirmed)",2026-12-11,soc-14,plain,generated,,fresh,
+human/academic__plos-journal-pone-0063320.txt,human,academic,,,2013-08-15,,,"PLOS: https://doi.org/10.1371/journal.pone.0063320 (Indoor Air Pollution, Nighttime Heart Rate Variability and Coffee Consumption among Conven; Kai-Jen Chuang et al.), excerpt from the article body",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0067928.txt,human,academic,,,2013-07-10,,,"PLOS: https://doi.org/10.1371/journal.pone.0067928 (Sleep, School Performance, and a School-Based Intervention among School-Aged Children: A S; Shenghui Li et al.), excerpt from the article body",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0220241.txt,human,academic,,,2019-07-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0220241 (Association of alcohol and drug use with use of electronic cigarettes and heat-not-burn to; Yeji Lee et al.), excerpt from the article body",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0245543.txt,human,academic,,,2021-01-14,,,"PLOS: https://doi.org/10.1371/journal.pone.0245543 (Hand(y) hygiene insights: Applying three theoretical models to investigate hospital patien; Susanne Gaube et al.), excerpt from the article body",CC BY 4.0,fresh,native
+human/business__fed-bowman20190402a.txt,human,business,,,2019-04-02,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/bowman20190402a.htm (Fostering Closer Supervisory Communication),Public domain (US government work),fresh,native
+human/business__fed-brainard20171116a.txt,human,business,,,2017-11-16,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/brainard20171116a.htm (Where Do Consumers Fit in the Fintech Stack?),Public domain (US government work),fresh,native
+human/business__fed-powell20160526a.txt,human,business,,,2016-05-26,,,"Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/powell20160526a.htm (Recent Economic Developments, the Productive Potential of the Economy, and Monet)",Public domain (US government work),fresh,native
+human/business__fed-quarles20190926a.txt,human,business,,,2019-09-26,,,Federal Reserve Board speech: https://www.federalreserve.gov/newsevents/speech/quarles20190926a.htm (Government of Union: Achieving Certainty in Cross-Border Finance),Public domain (US government work),fresh,native
+human/docs__dansbits-lurn.txt,human,docs,,,2019-05-09,,,GitHub README of https://github.com/dansbits/lurn at commit 58ddc85552,MIT (repository license; README text by the repository authors),fresh,native
+human/docs__it-pal-net-chronos-timetracker.txt,human,docs,,,2019-06-20,,,GitHub README of https://github.com/it-pal-net/chronos-timetracker at commit b83e9fe684,MIT (repository license; README text by the repository authors),fresh,native
+human/docs__lyndsey-ferguson-fastlane-plugin-test-center.txt,human,docs,,,2022-08-18,,,GitHub README of https://github.com/lyndsey-ferguson/fastlane-plugin-test_center at commit ae607cadb2,MIT (repository license; README text by the repository authors),fresh,native
+human/docs__packtpublishing-creative-projects-for-rust-programmers.txt,human,docs,,,2022-06-14,,,GitHub README of https://github.com/PacktPublishing/Creative-Projects-for-Rust-Programmers at commit 7b07f3bcc9,MIT (repository license; README text by the repository authors),fresh,native
+human/fiction__awakening-1.txt,human,fiction,,,1899-01-01,,,"Project Gutenberg #160: The Awakening, Kate Chopin (excerpt)",Public domain (US),fresh,native
+human/fiction__frankenstein-1.txt,human,fiction,,,1818-01-01,,,"Project Gutenberg #84: Frankenstein, Mary Shelley (excerpt)",Public domain (US),fresh,native
+human/fiction__sherlock-1.txt,human,fiction,,,1892-01-01,,,"Project Gutenberg #1661: The Adventures of Sherlock Holmes, Arthur Conan Doyle (excerpt)",Public domain (US),fresh,native
+human/fiction__treasure-island-1.txt,human,fiction,,,1883-01-01,,,"Project Gutenberg #120: Treasure Island, Robert Louis Stevenson (excerpt)",Public domain (US),fresh,native
+human/social__se-ell-161749.txt,human,social,,,2018-03-27,,,StackExchange ell: https://ell.stackexchange.com/q/161749 by Real Dreams,CC BY-SA 3.0/4.0 (attribution kept here),fresh,learner
+human/social__se-ell-95041.txt,human,social,,,2016-06-29,,,StackExchange ell: https://ell.stackexchange.com/q/95041 by Rakete1111,CC BY-SA 3.0/4.0 (attribution kept here),fresh,learner
+human/social__se-travel-152419.txt,human,social,,,2020-01-18,,,StackExchange travel: https://travel.stackexchange.com/a/152419 by miep,CC BY-SA 4.0 (post by its author; attribution kept here),fresh,native
+human/social__se-workplace-128281.txt,human,social,,,2019-02-06,,,StackExchange workplace: https://workplace.stackexchange.com/a/128281 by berry120,CC BY-SA 4.0 (post by its author; attribution kept here),fresh,native

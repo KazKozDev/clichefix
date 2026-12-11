@@ -83,6 +83,13 @@ By model (AUC, all texts): clichefix 0.65 claude, 0.71 gpt, 0.77 grok, 0.87 gemi
   so even there our number is optimistic. They also were never tuned for recent models: today's models mostly avoid the
   classic buzzwords, and AUC below 0.5 means the human texts here (docs, fiction, speeches) trip their rules more often
   than the model texts do.
+- **A fresh set exists, and it was read once.** `eval/corpus_fresh/` holds 40 texts that were never used to tune
+  anything: 20 human (before 2022-11-30, open licences, 4 per genre, 2 written by language learners) and 20 from one model
+  (DeepSeek, answers to 20 new tasks, 4 per genre). clichefix in genre mode: AUC 0.841 (95% interval 0.71-0.96); at
+  threshold 40, 15% of human texts flagged (3 of 20) and 70% of model texts. The interval is wide, so this agrees with
+  the holdout (0.745) and the whole corpus (0.796) but does not narrow them. One model only, and the other tools were
+  not run on it. Fiction is the weak spot: no model fiction text reached 40 (AUC 1.0 only because human fiction scored
+  lower still).
 - **Our genre mode is told the text type**, which the others cannot be; general mode removes that: 0.799 overall.
 - `deslop`: not compared. The package of that name on PyPI rewrites text by calling Claude (needs an API key, and is a
   rewriter, not a scorer). `dslop` (a Rust program) was not run because it ships as a prebuilt binary we could not

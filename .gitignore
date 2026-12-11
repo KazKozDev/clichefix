@@ -6,6 +6,7 @@ __pycache__/
 dist/
 build/
 eval/corpus/**/*.txt
+eval/corpus_fresh/**/*.txt
 !eval/corpus/**/.gitkeep
 eval/results/*
 !eval/results/.gitkeep
