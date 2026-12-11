@@ -11,7 +11,12 @@ model what to avoid next time.
 
 ## Install
 
-    pip install -e ".[dev]"      # dev also installs rich; for colours alone: pip install 'clichefix[rich]'
+```bash
+pip install git+https://github.com/KazKozDev/clichefix     # until it is on PyPI
+pip install 'clichefix[rich] @ git+https://github.com/KazKozDev/clichefix'   # same, with coloured output
+```
+
+Working on clichefix itself: `pip install -e ".[dev]"` from a clone.
 
 ## No terminal? One click
 
@@ -28,35 +33,76 @@ nothing. (The `.bat` file has not been tried on Windows yet.)
 
 ## Use
 
-    clichefix check draft.txt
-    clichefix check draft.txt --json --fail-above 60
-    clichefix check README.md --mode docs     # Markdown is normal in docs
-    clichefix check draft.txt --era gpt5      # text from a recent model: older-style words count less
-    clichefix check draft.txt --mode auto     # guess the text type (docs, business, fiction, social)
-    clichefix check docs/                          # every text file in the folder, worst first
-    clichefix diff old.txt new.txt                 # which clichés left, which appeared, how the score moved
-    clichefix check draft.txt --html report.html   # the text with every flagged place highlighted, hover for the reason
-    clichefix check draft.txt --diff          # show the safe automatic fixes, write nothing
-    clichefix check draft.txt --fix           # apply them to the file (invisible characters, no-break spaces, utm_* in URLs)
-    clichefix check draft.txt --anti-prompt   # also print an instruction that bans the clichés found
-    clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # only these categories, only the strong hits
-    clichefix check draft.md --fix-words --diff     # swap a short list of stock words for plain ones (leverage -> use), shows the diff
-    ANTHROPIC_API_KEY=... clichefix rewrite draft.md > better.md   # optional: LLM rewrite with your own key (sends the text to the API)
-    clichefix mcp                                   # MCP server for coding agents (check, explain, anti_prompt, fix); see docs/mcp.md
-    clichefix export-vale styles                    # the dictionary as a Vale style (docs teams); see docs/vale.md
-    clichefix export-web clichefix.html             # one HTML page that checks text in the browser, nothing uploaded; see docs/web.md
-    clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
-    clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif for code scanning)
-    clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request
-    clichefix check src --comments                      # only the comments and docstrings of source files (.py .js .ts .go .rs ...)
-    git log -1 --format=%B | clichefix check --commit-msg   # a commit message: comments and trailers are ignored
-    clichefix check docs --update-baseline              # old text with many findings: record them once ...
-    clichefix check docs --baseline --fail-above 60     # ... then only new findings count (file .clichefix-baseline.json)
-    clichefix check draft.txt --grammar       # spaCy grammar signals (pip install 'clichefix[nlp]')
+Start here:
 
-    from clichefix import analyze
-    report = analyze("Let's delve into the rich tapestry of...")
-    print(report.score)
+```bash
+clichefix check draft.txt
+```
+
+You get a score from 0 to 100, the flagged places, and a reason and a plainer wording for each. Everything below is an option or another command.
+
+### Check
+
+```bash
+clichefix check draft.txt                       # one file
+clichefix check docs/                           # a folder, worst file first
+clichefix check draft.txt --mode docs           # text type: general, business, fiction, social, docs, or auto to guess
+clichefix check draft.txt --era gpt5            # text from a recent model: older-style words count less
+clichefix check draft.txt --json --fail-above 60    # JSON output; exit code 1 when the score is above 60
+clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # only these kinds, only strong hits
+clichefix check draft.txt --grammar             # grammar signals (needs: pip install 'clichefix[nlp]')
+```
+
+### Fix
+
+```bash
+clichefix check draft.txt --diff                # show the safe fixes, write nothing
+clichefix check draft.txt --fix                 # apply them (invisible characters, no-break spaces, utm_* in URLs)
+clichefix check draft.md --fix-words --diff     # swap stock words for plain ones (leverage -> use), show the diff
+clichefix check draft.txt --anti-prompt         # print an instruction for the LLM that bans the clichés found
+```
+
+### Compare and report
+
+```bash
+clichefix diff old.txt new.txt                  # which clichés left, which appeared, how the score moved
+clichefix check draft.txt --html report.html    # the text with every flagged place highlighted
+```
+
+### Other kinds of text
+
+```bash
+clichefix check src --comments                  # only comments and docstrings of source files
+git log -1 --format=%B | clichefix check --commit-msg    # a commit message (comments and trailers are ignored)
+```
+
+### Pull requests and old text
+
+```bash
+clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif)
+clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request
+clichefix check docs --update-baseline          # old text with many findings: record them once ...
+clichefix check docs --baseline --fail-above 60 # ... then only new findings count
+```
+
+### Pages, agents and other tools
+
+```bash
+clichefix export-web clichefix.html             # one HTML page that checks text in the browser (see docs/web.md)
+clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
+clichefix mcp                                   # MCP server for coding agents (see docs/mcp.md)
+clichefix export-vale styles                    # the dictionary as a Vale style (see docs/vale.md)
+ANTHROPIC_API_KEY=... clichefix rewrite draft.md > better.md   # optional LLM rewrite; sends the text to the API
+```
+
+### From Python
+
+```python
+from clichefix import analyze
+
+report = analyze("Let's delve into the rich tapestry of...")
+print(report.score)
+```
 
 ## Settings
 
