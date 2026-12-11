@@ -193,12 +193,10 @@ We measured it on our own texts: 160 written by people before ChatGPT (30 of the
 
 How to read it:
 
-- **A low score proves nothing.** Nearly half of human texts reach 15. A score of 40 or more is rare in human texts (6%), so it is worth a look, not an accusation.
-- **Some models are caught much better than others.** 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and Grok texts. Texts written with "avoid clichés" in the prompt still reach 40 half the time.
-- **Text type matters.** Strongest on academic and social writing, weakest on fiction.
-- **Separation (AUC) is 0.82 on the tuning part and 0.75 on a held-back part.** The held-back part was seen while the tool was built, so 0.75 is an estimate; a clean test with new texts has not been done.
-- **Non-native writers were not flagged more often** (4% against 7% at 40), but this rests on 23 essays. We have no model texts that a person then edited.
-- **Most markers have no data behind them.** Of 292, 218 never occur in our corpus and 60 occur fewer than five times; their weights come from published word lists.
+- **A low score proves nothing.** Nearly half of human texts reach 15. A score of 40 or more is rare in human texts (6%): worth a look, not an accusation.
+- **Models differ.** 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and Grok texts. Texts written with "avoid clichés" in the prompt still reach 40 half the time.
+- **Separation (AUC) is 0.82 on the tuning part and 0.75 on a held-back part**, which was seen while the tool was built; a clean test with new texts has not been done.
+- **Weak spots:** fiction is the hardest text type. Of 292 markers, 278 occur fewer than five times in our corpus, so most weights come from published word lists. Non-native writers were not flagged more often (4% against 7% at 40), but that rests on 23 essays, and we have no model texts that a person then edited.
 
 Details and limits: [docs/corpus-checks.md](docs/corpus-checks.md).
 
