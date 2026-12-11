@@ -99,4 +99,4 @@ def test_config_and_cli(tmp_path, capsys):
     f = tmp_path / "t.txt"
     f.write_text("text " * 10)
     assert main(["check", str(f), "--no-config", "--grammar-model", "no_such_model_xyz"]) == 2
-    assert "spaCy model" in capsys.readouterr().err
+    assert "clichefix[nlp]" in capsys.readouterr().err  # spaCy missing, or the model missing: both name the install command

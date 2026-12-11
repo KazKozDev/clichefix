@@ -73,12 +73,12 @@ def load(name: str = DEFAULT_MODEL):
 
 def probability(text: str, name: str = DEFAULT_MODEL) -> float | None:
     """Estimated probability (0..1) that `text` is AI-written; None when the text is too short."""
-    import torch
-
     cleaned = clean_text(text)
     if len(words(cleaned)) < MIN_WORDS:
         return None
-    tok, model, device, ai = load(str(Path(name)) if Path(name).is_dir() else name)
+    tok, model, device, ai = load(str(Path(name)) if Path(name).is_dir() else name)  # raises ClassifierUnavailable without torch
+    import torch
+
     enc = tok(cleaned, truncation=True, max_length=MAX_TOKENS, return_tensors="pt").to(device)
     with torch.no_grad():
         return float(torch.softmax(model(**enc).logits, dim=-1)[0, ai])
