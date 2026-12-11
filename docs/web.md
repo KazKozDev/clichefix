@@ -11,12 +11,14 @@ static page. The repository root holds a ready-made copy, `clichefix.html` (a te
 - Same dictionary, same formula, same modes (general, business, fiction, social, docs), same **whole-text detectors** (sentence
   rhythm, vocabulary spread, triads, paragraph shape, em-dash density, participial clauses, concreteness, plain-construction
   counter-signal) as `clichefix check`.
+- **Layout:** one text box and, under the text, the score, the strongest places with the reason and a suggestion. The everyday
+  controls are the text type and, once there is text, *Fix* and *Save* menus and a button that copies an instruction for an LLM.
+  Everything else sits in *More*: several files, comparing two versions, settings, and what is not on the page.
 - **What the page can do:** text type with auto-detection; model era (name or date); skipping block quotes or quoted passages;
   hide hits below a weight; count only some categories; switch off marker ids or categories; a never-flag word list; whole-text
   signals on or off; input as prose, as a git commit message (comment lines and trailers ignored) or as source code (only
-  comments and docstrings are checked); open one file or several (a table, worst first); fix invisible characters and
-  `utm_*` links; swap stock words (with undo); the instruction for an LLM, from the text or the general list; compare two
-  versions; copy the text or a summary; download an HTML report or JSON; click a row to find the place in the text.
+  comments and docstrings are checked); open one file or several; fix invisible characters and `utm_*` links; swap stock words
+  (with undo); the instruction for an LLM; compare two versions; an HTML report or JSON; click a place in the list to find it in the text.
 - **Not on the page** (they need models, an API key, your folders or git): spaCy grammar analysis, the AI-text classifier,
   `rewrite`, `--diff-base`, `--baseline`, GitHub/SARIF output, the pre-commit hook, the Action, MCP, `init`, `export-vale`, your own
   dictionary folder and the config file. The page says so on its last tab.
