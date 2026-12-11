@@ -9,11 +9,11 @@ import pytest
 EVAL = Path(__file__).parent.parent / "eval"
 sys.path.insert(0, str(EVAL))
 
-import build_meta
-import evallib
-import make_prompt_sheet
-import run_eval
-import tune_weights
+import build_meta  # noqa: E402  (needs the sys.path entry above)
+import evallib  # noqa: E402
+import make_prompt_sheet  # noqa: E402
+import run_eval  # noqa: E402
+import tune_weights  # noqa: E402
 
 FIX = Path(__file__).parent / "fixtures"
 LLM = (FIX / "llm_essay.txt").read_text()

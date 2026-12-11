@@ -21,7 +21,9 @@ def test_offsets_point_at_matched_text():
 def test_word_forms_cover_british_double_l_and_new_markers():
     from clichefix import analyze
 
-    ids = lambda s: {m.marker_id for m in analyze(s).matches}
+    def ids(text: str) -> set[str]:
+        return {m.marker_id for m in analyze(text).matches}
+
     assert "lex-unravel" in ids("She unravelled the plot.")
     assert "lex-unravel" in ids("He is unraveling it.")
     assert "ton-apologize-confusion" in ids("I apologize for the confusion.")
