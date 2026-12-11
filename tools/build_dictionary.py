@@ -494,7 +494,7 @@ rx(FI, "fiction-imagery", r"\b(?:flicker|shimmer) of (?:light|hope|doubt|fear|mo
    "a flicker of hope", mid="flicker-of")
 rx(FI, "fiction-imagery", r"\b(?:dance|symphony) of (?:light|shadows|colors|flavors|colours)\b", 2, "D",
    "a symphony of flavors", mid="symphony-of")
-# Added 2026-12-10 (plan 3.3.1): more stock prose, all grade D (from memory, not measured). Weights stay 1-2
+# Added 2026-12-10 more stock prose, all grade D (from memory, not measured). Weights stay 1-2
 # because human fiction uses several of these too (heart skipped a beat, couldn't help but).
 rx(FI, "fiction-cliches", r"\b(?:silence|quiet) (?:stretched|hung heavy)\b|\bthe silence was deafening\b", 2, "D",
    "The silence stretched between them.", mid="silence-stretched")

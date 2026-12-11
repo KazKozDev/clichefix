@@ -33,7 +33,7 @@ INSTALL_HINT = ("perplexity needs torch, transformers and a local language model
 # (limit, weight): ppl / surprise std below the limit is a signal. EMPTY ON PURPOSE: on the dev corpus
 # GPT-2 small gave the opposite direction (model texts less predictable than human ones, AUC 0.33), so
 # there is no honest threshold. Fill these only after a modern model gives the expected direction
-# (see ACTION-PLAN 3.2.5 and eval/ppl_probe.py).
+# (see docs/detectors.md and eval/ppl_probe.py).
 PPL_LIMITS: tuple[tuple[float, float], ...] = ()
 STD_LIMITS: tuple[tuple[float, float], ...] = ()
 

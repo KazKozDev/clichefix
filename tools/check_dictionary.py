@@ -1,4 +1,4 @@
-"""Find markers that duplicate each other (plan 6.1).
+"""Find markers that duplicate each other.
 
     python tools/check_dictionary.py [--dictionary DIR] [--strict]
 

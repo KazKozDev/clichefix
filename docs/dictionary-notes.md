@@ -20,7 +20,7 @@ Sources: `research/01-katalog-markerov-llm-tekstov.md` (memory, grade D),
   (participial clauses, nominalizations), specificity. These belong in `detectors/`.
 
 ## Known limits
-- Weights are set from the audit, not fitted. Fit them on `eval/corpus` (plan item 12).
+- Weights are set from the audit, not fitted. See `eval/tune_weights.py` for fitting them on `eval/corpus`.
 - Human README files written in Markdown score 27-38 in `general` mode (Markdown markers);
   use `--mode docs` (score 2-13 on the same files).
 - `era` is used only when the caller passes an era (`--era`, `analyze(era=...)`, config `era`): markers of other

@@ -57,7 +57,7 @@ on `eval/corpus` before anyone relies on them.
 `pip install 'clichefix[nlp]' && python -m spacy download en_core_web_sm`, then `--grammar`, config `grammar = true`,
 or `analyze(text, grammar=True)` (a model name also works). It is off by default so a score does not depend on whether
 spaCy happens to be installed. Reinhart et al. give ratios (2-5x participial clauses, 1.5-2x nominalizations, about
-0.5x agentless passives), not cut-offs: the thresholds above are tentative and are fitted in plan step 4. On human READMEs
+0.5x agentless passives), not cut-offs: the thresholds above are tentative and have not been fitted on the corpus. On human READMEs
 participial clauses reached 12 per 1000 words and nominalizations 73, so expect false positives on technical prose.
 
 ## Vocabulary richness (`detectors/diversity.py`)

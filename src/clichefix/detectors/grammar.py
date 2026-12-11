@@ -6,7 +6,7 @@ Source: Reinhart et al., PNAS 2025 (grade A for direction, not for the threshold
 - agentless passives: about half the human rate, so many of them is a human-style counter-signal.
 
 The thresholds are tentative: the paper gives ratios, not cut-offs, and none has been fitted on the
-eval corpus yet (plan step 4). When grammar analysis is on it replaces the regex proxy in `syntax.py`.
+eval corpus yet. When grammar analysis is on it replaces the regex proxy in `syntax.py`.
 Off by default so scores do not depend on whether spaCy happens to be installed.
 """
 

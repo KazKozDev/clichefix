@@ -74,6 +74,6 @@ so the dictionary was left as it is. Use the score on fiction as a weak hint and
 
 ## Open checks
 
-- Robustness: how much the score falls after a model paraphrases the text (plan 2.2.5).
+- Robustness: how much the score falls after a model paraphrases the text.
 - Per-model markers (`models` field): only if a larger corpus shows different models really have different tells (4.8).
 - A fresh holdout (new tasks and texts) before any claim about accuracy is published.
