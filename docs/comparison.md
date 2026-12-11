@@ -11,10 +11,10 @@ corpus. Where a cell says "not checked" we did not look. Stars change daily.
 | **clichefix** (this project) | none yet, unpublished | MIT | Python CLI and library | yes | 0-100, higher = more template; places, reasons, replacements; HTML report | only safe fixes (invisible characters, no-break spaces, `utm_*`); wording is left to you; can write an anti-prompt for an LLM | yes, see below |
 | [slop-guard](https://github.com/eric-tramel/slop-guard) | 174 | MIT | Python CLI (`sg`), MCP server | yes | 0-100, **100 = clean**; violations with advice | no | yes |
 | [defluff](https://github.com/ahmedak/defluff) | 3 | MIT | Python CLI, API, MCP server | yes | 0-1 density of flagged words; spans; user and project lexicon overlays | no | yes |
-| [slopvac](https://github.com/slopvac/slopvac) | 17 | Apache-2.0 | package installed with uv (on PyPI); lints prose and source-code comments; needs [Vale](https://vale.sh) 3.18+ for a full run | yes for the deterministic checks (it also describes an optional semantic review, not read) | 0-100 and density per 100 words; profiles; CI exit codes | agents apply fixes with its CLI output | not run (needs Vale) |
+| [slopvac](https://github.com/slopvac/slopvac) | 17 | Apache-2.0 | package installed with uv (on PyPI); lints prose and source-code comments; needs [Vale](https://vale.sh) 3.18+ for a full run | yes for the deterministic checks (it also describes an optional semantic review, not read) | 0-100 and density per 100 words; profiles; CI exit codes | agents apply fixes with its CLI output | 0.336 (Vale 3.30.0, Markdown input; run 11.12.2026) |
 | [dslop](https://github.com/aaazzam/dslop) | 8 | Apache-2.0 | CLI, `pip install dslop` (a Rust program shipped as a platform wheel) | yes | flags patterns and statistical tells (uniform sentence rhythm, flat word frequencies) | no | not run (compiled, unread) |
 | [unsloppify](https://github.com/petems/unsloppify) (petems) | 0 | MIT | Python CLI for Markdown plus a Claude Code skill | CLI yes; the skill uses an LLM | report, exit 1 on findings | `--fix` for safe deterministic fixes | not run |
-| [slop-chop](https://github.com/dcadolph/slop-chop) | 5 | MIT | Go CLI, GitHub Action, web page; optional model rewrite with an Anthropic key | yes (rewrite excluded) | density score, `--why` per finding | yes, `fix` rewrites in place | not run |
+| [slop-chop](https://github.com/dcadolph/slop-chop) | 5 | MIT | Go CLI, GitHub Action, web page; optional model rewrite with an Anthropic key | yes (rewrite excluded) | density score, `--why` per finding | yes, `fix` rewrites in place | 0.499 (`score`, v0.55.1; run 11.12.2026) |
 | [vale-ai-tells](https://github.com/tbhb/vale-ai-tells) | 155 | MIT | Vale package for technical docs, plus 15 commit-message rules | yes | Vale alerts, no single score | no | not run |
 | [vale-llm-slop](https://github.com/Syntaf/vale-llm-slop) | 36 | not detected by GitHub | Vale styles based on ASD-STE100 simple English | yes | Vale alerts | no | not run |
 
@@ -62,12 +62,16 @@ every tool.
 | | clichefix, general mode | 0.799 | 33% | 48% |
 | | slop-guard | 0.425 | 9% | 12% |
 | | defluff | 0.411 | 3% | 4% |
+| | slopvac | 0.336 | 1% | 4% |
+| | slop-chop | 0.499 | 5% | 9% |
 | holdout (41 / 57) | clichefix, genre mode | 0.745 | 39% | 46% |
 | | slop-guard | 0.549 | 12% | 19% |
 | | defluff | 0.455 | 0% | 2% |
+| | slopvac | 0.352 | 0% | 4% |
+| | slop-chop | 0.445 | 2% | 5% |
 
 By model (AUC, all texts): clichefix 0.65 claude, 0.71 gpt, 0.77 grok, 0.87 gemini, 0.87 deepseek; slop-guard 0.24, 0.25,
-0.40, 0.46, 0.62; defluff 0.32, 0.32, 0.37, 0.49, 0.48.
+0.40, 0.46, 0.62; defluff 0.32, 0.32, 0.37, 0.49, 0.48; slopvac 0.16, 0.08, 0.30, 0.47, 0.48; slop-chop 0.33, 0.33, 0.38, 0.65, 0.62.
 
 ## How to read this
 
@@ -75,7 +79,7 @@ By model (AUC, all texts): clichefix 0.65 claude, 0.71 gpt, 0.77 grok, 0.87 gemi
   never claim to tell human from model. A human README full of bold labels or a speech with stock phrases is a real
   finding for them. Our measure asks something else: does the score go up for model text?
 - **clichefix has an advantage.** Its weights, thresholds and signals were fitted on the `dev` part of this very
-  corpus; the other two were not. The holdout is a better yardstick, but it was looked at while we built a signal,
+  corpus; the other four were not. The holdout is a better yardstick, but it was looked at while we built a signal,
   so even there our number is optimistic. They also were never tuned for recent models: today's models mostly avoid the
   classic buzzwords, and AUC below 0.5 means the human texts here (docs, fiction, speeches) trip their rules more often
   than the model texts do.
@@ -85,5 +89,5 @@ By model (AUC, all texts): clichefix 0.65 claude, 0.71 gpt, 0.77 grok, 0.87 gemi
   read first.
 
 Reproduce: install the other tools in their own environment, then
-`python eval/compare_tools.py score slop-guard eval/results/cmp_slop-guard.csv` (same for `defluff`) and
+`python eval/compare_tools.py score slop-guard eval/results/cmp_slop-guard.csv` (same for `defluff`; `slopvac` and `slop-chop` are run as programs, see the header of `eval/compare_tools.py`) and
 `python eval/compare_tools.py report eval/results/cmp_*.csv`.

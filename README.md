@@ -87,14 +87,14 @@ to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
 | **clichefix** | CLI, library | yes | 0-100, places and reasons | safe fixes only, anti-prompt | 0.80 (tuned on part of it) |
 | slop-guard | CLI, MCP | yes | 0-100, 100 = clean | no | 0.43 |
 | defluff | CLI, MCP | yes | 0-1 | no | 0.41 |
-| slopvac | CLI, needs Vale | yes | 0-100 | via agents | not run |
+| slopvac | CLI, needs Vale | yes | 0-100 | via agents | 0.34 |
 | dslop | CLI | yes | pattern flags | no | not run |
-| slop-chop | CLI, Action, web | yes | density | yes | not run |
+| slop-chop | CLI, Action, web | yes | density | yes | 0.50 |
 | unsloppify, unslop, slopbuster, deslop-text | skills and plugins | partly | varies | rewrite with an LLM | not run |
 | vale-ai-tells, vale-llm-slop | Vale styles | yes | alerts | no | not run |
 
-The two we ran answer a different question (is there filler in this text, whoever wrote it), so a low AUC is not a
-verdict on them; clichefix was tuned on part of these texts, on the held-back part the numbers are 0.75, 0.55 and 0.46.
+The four we ran answer a different question (is there filler in this text, whoever wrote it), so a low AUC is not a
+verdict on them; clichefix was tuned on part of these texts, on the held-back part the numbers are 0.75, 0.55, 0.46, 0.35 and 0.45 (in the order of the table).
 Stars, licences, what "not run" means and where clichefix is behind: [docs/comparison.md](docs/comparison.md).
 
 ## Status
