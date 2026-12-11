@@ -353,7 +353,7 @@ for pat, ex in [
 ]:
     rx(P, "pangram-phrases", pat, 2, "B", ex)
 
-# ---- added from the klishe notes (01 and 08) after a coverage audit
+# ---- added from the research notes (docs/research, files 01 and 08) after a coverage audit
 rx(P, "chat-openers", r"^\s*absolutely!", 2, "D", "Absolutely! Let's begin.", mid="absolutely-opener")
 rx(P, "chat-openers", r"\bhere(?:'s| is) why:", 2, "D", "Here's why:", mid="heres-why")
 rx(P, "chat-leftovers", r"\bhope this helps\b", 3, "C", "Hope this helps!", sugg="(delete)", mid="hope-helps-short")

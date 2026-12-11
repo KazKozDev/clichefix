@@ -8,4 +8,4 @@ The research behind the dictionary is kept in this repo under [research/](resear
 - [05-plan-biblioteki-slopscan.md](research/05-plan-biblioteki-slopscan.md): the product plan (written under the working name `slopscan`; the library is `clichefix`).
 
 Sources: Kobak et al. (Science Advances 2025), Reinhart et al. (PNAS 2025), Wikipedia "Signs of AI
-writing", Pangram. The `../klishe/` folder next to the repo has the full chat notes.
+writing", Pangram. The `research/` folder next to this file has the full chat notes.
