@@ -183,13 +183,9 @@ A Claude Code plugin (skill and MCP server), a Cursor rule (`clichefix init --cu
 
 ## How well does it work
 
-We measured it on our own texts: 160 written by people before ChatGPT (30 of them by non-native learners) and 190 from five models. The table is for the part used to tune the tool (119 human, 133 model texts); 95% intervals in brackets.
+We measured it on our own texts: 160 written by people before ChatGPT (30 of them by non-native learners) and 190 from five models. The numbers below are for the part used to tune the tool (119 human, 133 model texts).
 
-| score at or above | human texts flagged | model texts flagged |
-|---|---|---|
-| 15 | 47% [38–56%] | 85% [78–91%] |
-| 40 | 6% [2–11%] | 50% [42–59%] |
-| 70 | 1% [0–3%] | 16% [10–23%] |
+![Share of human and model texts flagged at score 15, 40 and 70, with 95% intervals](docs/img/scores.jpg)
 
 How to read it:
 
