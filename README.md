@@ -21,7 +21,7 @@ Download or copy the whole folder, then double-click:
 - **Windows:** `start-clichefix.bat`
 - **Linux:** `./start-clichefix.sh`
 
-It opens the clichefix web page in your browser: paste a text, see the marked places and the score. Nothing is uploaded.
+It opens the clichefix web page in your browser: paste a text, see the marked places and the score, fix, compare two versions, copy an instruction for an LLM, save a report. It does almost everything the command line does, except what needs models, an API key or git ([docs/web.md](docs/web.md)). Nothing is uploaded.
 It needs Python 3.11+ and installs the one dependency (PyYAML) into its own folder `~/.clichefix-app`, not into your
 system Python. With no Python or no internet it opens the ready-made `clichefix.html` from the same folder, which needs
 nothing. (The `.bat` file has not been tried on Windows yet.)

@@ -1,7 +1,9 @@
 """`clichefix export-web OUT.html`: a single self-contained page that checks text in the browser.
 
 The dictionary and a JavaScript port of the matcher and the score formula are embedded; the page makes no network
-requests (and says so in a Content-Security-Policy). Whole-text detectors are not included.
+requests (and says so in a Content-Security-Policy). Everything except the optional spaCy grammar analysis, the
+classifier, the perplexity probe and `rewrite` (they need models or an API key) is ported: the whole-text detectors, modes,
+eras, filters, safe fixes, anti-prompt, comparing two texts, commit-message and source-comment checking.
 """
 
 from __future__ import annotations
@@ -11,7 +13,9 @@ import re
 from pathlib import Path
 
 from . import __version__
+from .antiprompt import build_general
 from .dictionary import dictionary_version, load_markers
+from .fixer import word_swaps
 from .matcher import _regex_for
 from .modes import load_modes
 
@@ -48,7 +52,11 @@ def build_data() -> tuple[dict, list[str]]:
         markers.append({"id": m.id, "category": m.category, "weight": m.weight, "js": conv[0], "cs": conv[1],
                         "why": " ".join(m.explanation_en.split()), "suggestion": m.suggestion,
                         "exclude": list(m.exclude)})
-    return {"markers": markers, "modes": {k: dict(v) for k, v in load_modes().items()}}, skipped
+    kept = {m["id"] for m in markers}
+    eras = {m.id: list(m.era) for m in load_markers() if m.era and m.id in kept}
+    swaps = {k: list(v) for k, v in word_swaps().items() if k in kept}
+    return {"markers": markers, "modes": {k: dict(v) for k, v in load_modes().items()}, "eras": eras, "swaps": swaps,
+            "antiGeneral": build_general(), "dictionaryVersion": dictionary_version()}, skipped
 
 
 def export(out: Path) -> tuple[int, list[str]]:

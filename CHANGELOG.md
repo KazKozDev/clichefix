@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Web page now has the command-line functions: whole-text detectors, auto mode, model era, quote skipping, weight and category filters, disable/allow lists, git-commit-message and source-comment input, open one or several files, safe fixes and stock-word swaps with undo, anti-prompt, compare two versions, HTML/JSON report, click-to-locate. The JavaScript engine is a full port checked against Python (`tests/test_web_engine.py`); `\b`/`\w`/`\d` now Unicode-aware like Python. Not on the page: spaCy, classifier, `rewrite`, git/CI features, your own dictionary folder.
 - `check --comments`: comments and docstrings of source files are checked as prose (code, strings and license headers are ignored; dictionary markers only, mode docs). Folder scan no longer skips everything when the folder itself sits under a `venv` or `.git`-named parent.
 - Coding agents: Claude Code plugin and marketplace (`.claude-plugin/`, `plugins/clichefix/`: skill + MCP server; `claude plugin validate` passes), `clichefix init --cursor` writes `.cursor/rules/clichefix.mdc`; `docs/agents.md`.
 - Baseline file for CI: `check --update-baseline` records current findings, `check --baseline` counts only new ones (fingerprint = marker, text, line text; survives line shifts). Action input `baseline`.

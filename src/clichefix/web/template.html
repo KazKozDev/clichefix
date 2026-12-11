@@ -6,46 +6,126 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>clichefix: find stock LLM phrasing in your text</title>
 <style>
-:root{--bg:#fbfbf9;--fg:#1d1d1b;--mut:#6b6b66;--line:#dcdcd5;--card:#fff;--lex:#fde68a;--phr:#fecaca;--str:#bfdbfe;--fmt:#ddd6fe;--ton:#fbcfe8;--fic:#bbf7d0}
-@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ececE6;--mut:#9a9a92;--line:#34342f;--card:#1e1e1b;--lex:#6b5a14;--phr:#7a2d2d;--str:#1f4a7a;--fmt:#4a3f7a;--ton:#7a2d5a;--fic:#1f6a3a}}
+:root{--bg:#fbfbf9;--fg:#1d1d1b;--mut:#6b6b66;--line:#dcdcd5;--card:#fff;--acc:#1d1d1b;--lex:#fde68a;--phr:#fecaca;--str:#bfdbfe;--fmt:#ddd6fe;--ton:#fbcfe8;--fic:#bbf7d0}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ececE6;--mut:#9a9a92;--line:#34342f;--card:#1e1e1b;--acc:#ececE6;--lex:#6b5a14;--phr:#7a2d2d;--str:#1f4a7a;--fmt:#4a3f7a;--ton:#7a2d5a;--fic:#1f6a3a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-header,main{max-width:1100px;margin:0 auto;padding:0 20px}header{padding-top:28px}
-h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
-.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-select,button{font:inherit;padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px}
-button{cursor:pointer}
+header,main{max-width:1180px;margin:0 auto;padding:0 20px}header{padding-top:24px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.05rem;margin:22px 0 6px}.sub{color:var(--mut);margin:0 0 14px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+label.f{display:inline-flex;gap:6px;align-items:center;color:var(--mut);font-size:.92rem}
+select,button,input[type=text],input[type=number]{font:inherit;padding:5px 9px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px}
+input[type=text]{min-width:11rem}input[type=number]{width:5rem}
+button{cursor:pointer}button:hover{border-color:var(--mut)}button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0}.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 14px;color:var(--mut)}.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--acc)}
+details{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 12px;margin-bottom:12px}summary{cursor:pointer;color:var(--mut)}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 18px;padding:10px 0}.set label{display:flex;flex-direction:column;gap:3px;font-size:.88rem;color:var(--mut)}.set label.row{flex-direction:row;align-items:center;gap:8px}.set input[type=text]{width:100%}
+.cats{display:flex;gap:6px;flex-wrap:wrap}.cats label{flex-direction:row;display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:4px;color:var(--fg)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
 textarea,.out{width:100%;min-height:340px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:15px/1.6 ui-serif,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
-.out{overflow:auto;max-height:70vh}textarea{resize:vertical}
-mark{border-radius:3px;padding:0 1px;color:inherit;cursor:help}
+textarea.sm{min-height:220px}.out{overflow:auto;max-height:70vh}textarea{resize:vertical}
+mark{border-radius:3px;padding:0 1px;color:inherit;cursor:help}mark.hot{outline:2px solid var(--acc)}
 .c-lexical{background:var(--lex)}.c-phrasal{background:var(--phr)}.c-structural{background:var(--str)}.c-format{background:var(--fmt)}.c-tonal{background:var(--ton)}.c-fiction{background:var(--fic)}
-.score{display:flex;gap:16px;align-items:baseline;margin:18px 0 6px}.num{font-size:2.6rem;font-weight:700;line-height:1}.lab{font-size:1.1rem}
-.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:10px}.meter i{display:block;height:100%;background:var(--fg);width:0;transition:width .2s}
-.note{color:var(--mut);font-size:.9rem}.warn{color:#b45309}
-table{border-collapse:collapse;width:100%;margin-top:10px;font-size:.95rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.score{display:flex;gap:16px;align-items:baseline;margin:16px 0 6px;flex-wrap:wrap}.num{font-size:2.6rem;font-weight:700;line-height:1}.lab{font-size:1.1rem}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:8px}.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.note{color:var(--mut);font-size:.9rem}.warn{color:#b45309}.err{color:#b91c1c}
+.chips span{display:inline-block;margin:0 6px 4px 0;padding:1px 9px;border-radius:12px;font-size:.85rem}
+table{border-collapse:collapse;width:100%;margin-top:6px;font-size:.93rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500}tr.click{cursor:pointer}tr.click:hover{background:var(--line)}
 .legend span{display:inline-block;margin:0 8px 4px 0;padding:0 8px;border-radius:3px;font-size:.85rem}
-footer{max-width:1100px;margin:30px auto;padding:0 20px;color:var(--mut);font-size:.9rem}
+pre.ap{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;font:14px/1.5 ui-monospace,Menlo,monospace}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+ul.plain{margin:4px 0;padding-left:20px}[hidden]{display:none!important}
+footer{max-width:1180px;margin:30px auto;padding:0 20px;color:var(--mut);font-size:.9rem}
 </style>
 </head>
 <body>
 <header>
 <h1>clichefix</h1>
 <p class="sub">Paste a draft. It marks stock phrasing typical of LLM text and says why. An editing aid, not an AI detector. Everything runs in this page: your text is never sent anywhere.</p>
-<div class="bar">
-<label>Text type <select id="mode"><option value="general">general</option><option value="business">business</option><option value="fiction">fiction</option><option value="social">social</option><option value="docs">docs</option></select></label>
-<button id="clear" type="button">Clear</button>
-<span class="legend" id="legend"></span>
-</div>
+<div class="tabs" role="tablist"><button role="tab" id="t-check" aria-selected="true">Check</button><button role="tab" id="t-compare" aria-selected="false">Compare two versions</button><button role="tab" id="t-files" aria-selected="false">Several files</button><button role="tab" id="t-help" aria-selected="false">What is not here</button></div>
 </header>
 <main>
+
+<section id="p-check">
+<div class="bar">
+<label class="f">Text type <select id="mode"><option value="auto">auto-detect</option><option value="general">general</option><option value="business">business</option><option value="fiction">fiction</option><option value="social">social</option><option value="docs">docs</option></select></label>
+<label class="f">Input <select id="kind"><option value="prose">prose or Markdown</option><option value="commit">git commit message</option><option value="code">source code (comments only)</option></select></label>
+<label class="f" id="langwrap" hidden>Language <select id="lang"><option value="py">Python</option><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="go">Go</option><option value="rs">Rust</option><option value="java">Java</option><option value="c">C / C++</option><option value="cs">C#</option><option value="kt">Kotlin</option><option value="swift">Swift</option><option value="php">PHP</option><option value="rb">Ruby</option><option value="sh">Shell</option></select></label>
+<button id="open" type="button">Open file…</button><input id="file" type="file" hidden accept=".txt,.md,.markdown,.rst,.adoc,.text,.py,.js,.jsx,.ts,.tsx,.mjs,.go,.rs,.java,.kt,.swift,.c,.h,.cpp,.hpp,.cs,.php,.rb,.sh,.bash,.scala">
+<button id="clear" type="button">Clear</button>
+</div>
+<details><summary>Settings</summary>
+<div class="set">
+<label>Model era (gpt4, gpt4o, gpt5, gpt6 or a date such as 2025-03)<input type="text" id="era" list="eras" placeholder="none" autocomplete="off"></label>
+<datalist id="eras"><option value="gpt4"><option value="gpt4o"><option value="gpt5"><option value="gpt6"></datalist>
+<label>Quotes<select id="quotes"><option value="block">skip block quotes (lines starting with &gt;)</option><option value="none">check everything</option><option value="all">skip block quotes and quoted passages</option></select></label>
+<label>Hide hits lighter than <input type="number" id="minw" min="0" step="0.5" value="0"></label>
+<label>Never flag these words (comma-separated)<input type="text" id="allow" placeholder="e.g. robust, landscape" autocomplete="off"></label>
+<label>Switch off marker ids or categories (comma-separated)<input type="text" id="disable" placeholder="e.g. lex-moreover, format" autocomplete="off"></label>
+<label class="row"><input type="checkbox" id="det" checked> Whole-text signals (sentence rhythm, vocabulary spread, triads…)</label>
+<label>Only count categories<span class="cats" id="cats"></span></label>
+</div>
+<p class="note">Same settings as the command line: <code>--mode</code>, <code>--era</code>, <code>--min-weight</code>, <code>--categories</code>, <code>--disable</code>, <code>--allow</code>, <code>--no-detectors</code>. You can also put <code>&lt;!-- clichefix: off --&gt;</code> … <code>&lt;!-- clichefix: on --&gt;</code> or <code>clichefix: ignore</code> in the text.</p>
+</details>
 <div class="grid"><textarea id="in" placeholder="Paste or type your text here" spellcheck="false" aria-label="Your text"></textarea><div class="out" id="out" aria-live="polite" aria-label="Highlighted text"></div></div>
+<div class="bar" style="margin-top:10px">
+<button id="fix" type="button" title="Remove invisible characters and no-break spaces, cut utm_* from links (never changes the meaning)">Fix invisible characters and tracking links</button>
+<button id="fixw" type="button" title="Swap a short list of stock words (leverage → use) when the swap is safe">Swap stock words</button>
+<button id="undo" type="button" disabled>Undo last fix</button>
+<button id="copy" type="button">Copy text</button>
+<span class="note" id="fixmsg"></span>
+</div>
 <div class="score"><span class="num" id="num">0</span><span class="lab" id="lab">clean</span><span class="note" id="meta"></span></div>
 <div class="meter"><i id="bar"></i></div>
+<div class="chips" id="catscore"></div>
 <p class="note warn" id="warn"></p>
+<p class="note err" id="err"></p>
+<div class="legend" id="legend"></div>
+
+<h2 id="sigh" hidden>Whole-text findings <span class="note">(no single place to point at)</span></h2>
+<ul class="plain" id="signals"></ul>
+
+<h2 id="hith" hidden>Flagged places <span class="note" id="hitnote"></span></h2>
 <table id="hits" hidden><thead><tr><th>Found</th><th>Why</th><th>Try</th><th>Weight</th></tr></thead><tbody></tbody></table>
+<p><button id="more" type="button" hidden></button></p>
+
+<h2>What counted most <span class="note">(share of the score, weighted hits per 1000 words)</span></h2>
+<p class="note" id="contrib">–</p>
+
+<h2>Instruction for an LLM <span class="note">(paste it into a prompt so the next draft avoids these)</span></h2>
+<div class="bar"><button id="ap" type="button">From this text</button><button id="apg" type="button">General list</button><button id="apcopy" type="button" disabled>Copy</button></div>
+<pre class="ap" id="aptext" hidden></pre>
+
+<h2>Save</h2>
+<div class="bar"><button id="dlhtml" type="button">Download HTML report</button><button id="dljson" type="button">Download JSON</button><button id="copysum" type="button">Copy summary</button></div>
+</section>
+
+<section id="p-compare" hidden>
+<p class="note">Paste an earlier and a later version (a draft and its edit, or the model's text and your rewrite). It shows which stock phrases left, which appeared, and how the score moved. Uses the settings from the Check tab.</p>
+<div class="two"><div><div class="bar"><b>Earlier</b><button id="useold" type="button">Use text from Check</button></div><textarea id="cold" class="sm" spellcheck="false"></textarea></div>
+<div><div class="bar"><b>Later</b><button id="usenew" type="button">Use text from Check</button></div><textarea id="cnew" class="sm" spellcheck="false"></textarea></div></div>
+<div class="bar" style="margin-top:10px"><button id="cmp" type="button" class="pri">Compare</button></div>
+<div id="cres"></div>
+</section>
+
+<section id="p-files" hidden>
+<p class="note">Choose several text, Markdown or source files (source files are read as prose unless you ticked "source code" on the Check tab). They are read in this page only. Worst first; click a row to open it.</p>
+<div class="bar"><button id="openmany" type="button" class="pri">Choose files…</button><input id="many" type="file" multiple hidden></div>
+<table id="ftable" hidden><thead><tr><th>File</th><th>Score</th><th>Label</th><th>Words</th><th>Hits</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="p-help" hidden>
+<p>The page runs the same dictionary, the same score formula and the same whole-text detectors as the command line version. Not included, because they need an installed model, an API key or your files:</p>
+<ul class="plain">
+<li><b>Grammar analysis</b> with spaCy (<code>--grammar</code>) and the <b>AI-text classifier</b> (<code>--classifier</code>): they need Python packages and model files. Without them the score is the same as on the command line without these options.</li>
+<li><b>Rewrite with an LLM</b> (<code>clichefix rewrite</code>): it needs your API key and a network connection; this page cannot make any request.</li>
+<li><b>Folders, git and CI</b>: <code>--diff-base</code>, <code>--baseline</code>, GitHub and SARIF output, the pre-commit hook, the Action, the MCP server, <code>init</code>, <code>export-vale</code> and the config file <code>.clichefix.toml</code>.</li>
+<li><b>Your own dictionary</b> (<code>--dictionary</code>): this page has the bundled one.</li>
+</ul>
+<p class="note">Python's <code>\w</code> and <code>\b</code> understand accented letters and JavaScript's do not, so a hit right next to an accented letter can differ. Source-code comment detection in Python uses a simple scanner here (the command line uses the language's own parser); other languages use the same scanner as the command line.</p>
+</section>
 </main>
 <footer>
-Dictionary __DICT_VERSION__ (__COUNT__ markers), clichefix __VERSION__. This page checks the dictionary only; the command line version also measures sentence rhythm, vocabulary spread and other whole-text signals, so its score can be higher. A low score does not prove a text is good, and a high one does not prove it was written by a model.
+Dictionary __DICT_VERSION__ (__COUNT__ markers), clichefix __VERSION__. Editing aid, not an AI detector: a score shows how templated the text sounds, not who wrote it.
 </footer>
 <script>
 const DATA = __DATA__;
@@ -54,10 +134,37 @@ if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
   const compiled = compile(DATA.markers);
   const CAT = {lexical:"Words", phrasal:"Phrases", structural:"Structure", format:"Formatting", tonal:"Tone", fiction:"Fiction"};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   $("legend").innerHTML = Object.entries(CAT).map(([k, v]) => '<span class="c-' + k + '">' + v + "</span>").join("");
-  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("cats").innerHTML = Object.entries(CAT).map(([k, v]) => '<label class="c-' + k + '"><input type="checkbox" value="' + k + '" checked> ' + v + "</label>").join("");
+
+  let current = null, currentText = "", undoStack = [], showAll = false, fileName = "";
+  const csv = s => s.split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+  function settings() {
+    const cats = [...document.querySelectorAll("#cats input")];
+    const picked = cats.filter(c => c.checked).map(c => c.value);
+    return { mode: $("mode").value, detectors: $("det").checked, skipQuotes: $("quotes").value, era: $("era").value.trim() || null,
+             minWeight: parseFloat($("minw").value) || 0, allow: csv($("allow").value), disable: csv($("disable").value),
+             categories: picked.length === cats.length ? null : picked, filename: fileName, shortTextWords: $("kind").value === "commit" ? 20 : $("kind").value === "code" ? 40 : 150 };
+  }
+  function prepare(text) {
+    const k = $("kind").value;
+    if (k === "commit") return commitMask(text);
+    if (k === "code") return extractComments(text, $("lang").value);
+    return text;
+  }
+  function run(text, s) {
+    const prepared = prepare(text);
+    const o = { ...s }; if ($("kind").value === "code" && $("mode").value === "auto") o.mode = "docs"; if ($("kind").value === "code") o.detectors = false;
+    return analyze(prepared, DATA, compiled, o);
+  }
+
   function render() {
-    const text = $("in").value, r = analyze(text, DATA, compiled, $("mode").value);
+    const text = $("in").value;
+    $("err").textContent = "";
+    let r;
+    try { r = run(text, settings()); } catch (e) { $("err").textContent = String(e.message || e); return; }
+    current = r; currentText = text;
     // merge overlapping hits into one mark so the text is never duplicated
     const spans = [];
     for (const m of r.matches) {
@@ -66,23 +173,135 @@ if (typeof document !== "undefined") {
       else spans.push({ start: m.start, end: m.end, items: [m] });
     }
     let html = "", pos = 0;
-    for (const s of spans) {
+    spans.forEach((s, n) => {
       html += esc(text.slice(pos, s.start));
-      const tip = s.items.map(m => m.text + ": " + m.why + (m.suggestion ? " Try: " + m.suggestion : "")).join("\n");
-      html += '<mark class="c-' + s.items[0].category + '" title="' + esc(tip) + '">' + esc(text.slice(s.start, s.end)) + "</mark>";
+      const tip = s.items.map(m => m.text.trim() + ": " + m.why + (m.suggestion ? " Try: " + m.suggestion : "")).join("\n");
+      const top = s.items.reduce((a, b) => b.weight > a.weight ? b : a);
+      html += '<mark id="h' + n + '" class="c-' + top.category + '" title="' + esc(tip) + '">' + esc(text.slice(s.start, s.end)) + "</mark>";
       pos = s.end;
-    }
+    });
+    r.spans = spans;
     $("out").innerHTML = html + esc(text.slice(pos)) + (text ? "" : '<span class="note">Highlights appear here.</span>');
     $("num").textContent = r.score; $("lab").textContent = r.label; $("bar").style.width = r.score + "%";
-    $("meta").textContent = r.words + " words, " + r.matches.length + " hits";
+    $("meta").textContent = r.words + " words, " + r.matches.length + " hits, mode " + r.mode + (r.modeDetected ? " (detected)" : "");
     $("warn").textContent = text.trim() ? r.warnings.join(" ") : "";
-    const rows = [...r.matches].sort((a, b) => b.weight - a.weight || a.start - b.start).slice(0, 60);
-    $("hits").hidden = !rows.length;
-    $("hits").tBodies[0].innerHTML = rows.map(m => "<tr><td>" + esc(m.text) + "</td><td>" + esc(m.why) + "</td><td>" + esc(m.suggestion || "") + "</td><td>" + m.weight.toFixed(1) + "</td></tr>").join("");
+    $("catscore").innerHTML = Object.entries(r.categories).filter(([, v]) => v !== 0).sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => '<span class="c-' + (CAT[k] ? k : "") + '" style="' + (CAT[k] ? "" : "background:var(--line)") + '">' + (CAT[k] || k) + " " + v + "</span>").join("");
+    $("sigh").hidden = !r.signals.length;
+    $("signals").innerHTML = r.signals.map(s => "<li><b>" + esc(s.id) + "</b> (" + (s.weight > 0 ? "counts against the score" : "counts in favour") + "): " + esc(s.why) +
+      ' <span class="note">measured ' + s.value + ", threshold " + s.threshold + "</span></li>").join("");
+    const rows = [...r.matches.keys()].sort((a, b) => r.matches[b].weight - r.matches[a].weight || r.matches[a].start - r.matches[b].start);
+    const shown = showAll ? rows : rows.slice(0, 40);
+    $("hith").hidden = !rows.length; $("hits").hidden = !rows.length;
+    $("hitnote").textContent = rows.length ? "(" + rows.length + ", strongest first; click a row to find it in the text)" : "";
+    const spanOf = m => r.spans.findIndex(s => s.items.includes(m));
+    $("hits").tBodies[0].innerHTML = shown.map(i => { const m = r.matches[i]; return '<tr class="click" data-h="' + spanOf(m) + '"><td>' + esc(m.text.trim()) + "</td><td>" + esc(m.why) + "</td><td>" + esc(m.suggestion || "") + "</td><td>" + m.weight.toFixed(1) + "</td></tr>"; }).join("");
+    $("more").hidden = rows.length <= 40; $("more").textContent = showAll ? "Show fewer" : "Show all " + rows.length;
+    const top = Object.entries(r.contributions).slice(0, 10);
+    $("contrib").innerHTML = top.length ? top.map(([k, v]) => "<code>" + esc(k) + "</code> " + (v > 0 ? "+" : "") + v).join(" &middot; ") : "–";
+    $("fixmsg").textContent = $("fixmsg").dataset.keep === "1" ? $("fixmsg").textContent : "";
+    $("fixmsg").dataset.keep = "";
+    $("aptext").hidden = true; $("apcopy").disabled = true;
+    $("fix").disabled = $("fixw").disabled = $("kind").value !== "prose";
   }
-  let t; $("in").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 150); });
-  $("mode").addEventListener("change", render);
-  $("clear").addEventListener("click", () => { $("in").value = ""; render(); $("in").focus(); });
+
+  let t; const later = () => { clearTimeout(t); t = setTimeout(render, 150); };
+  $("in").addEventListener("input", later);
+  for (const id of ["mode", "era", "quotes", "minw", "allow", "disable", "det", "lang"]) $(id).addEventListener("input", later);
+  $("cats").addEventListener("change", later);
+  $("kind").addEventListener("change", () => { $("langwrap").hidden = $("kind").value !== "code"; render(); });
+  $("more").addEventListener("click", () => { showAll = !showAll; render(); });
+  $("hits").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-h]"); if (!tr) return;
+    const el = $("h" + tr.dataset.h); if (!el) return;
+    document.querySelectorAll("mark.hot").forEach(x => x.classList.remove("hot"));
+    el.classList.add("hot"); el.scrollIntoView({ block: "center", behavior: "smooth" });
+  });
+  $("clear").addEventListener("click", () => { $("in").value = ""; undoStack = []; $("undo").disabled = true; fileName = ""; render(); $("in").focus(); });
+
+  function setText(v, msg) { undoStack.push($("in").value); $("in").value = v; $("undo").disabled = false; $("fixmsg").textContent = msg; $("fixmsg").dataset.keep = "1"; render(); }
+  const summary = ch => Object.entries(ch).map(([k, v]) => k + " ×" + v).join(", ");
+  $("fix").addEventListener("click", () => {
+    const r = fixSafe($("in").value);
+    if (!Object.keys(r.changes).length) { $("fixmsg").textContent = "Nothing to fix."; return; }
+    setText(r.text, "Fixed: " + summary(r.changes) + ".");
+  });
+  $("fixw").addEventListener("click", () => {
+    const text = $("in").value, r = run(text, settings());
+    const f = fixWords(text, r.matches, DATA.swaps);
+    if (!Object.keys(f.changes).length) { $("fixmsg").textContent = "No safe swaps in this text."; return; }
+    setText(f.text, "Swapped: " + summary(f.changes).replace(/word:/g, "") + ".");
+  });
+  $("undo").addEventListener("click", () => { if (!undoStack.length) return; $("in").value = undoStack.pop(); $("undo").disabled = !undoStack.length; $("fixmsg").textContent = "Undone."; $("fixmsg").dataset.keep = "1"; render(); });
+  async function copy(text, note) { try { await navigator.clipboard.writeText(text); $("fixmsg").textContent = note; } catch (e) { $("fixmsg").textContent = "Copy is blocked here: select the text and copy by hand."; } $("fixmsg").dataset.keep = ""; }
+  $("copy").addEventListener("click", () => copy($("in").value, "Text copied."));
+
+  // anti-prompt
+  $("ap").addEventListener("click", () => { const s = antiPrompt(current); show(s || "Nothing flagged: no instruction needed."); });
+  $("apg").addEventListener("click", () => show(DATA.antiGeneral));
+  function show(s) { $("aptext").textContent = s; $("aptext").hidden = false; $("apcopy").disabled = false; }
+  $("apcopy").addEventListener("click", () => copy($("aptext").textContent, "Instruction copied."));
+
+  // files
+  const kindOf = name => { const e = (name.split(".").pop() || "").toLowerCase(); return LANGS_UI[e] ? e : null; };
+  const LANGS_UI = { py:1, js:1, jsx:1, ts:1, tsx:1, mjs:1, go:1, rs:1, java:1, kt:1, swift:1, c:1, h:1, cpp:1, hpp:1, cs:1, php:1, rb:1, sh:1, bash:1, scala:1 };
+  function openFileText(name, text) {
+    fileName = name; const e = kindOf(name);
+    if (e && $("kind").value === "code") { const sel = $("lang"); const map = { jsx:"js", mjs:"js", tsx:"ts", h:"c", cpp:"c", hpp:"c", bash:"sh", scala:"java" }; sel.value = [...sel.options].some(o => o.value === (map[e] || e)) ? (map[e] || e) : "js"; }
+    $("in").value = text; undoStack = []; $("undo").disabled = true; render();
+  }
+  $("open").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", () => { const f = $("file").files[0]; if (!f) return; f.text().then(txt => { const e = kindOf(f.name); if (e) { $("kind").value = "code"; $("langwrap").hidden = false; } else if ($("kind").value === "code") { $("kind").value = "prose"; $("langwrap").hidden = true; } openFileText(f.name, txt); showTab("check"); }); $("file").value = ""; });
+
+  // several files
+  const store = [];
+  $("openmany").addEventListener("click", () => $("many").click());
+  $("many").addEventListener("change", async () => {
+    store.length = 0; const s = settings();
+    for (const f of $("many").files) { const txt = await f.text(); const r = run(txt, { ...s, filename: f.name }); store.push({ name: f.name, text: txt, r }); }
+    store.sort((a, b) => b.r.score - a.r.score);
+    $("ftable").hidden = !store.length;
+    $("ftable").tBodies[0].innerHTML = store.map((x, i) => '<tr class="click" data-i="' + i + '"><td>' + esc(x.name) + "</td><td>" + x.r.score + "</td><td>" + x.r.label + "</td><td>" + x.r.words + "</td><td>" + x.r.matches.length + "</td></tr>").join("");
+    $("many").value = "";
+  });
+  $("ftable").addEventListener("click", e => { const tr = e.target.closest("tr[data-i]"); if (!tr) return; const x = store[+tr.dataset.i]; openFileText(x.name, x.text); showTab("check"); });
+
+  // compare
+  $("useold").addEventListener("click", () => { $("cold").value = $("in").value; });
+  $("usenew").addEventListener("click", () => { $("cnew").value = $("in").value; });
+  $("cmp").addEventListener("click", () => {
+    let a, b; try { const s = settings(); a = run($("cold").value, s); b = run($("cnew").value, s); } catch (e) { $("cres").innerHTML = '<p class="err">' + esc(e.message) + "</p>"; return; }
+    const d = compare(a, b), list = o => Object.entries(o).map(([k, n]) => "<code>" + esc(k) + "</code>" + (n > 1 ? " ×" + n : "")).join(", ");
+    const diff = b.score - a.score;
+    $("cres").innerHTML = '<div class="score"><span class="num">' + a.score + " → " + b.score + '</span><span class="lab">' + (diff > 0 ? "+" : "") + diff + '</span><span class="note">hits ' + a.matches.length + " → " + b.matches.length + ", words " + a.words + " → " + b.words + "</span></div>" +
+      (Object.keys(d.removed).length ? "<p><b>Gone:</b> " + list(d.removed) + "</p>" : "") + (Object.keys(d.added).length ? "<p><b>New:</b> " + list(d.added) + "</p>" : "") +
+      (d.signalsRemoved.length ? "<p><b>Whole-text signals gone:</b> " + d.signalsRemoved.map(x => "<code>" + x + "</code>").join(", ") + "</p>" : "") + (d.signalsAdded.length ? "<p><b>Whole-text signals new:</b> " + d.signalsAdded.map(x => "<code>" + x + "</code>").join(", ") + "</p>" : "") +
+      (!Object.keys(d.removed).length && !Object.keys(d.added).length && !d.signalsRemoved.length && !d.signalsAdded.length ? '<p class="note">No change in flagged places.</p>' : "");
+  });
+
+  // tabs
+  function showTab(name) { for (const t of ["check", "compare", "files", "help"]) { $("p-" + t).hidden = t !== name; $("t-" + t).setAttribute("aria-selected", t === name); } }
+  for (const t of ["check", "compare", "files", "help"]) $("t-" + t).addEventListener("click", () => showTab(t));
+
+  // save
+  function download(name, mime, body) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+  const COLORS = { lexical:"#ffe28a", phrasal:"#ffc9a3", structural:"#c9e4ff", format:"#e2d4ff", tonal:"#ffd1e3", fiction:"#cdeccd" };
+  function reportHtml() {
+    const r = current, text = currentText; let out = "", pos = 0;
+    r.spans.forEach((s, n) => { const top = s.items.reduce((a, b) => b.weight > a.weight ? b : a);
+      out += esc(text.slice(pos, s.start)) + '<mark style="background:' + (COLORS[top.category] || "#ffe28a") + '" title="' + esc(s.items.map(m => m.text.trim() + " (" + m.category + "): " + m.why + (m.suggestion ? " -> " + m.suggestion : "")).join("\n")) + '">' + esc(text.slice(s.start, s.end)) + "<sup>" + (n + 1) + "</sup></mark>"; pos = s.end; });
+    out += esc(text.slice(pos));
+    const sig = r.signals.map(s => "<li><b>" + esc(s.id) + "</b>: " + esc(s.why) + " <i>measured " + s.value + ", threshold " + s.threshold + "</i></li>").join("") || "<li>none</li>";
+    const rows = r.spans.map((s, n) => "<li>" + (n + 1) + ". <mark style=\"background:" + (COLORS[s.items[0].category] || "#ffe28a") + '">' + esc(s.items.map(m => m.text.trim()).join(" / ")) + "</mark> " + esc(s.items.map(m => m.why).join(" | ")) + s.items.filter(m => m.suggestion).map(m => " <i>&rarr; " + esc(m.suggestion) + "</i>").join("") + "</li>").join("") || "<li>none</li>";
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>clichefix report</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#222}.text{white-space:pre-wrap;border:1px solid #ddd;border-radius:6px;padding:1rem;background:#fafafa}mark{padding:0 2px;border-radius:3px}sup{font-size:.65em;color:#666}li{margin:.3rem 0}</style></head><body><h1>clichefix report</h1><p><b>Score ' + r.score + "/100</b> (" + r.label + ") &middot; " + r.words + " words &middot; " + r.matches.length + " flagged places &middot; mode " + esc(r.mode) + " &middot; dictionary " + esc(DATA.dictionaryVersion) + '</p><h2>Text</h2><div class="text">' + out + "</div><h2>Whole-text findings</h2><ul>" + sig + '</ul><h2>Every flagged place</h2><ol style="list-style:none;padding:0">' + rows + "</ol><p>Editing aid, not an AI detector: it shows where the text sounds like typical LLM output and cannot tell who wrote it.</p></body></html>";
+  }
+  $("dlhtml").addEventListener("click", () => { if (current) download("clichefix-report.html", "text/html", reportHtml()); });
+  $("dljson").addEventListener("click", () => { if (!current) return; const r = current;
+    download("clichefix-report.json", "application/json", JSON.stringify({ score: r.score, label: r.label, words: r.words, mode: r.mode, dictionary_version: DATA.dictionaryVersion, category_scores: r.categories, contributions: r.contributions, warnings: r.warnings,
+      matches: r.matches.map(m => ({ marker_id: m.id, category: m.category, start: m.start, end: m.end, text: m.text, weight: m.weight, explanation: m.why, suggestion: m.suggestion })),
+      signals: r.signals.map(s => ({ id: s.id, category: s.category, weight: s.weight, value: s.value, threshold: s.threshold, explanation: s.why })) }, null, 2)); });
+  $("copysum").addEventListener("click", () => { if (!current) return; const r = current; copy("clichefix: score " + r.score + "/100 (" + r.label + "), " + r.words + " words, " + r.matches.length + " flagged places, mode " + r.mode + ". " + Object.entries(r.contributions).slice(0, 5).map(([k, v]) => k + " " + v).join(", "), "Summary copied."); });
+
   render();
 }
 </script>
