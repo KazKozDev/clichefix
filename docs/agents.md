@@ -9,11 +9,11 @@ a skill that tells the agent when and how to check prose, and the MCP server (`c
 
 ```bash
 pip install clichefix        # the plugin's MCP server runs this command
-claude plugin marketplace add <owner>/<repo>
+claude plugin marketplace add KazKozDev/clichefix
 claude plugin install clichefix@clichefix
 ```
 
-`<owner>/<repo>` is the GitHub repository that holds this project (not created yet). `claude plugin validate .` and
+The marketplace is this repository, `KazKozDev/clichefix` on GitHub. `claude plugin validate .` and
 `claude plugin validate ./plugins/clichefix` pass; installing from a real GitHub marketplace has not been tried.
 
 ## Cursor: rule and MCP

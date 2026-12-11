@@ -133,7 +133,7 @@ A Claude Code plugin (skill + MCP server), a Cursor rule (`clichefix init --curs
 
     # .github/workflows/prose.yml
     - uses: actions/checkout@v4
-    - uses: <owner>/clichefix@v0      # not published yet; replace with the repository path
+    - uses: KazKozDev/clichefix@main    # no release tag yet; pin a tag once one exists
       with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
     # checkout with fetch-depth: 0 so that diff-base can see the base branch
 

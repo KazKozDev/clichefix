@@ -33,6 +33,11 @@ nlp = ["spacy>=3.7"]
 perplexity = ["transformers>=4.40", "torch>=2.2"]
 classifier = ["transformers>=4.40", "torch>=2.2"]
 
+[project.urls]
+Homepage = "https://github.com/KazKozDev/clichefix"
+Repository = "https://github.com/KazKozDev/clichefix"
+Issues = "https://github.com/KazKozDev/clichefix/issues"
+
 [project.scripts]
 clichefix = "clichefix.cli:main"
 
