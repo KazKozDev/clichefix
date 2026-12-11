@@ -48,6 +48,7 @@ nothing. (The `.bat` file has not been tried on Windows yet.)
     clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
     clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif for code scanning)
     clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request
+    clichefix check src --comments                      # only the comments and docstrings of source files (.py .js .ts .go .rs ...)
     git log -1 --format=%B | clichefix check --commit-msg   # a commit message: comments and trailers are ignored
     clichefix check docs --update-baseline              # old text with many findings: record them once ...
     clichefix check docs --baseline --fail-above 60     # ... then only new findings count (file .clichefix-baseline.json)

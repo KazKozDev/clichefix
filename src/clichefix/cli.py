@@ -9,7 +9,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import antiprompt, baseline, commitmsg, fixer, gitscope, initcmd
+from . import antiprompt, baseline, comments, commitmsg, fixer, gitscope, initcmd
 from . import rewrite as rewrite_mod
 from .api import analyze
 from .config import Config, ConfigError, find_config, load_config
@@ -49,6 +49,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="the input is a git commit message (a file such as .git/COMMIT_EDITMSG, or stdin): comment "
                         "lines, trailers (Co-Authored-By, Fixes #1) and merge/fixup messages are ignored, and only "
                         f"texts under {commitmsg.MIN_WORDS} words get the 'too short' warning")
+    c.add_argument("--comments", action="store_true",
+                   help="check the comments and docstrings of source files (.py .js .ts .go .rs .java .c .sh ...) as "
+                        f"prose; code is ignored; folders then scan these files; dictionary markers only, mode docs "
+                        f"unless --mode is given, 'too short' warning under {comments.MIN_WORDS} words")
     c.add_argument("--fail-above", type=int, metavar="N", help="exit 1 if score > N (for CI)")
     c.add_argument("--mode", default=None, choices=[*load_modes(), "auto"],
                    help="text type: weights per category (docs lowers Markdown markers); "
@@ -206,30 +210,40 @@ def _opts(args, cfg: Config, filename: str | None) -> dict:
         opts["detectors"] = False
     if getattr(args, "commit_msg", False):
         opts["short_text_words"] = commitmsg.MIN_WORDS
+    if getattr(args, "comments", False):
+        opts["short_text_words"] = comments.MIN_WORDS
+        opts["detectors"] = False  # the blanked gaps would make whole-text signals meaningless
+        if not args.mode:
+            opts["mode"] = "docs"
     return opts
 
 
-def _prepared(args, text: str) -> str:
-    """The text to analyze: for --commit-msg with git's comments and trailers blanked (same offsets)."""
-    return commitmsg.mask(text) if getattr(args, "commit_msg", False) else text
+def _prepared(args, text: str, path: str | Path | None = None) -> str:
+    """The text to analyze, with the same offsets as the file: for --commit-msg git's comments and trailers are blanked,
+    for --comments everything but the comments and docstrings of a source file."""
+    if getattr(args, "commit_msg", False):
+        return commitmsg.mask(text)
+    if getattr(args, "comments", False) and path:
+        return comments.extract(text, Path(path).suffix)
+    return text
 
 
 TEXT_SUFFIXES = {".txt", ".md", ".markdown", ".rst", ".adoc", ".text"}
 
 
-def _files_in(folder: Path) -> list[Path]:
-    skip = {".git", "node_modules", ".venv", "venv", "__pycache__"}
+def _files_in(folder: Path, suffixes: set[str] = TEXT_SUFFIXES) -> list[Path]:
+    skip = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", "vendor"}
     return sorted(p for p in folder.rglob("*")
-                  if p.is_file() and p.suffix.lower() in TEXT_SUFFIXES and not skip & set(p.parts))
+                  if p.is_file() and p.suffix.lower() in suffixes and not skip & set(p.relative_to(folder).parts))
 
 
-def _expand(paths: list[str]) -> tuple[list[Path], Path | None]:
+def _expand(paths: list[str], suffixes: set[str] = TEXT_SUFFIXES) -> tuple[list[Path], Path | None]:
     """Files to check: folders expand to their text files, named files are taken as given.
     The second value is the folder to show names relative to (only when a single folder was given)."""
     files: list[Path] = []
     for raw in paths:
         p = Path(raw)
-        files += _files_in(p) if p.is_dir() else [p]
+        files += _files_in(p, suffixes) if p.is_dir() else [p]
     base = Path(paths[0]) if len(paths) == 1 and Path(paths[0]).is_dir() else None
     return files, base
 
@@ -274,7 +288,7 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
     for path in files:
         try:
             text = path.read_text(encoding="utf-8")
-            report = analyze(_prepared(args, text), **_opts(args, cfg, str(path)))
+            report = analyze(_prepared(args, text, path), **_opts(args, cfg, str(path)))
         except UnicodeDecodeError:
             print(f"clichefix: skipped {path} (not UTF-8)", file=sys.stderr)
             continue
@@ -392,11 +406,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2
     args.file = args.paths[0] if len(args.paths) == 1 else None
+    if args.comments and (args.fix or args.fix_words or args.diff):
+        print("clichefix: --comments only reads source files, it never edits them: drop --fix, --fix-words and --diff", file=sys.stderr)
+        return 2
     if len(args.paths) > 1 or (args.file and Path(args.file).is_dir()):
         if args.fix or args.diff or args.html or args.fix_words:
             print("clichefix: --fix, --fix-words, --diff and --html work on one file, not a folder or several files", file=sys.stderr)
             return 2
-        files, base = _expand(args.paths)
+        files, base = _expand(args.paths, comments.CODE_SUFFIXES if args.comments else TEXT_SUFFIXES)
         return _check_many(args, cfg, files, base)
     if not args.file and sys.stdin.isatty():
         print("clichefix: no input. Give a file or folder (clichefix check FILE) or pipe text in "
@@ -435,7 +452,7 @@ def main(argv: list[str] | None = None) -> int:
         text = done.text
     opts = _opts(args, cfg, args.file)
     try:
-        report = analyze(_prepared(args, text), **opts)
+        report = analyze(_prepared(args, text, args.file), **opts)
     except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:  # bad --era, missing spaCy or model
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2

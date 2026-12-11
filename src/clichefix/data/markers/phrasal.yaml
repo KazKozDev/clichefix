@@ -3,7 +3,7 @@ markers:
 - id: phr-certainly-heres
   family: chat-openers
   kind: regex
-  pattern: ^\s*(?:certainly|sure|absolutely|of course)!\s+here(?:'s| is)
+  pattern: ^[ \t]*(?:certainly|sure|absolutely|of course)!\s+here(?:'s| is)
   weight: 5
   evidence: B
   example: Certainly! Here's a summary.
@@ -451,7 +451,7 @@ markers:
 - id: phr-overall
   family: closing-summary
   kind: regex
-  pattern: (?:^|\n)\s*overall,
+  pattern: (?:^|\n)[ \t]*overall,
   weight: 1
   evidence: D
   example: Overall, it works.
@@ -908,7 +908,7 @@ markers:
 - id: phr-absolutely-opener
   family: chat-openers
   kind: regex
-  pattern: ^\s*absolutely!
+  pattern: ^[ \t]*absolutely!
   weight: 2
   evidence: D
   example: Absolutely! Let's begin.

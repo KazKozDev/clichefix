@@ -164,7 +164,7 @@ rx("lexical", "ai-vocab-adverbs", r"(?:(?<=[.!?] )|^)additionally\b", 1, "A",
 
 # ================================================================ PHRASAL
 P = "phrasal"
-rx(P, "chat-openers", r"^\s*(?:certainly|sure|absolutely|of course)!\s+here(?:'s| is)", 5, "B",
+rx(P, "chat-openers", r"^[ \t]*(?:certainly|sure|absolutely|of course)!\s+here(?:'s| is)", 5, "B",
    "Certainly! Here's a summary.", mid="certainly-heres",
    en="Automatic agreement before the answer; Pangram rate 70x.")
 rx(P, "chat-openers", r"\bhere(?:'s| is) what you need to know\b", 3, "B",
@@ -262,7 +262,7 @@ rx(P, "drama-devices", r"\blet that sink in\b|\band that(?:'s| is) the point\b",
 rx(P, "closing-summary", r"(?:^|[.!?]\s+)(?:in conclusion|in summary|to sum up|to summarize|all in all),", 2, "C",
    "In conclusion, it works.", mid="in-conclusion",
    en="Obligatory closing summary; an older tell, still seen in cheaper models.")
-rx(P, "closing-summary", r"(?:^|\n)\s*overall,", 1, "D", "Overall, it works.", mid="overall")
+rx(P, "closing-summary", r"(?:^|\n)[ \t]*overall,", 1, "D", "Overall, it works.", mid="overall")
 rx(P, "closing-summary", r"\bat the end of the day\b", 1, "D", "At the end of the day, it works.",
    mid="end-of-day")
 rx(P, "non-commitment", r"\b(?:the choice|it|this) (?:ultimately )?depends on your (?:specific )?(?:needs|goals|situation)\b",
@@ -354,7 +354,7 @@ for pat, ex in [
     rx(P, "pangram-phrases", pat, 2, "B", ex)
 
 # ---- added from the research notes (docs/research, files 01 and 08) after a coverage audit
-rx(P, "chat-openers", r"^\s*absolutely!", 2, "D", "Absolutely! Let's begin.", mid="absolutely-opener")
+rx(P, "chat-openers", r"^[ \t]*absolutely!", 2, "D", "Absolutely! Let's begin.", mid="absolutely-opener")
 rx(P, "chat-openers", r"\bhere(?:'s| is) why:", 2, "D", "Here's why:", mid="heres-why")
 rx(P, "chat-leftovers", r"\bhope this helps\b", 3, "C", "Hope this helps!", sugg="(delete)", mid="hope-helps-short")
 rx(P, "chat-leftovers", r"\bi can(?:'t|not) browse the internet\b", 3, "D", "I can't browse the internet, but",
@@ -376,21 +376,21 @@ rx(P, "notability-emphasis", r"\b(?:is listed in|their professional profile list
 
 # ================================================================ STRUCTURAL
 S = "structural"
-rx(S, "structural-blocks", r"^\s*#*\s*\**(?:key takeaways|tl;dr|why it matters|final thoughts)\**\s*:?\s*$", 3, "D",
+rx(S, "structural-blocks", r"^[ \t]*(?:#+[ \t]*)?\**(?:key takeaways|tl;dr|why it matters|final thoughts)\**[ \t]*:?[ \t]*$", 3, "D",
    "Key takeaways", mid="key-takeaways")
-rx(S, "structural-blocks", r"^\s*#*\s*\**(?:awards and recognition|challenges and legacy|future outlook|looking ahead)\**\s*$",
+rx(S, "structural-blocks", r"^[ \t]*(?:#+[ \t]*)?\**(?:awards and recognition|challenges and legacy|future outlook|looking ahead)\**[ \t]*$",
    2, "C", "## Future Outlook", mid="stock-headings",
    en="Stock encyclopedic section; 'Awards and recognition' is nearly universal in AI articles.")
-rx(S, "structural-blocks", r"^\s*(?:disclaimer|note to reader):", 2, "D", "Disclaimer: results may vary.",
+rx(S, "structural-blocks", r"^[ \t]*(?:disclaimer|note to reader):", 2, "D", "Disclaimer: results may vary.",
    mid="disclaimer-line")
-rx(S, "structural-blocks", r"^\s*option \d+\s*\((?:formal|casual|short|long)[^)]*\)", 3, "D",
+rx(S, "structural-blocks", r"^[ \t]*option \d+[ \t]*\((?:formal|casual|short|long)[^)]*\)", 3, "D",
    "Option 1 (Formal):", mid="option-n")
-rx(S, "structural-blocks", r"^\s*#*\s*\**(?:conclusion|in conclusion|in summary|summary)\**\s*:?\s*$", 1, "D",
+rx(S, "structural-blocks", r"^[ \t]*(?:#+[ \t]*)?\**(?:conclusion|in conclusion|in summary|summary)\**[ \t]*:?[ \t]*$", 1, "D",
    "## Conclusion", mid="conclusion-heading",
    en="A summing-up heading in a short text; models add it by default (people use it in scientific papers).")
-rx(S, "structural-blocks", r"^\s*#*\s*\**(?:the )?(?:bottom line|big picture|takeaway|verdict)\**\s*:", 2, "D",
+rx(S, "structural-blocks", r"^[ \t]*(?:#+[ \t]*)?\**(?:the )?(?:bottom line|big picture|takeaway|verdict)\**[ \t]*:", 2, "D",
    "**The bottom line:** buy it.", mid="bottom-line-label")
-rx(S, "structural-blocks", r"^\s*remember,\s", 1, "D", "Remember, consistency is key.", mid="closing-remember")
+rx(S, "structural-blocks", r"^[ \t]*remember,\s", 1, "D", "Remember, consistency is key.", mid="closing-remember")
 rx(S, "copula-avoidance", r"\b(?:serves|stands|functions|operates) as\b", 2, "C", "serves as a hub",
    sugg="is", mid="serves-as")
 rx(S, "copula-avoidance", r"^[A-Z][^.\n]{2,60} refers to\b", 1, "C", "Python refers to a language.",
@@ -398,12 +398,12 @@ rx(S, "copula-avoidance", r"^[A-Z][^.\n]{2,60} refers to\b", 1, "C", "Python ref
 
 # ================================================================ FORMAT
 F = "format"
-rx(F, "markdown", r"^\s*[-*]\s+\*\*[^*\n]{1,40}:?\*\*:?", 3, "B", "- **Scalability:** grows with you",
+rx(F, "markdown", r"^[ \t]*[-*][ \t]+\*\*[^*\n]{1,40}:?\*\*:?", 3, "B", "- **Scalability:** grows with you",
    mid="bold-label-bullet", en="Bold label at the start of a list item; Pangram: bold type 43x.")
 rx(F, "markdown", r"\*\*[^*\n]{2,60}\*\*", 1, "B", "This is **crucial** for success", mid="bold-inline")
 # fmt-heading-in-prose removed 2026-12-10: on the dev corpus 17% of human vs 7% of model texts (lift 0.4); READMEs and articles use headings legitimately.
-rx(F, "markdown", r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$", 1, "C", "---", mid="horizontal-rule")
-rx(F, "markdown", r"^\s*\d+\.\s+\*\*[^*\n]{1,50}\*\*", 2, "B", "1. **Plan**: decide scope", mid="numbered-bold")
+rx(F, "markdown", r"^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$", 1, "C", "---", mid="horizontal-rule")
+rx(F, "markdown", r"^[ \t]*\d+\.[ \t]+\*\*[^*\n]{1,50}\*\*", 2, "B", "1. **Plan**: decide scope", mid="numbered-bold")
 rx(F, "emoji-symbols", r"[✅❌🚀💡✔]", 3, "B", "✅ Save time", mid="check-cross-rocket",
    en="Specific symbols: ✅ 167x, 🚀 26x, ❌ 24x (Pangram). Emoji in general are barely above normal.")
 rx(F, "emoji-symbols", r"[0-9]️?⃣", 3, "B", "1️⃣ First step", mid="keycap-digits")

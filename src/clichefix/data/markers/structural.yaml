@@ -3,7 +3,7 @@ markers:
 - id: str-key-takeaways
   family: structural-blocks
   kind: regex
-  pattern: ^\s*#*\s*\**(?:key takeaways|tl;dr|why it matters|final thoughts)\**\s*:?\s*$
+  pattern: ^[ \t]*(?:#+[ \t]*)?\**(?:key takeaways|tl;dr|why it matters|final thoughts)\**[ \t]*:?[ \t]*$
   weight: 3
   evidence: D
   example: Key takeaways
@@ -12,7 +12,8 @@ markers:
 - id: str-stock-headings
   family: structural-blocks
   kind: regex
-  pattern: ^\s*#*\s*\**(?:awards and recognition|challenges and legacy|future outlook|looking ahead)\**\s*$
+  pattern: ^[ \t]*(?:#+[ \t]*)?\**(?:awards and recognition|challenges and legacy|future outlook|looking
+    ahead)\**[ \t]*$
   weight: 2
   evidence: C
   example: '## Future Outlook'
@@ -22,7 +23,7 @@ markers:
 - id: str-disclaimer-line
   family: structural-blocks
   kind: regex
-  pattern: '^\s*(?:disclaimer|note to reader):'
+  pattern: '^[ \t]*(?:disclaimer|note to reader):'
   weight: 2
   evidence: D
   example: 'Disclaimer: results may vary.'
@@ -31,7 +32,7 @@ markers:
 - id: str-option-n
   family: structural-blocks
   kind: regex
-  pattern: ^\s*option \d+\s*\((?:formal|casual|short|long)[^)]*\)
+  pattern: ^[ \t]*option \d+[ \t]*\((?:formal|casual|short|long)[^)]*\)
   weight: 3
   evidence: D
   example: 'Option 1 (Formal):'
@@ -40,7 +41,7 @@ markers:
 - id: str-conclusion-heading
   family: structural-blocks
   kind: regex
-  pattern: ^\s*#*\s*\**(?:conclusion|in conclusion|in summary|summary)\**\s*:?\s*$
+  pattern: ^[ \t]*(?:#+[ \t]*)?\**(?:conclusion|in conclusion|in summary|summary)\**[ \t]*:?[ \t]*$
   weight: 1
   evidence: D
   example: '## Conclusion'
@@ -51,7 +52,7 @@ markers:
 - id: str-bottom-line-label
   family: structural-blocks
   kind: regex
-  pattern: '^\s*#*\s*\**(?:the )?(?:bottom line|big picture|takeaway|verdict)\**\s*:'
+  pattern: '^[ \t]*(?:#+[ \t]*)?\**(?:the )?(?:bottom line|big picture|takeaway|verdict)\**[ \t]*:'
   weight: 2
   evidence: D
   example: '**The bottom line:** buy it.'
@@ -60,7 +61,7 @@ markers:
 - id: str-closing-remember
   family: structural-blocks
   kind: regex
-  pattern: ^\s*remember,\s
+  pattern: ^[ \t]*remember,\s
   weight: 1
   evidence: D
   example: Remember, consistency is key.

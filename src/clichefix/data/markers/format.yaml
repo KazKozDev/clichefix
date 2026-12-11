@@ -3,7 +3,7 @@ markers:
 - id: fmt-bold-label-bullet
   family: markdown
   kind: regex
-  pattern: ^\s*[-*]\s+\*\*[^*\n]{1,40}:?\*\*:?
+  pattern: ^[ \t]*[-*][ \t]+\*\*[^*\n]{1,40}:?\*\*:?
   weight: 3
   evidence: B
   example: '- **Scalability:** grows with you'
@@ -22,7 +22,7 @@ markers:
 - id: fmt-horizontal-rule
   family: markdown
   kind: regex
-  pattern: ^\s*(?:-{3,}|\*{3,}|_{3,})\s*$
+  pattern: ^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$
   weight: 1
   evidence: C
   example: '---'
@@ -31,7 +31,7 @@ markers:
 - id: fmt-numbered-bold
   family: markdown
   kind: regex
-  pattern: ^\s*\d+\.\s+\*\*[^*\n]{1,50}\*\*
+  pattern: ^[ \t]*\d+\.[ \t]+\*\*[^*\n]{1,50}\*\*
   weight: 2
   evidence: B
   example: '1. **Plan**: decide scope'

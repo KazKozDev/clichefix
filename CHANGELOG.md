@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- `check --comments`: comments and docstrings of source files are checked as prose (code, strings and license headers are ignored; dictionary markers only, mode docs). Folder scan no longer skips everything when the folder itself sits under a `venv` or `.git`-named parent.
 - Coding agents: Claude Code plugin and marketplace (`.claude-plugin/`, `plugins/clichefix/`: skill + MCP server; `claude plugin validate` passes), `clichefix init --cursor` writes `.cursor/rules/clichefix.mdc`; `docs/agents.md`.
 - Baseline file for CI: `check --update-baseline` records current findings, `check --baseline` counts only new ones (fingerprint = marker, text, line text; survives line shifts). Action input `baseline`.
 - Commit messages: `check --commit-msg` (ignores `#` comments, trailers, merge/fixup messages; 20-word minimum), pre-commit hook `clichefix-commit-msg`, Action input `check-commits`. `analyze(short_text_words=...)`.
