@@ -9,6 +9,22 @@ model what to avoid next time.
 > A single marker proves nothing: people write "delve" and use em dashes too. The score says how much
 > a text *sounds like* typical generation. Use it on your own drafts, not to accuse anyone.
 
+## What it does
+
+```text
+$ clichefix check draft.txt
+In today's fast-paced (phrasal): Empty opener that says nothing.  ->  (delete) start with the actual topic
+crucial (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  important, needed
+leverage (lexical): Verb from the LLM vocabulary: used far more than in human writing.  ->  use
+...
+Score: 71/100 (strong), 22 words, 10 hits
+```
+
+(Output shortened; the real one also has a table by category.)
+
+Each flagged place comes with the reason and a plainer wording. The score runs from 0 (clean) to 100; short texts under 150 words are less reliable.
+Four ways to use it: the command line, a Python call, a web page that runs in your browser, and CI.
+
 ## Install
 
 ```bash
@@ -106,23 +122,56 @@ print(report.score)
 
 ## Settings
 
-Put `.clichefix.toml` in your project (or a `[tool.clichefix]` table in `pyproject.toml`):
+Put `.clichefix.toml` in your project (`clichefix init` creates a starter), or a `[tool.clichefix]` table in `pyproject.toml`:
 
-    mode = "docs"                   # or "auto" to guess from the text
-    era = "gpt5"                    # model era of your texts (or a date, 2025-03): older-style words count less
-    fail_above = 40
-    skip_quotes = "block"            # none | block | all
-    disable = ["lex-moreover", "format"]   # marker ids, categories, signal ids
-    allow = ["robust", "game plan"]  # never flagged
+```toml
+mode = "docs"                          # general, business, fiction, social, docs, or "auto"
+era = "gpt5"                           # model era of your texts (or a date, 2025-03): older-style words count less
+fail_above = 40                        # exit code 1 above this score
+skip_quotes = "block"                  # none | block | all
+disable = ["lex-moreover", "format"]   # marker ids or categories to switch off
+allow = ["robust", "game plan"]        # words that are never flagged
+```
 
-Skip text with `<!-- clichefix: off -->` ... `<!-- clichefix: on -->`, or one line with `clichefix: ignore`
-(`clichefix: ignore-next` skips the next line). Code and block quotes are skipped by default.
+Skip part of a text:
+
+| what | how |
+|---|---|
+| a stretch | `<!-- clichefix: off -->` ... `<!-- clichefix: on -->` |
+| one line | `clichefix: ignore` on that line |
+| the next line | `clichefix: ignore-next` |
+
+Code and block quotes are skipped by default.
+
+## CI and pre-commit
+
+GitHub Action, in `.github/workflows/prose.yml`:
+
+```yaml
+- uses: actions/checkout@v4
+  with: {fetch-depth: 0}                # needed for diff-base and check-commits
+- uses: KazKozDev/clichefix@main        # no release tag yet; pin a tag once there is one
+  with:
+    paths: "docs README.md"
+    fail-above: 60
+    format: github                      # annotations on the changed lines
+    diff-base: origin/main              # count only lines changed in the pull request
+    check-pr-body: true                 # also the pull request description
+```
+
+`check-commits: true` checks every commit message of the pull request. If it should run next to the files check, give it its own step: a step stops the job when it fails.
+
+pre-commit has two hooks: `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` (the commit message).
+
+All of these were run on 11 December 2026 from this repository: both hooks, and the Action in a real pull request.
+
+## Coding agents
+
+A Claude Code plugin (skill and MCP server), a Cursor rule (`clichefix init --cursor`), an MCP server and an `AGENTS.md` block: [docs/agents.md](docs/agents.md).
 
 ## How well does it work
 
-Measured on our own corpus (details and limits: [docs/corpus-checks.md](docs/corpus-checks.md)): 160 human texts written
-before ChatGPT, including 30 by non-native learners, and 190 texts from five models. Numbers below are for the part used
-to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
+We measured it on our own texts: 160 written by people before ChatGPT (30 of them by non-native learners) and 190 from five models. The table is for the part used to tune the tool (119 human, 133 model texts); 95% intervals in brackets.
 
 | score at or above | human texts flagged | model texts flagged |
 |---|---|---|
@@ -130,65 +179,43 @@ to tune the tool (`dev`: 119 human, 133 model texts); 95% intervals in brackets.
 | 40 | 6% [2–11%] | 50% [42–59%] |
 | 70 | 1% [0–3%] | 16% [10–23%] |
 
-- Separation (AUC) is 0.82 on `dev`. On a held-back part it was 0.75, but that part was looked at while the tool was
-  built, so treat it as an estimate. A clean test needs new texts and has not been done.
-- **A low score proves nothing and a "light" label is normal for human writing**: nearly half of human texts reach 15.
-  A score of 40 or more is rare in the human texts we have (6%) and worth a look, not an accusation.
-- It catches some models far better than others: 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and
-  Grok texts. Texts written with "avoid clichés" or "sound human" in the prompt still reach 40 half the time.
-- By type of text: strongest on academic and social writing (AUC 0.92 and 0.88), weakest on fiction (0.78; in `fiction`
-  mode only 4% of model texts reach 40, and the em dash does not tell the groups apart there). See
-  [docs/corpus-checks.md](docs/corpus-checks.md).
-- Non-native writers are not flagged more often than native ones here (4% against 7% at 40), but only 23 learner texts
-  are in `dev`, all of them essays, and the one flagged is flagged for *moreover/furthermore/in conclusion*, so this is weak evidence. We have no model texts that a person then edited.
-- Of 292 markers, 218 never occur in our corpus and 60 more occur fewer than five times: their weights come from
-  published word lists, not from our data.
+How to read it:
+
+- **A low score proves nothing.** Nearly half of human texts reach 15. A score of 40 or more is rare in human texts (6%), so it is worth a look, not an accusation.
+- **Some models are caught much better than others.** 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and Grok texts. Texts written with "avoid clichés" in the prompt still reach 40 half the time.
+- **Text type matters.** Strongest on academic and social writing, weakest on fiction.
+- **Separation (AUC) is 0.82 on the tuning part and 0.75 on a held-back part.** The held-back part was looked at while the tool was built, so treat 0.75 as an estimate; a clean test with new texts has not been done.
+- **Non-native writers were not flagged more often** (4% against 7% at 40), but this rests on 23 essays and is weak evidence. We have no model texts that a person then edited.
+- **Most of the dictionary has no data behind it.** Of 292 markers, 218 never occur in our corpus and 60 occur fewer than five times; their weights come from published word lists.
+
+Details and limits: [docs/corpus-checks.md](docs/corpus-checks.md).
 
 ## Compared with similar tools
 
-| tool | form | offline | score | fixes text | run on our corpus (AUC) |
-|---|---|---|---|---|---|
-| **clichefix** | CLI, library | yes | 0-100, places and reasons | safe fixes only, anti-prompt | 0.80 (tuned on part of it) |
-| slop-guard | CLI, MCP | yes | 0-100, 100 = clean | no | 0.43 |
-| defluff | CLI, MCP | yes | 0-1 | no | 0.41 |
-| slopvac | CLI, needs Vale | yes | 0-100 | via agents | 0.34 |
-| dslop | CLI | yes | pattern flags | no | not run |
-| slop-chop | CLI, Action, web | yes | density | yes | 0.50 |
-| unsloppify, unslop, slopbuster, deslop-text | skills and plugins | partly | varies | rewrite with an LLM | not run |
-| vale-ai-tells, vale-llm-slop | Vale styles | yes | alerts | no | not run |
+| tool | form | score | fixes text | AUC on our corpus |
+|---|---|---|---|---|
+| **clichefix** | CLI, library, web page | 0-100, places and reasons | safe fixes, anti-prompt | 0.80 (tuned on part of it) |
+| slop-guard | CLI, MCP | 0-100, 100 = clean | no | 0.43 |
+| defluff | CLI, MCP | 0-1 | no | 0.41 |
+| slopvac | CLI, needs Vale | 0-100 | via agents | 0.34 |
+| slop-chop | CLI, Action, web | density | yes | 0.50 |
+| dslop, vale-ai-tells, vale-llm-slop | CLI, Vale styles | flags and alerts | no | not run |
+| unsloppify, unslop, slopbuster, deslop-text | skills and plugins | varies | rewrite with an LLM | not run |
 
-The four we ran answer a different question (is there filler in this text, whoever wrote it), so a low AUC is not a
-verdict on them; clichefix was tuned on part of these texts, on the held-back part the numbers are 0.75, 0.55, 0.46, 0.35 and 0.45 (in the order of the table).
-Stars, licences, what "not run" means and where clichefix is behind: [docs/comparison.md](docs/comparison.md).
+A low AUC is not a verdict on the others: they answer a different question (is there filler in this text, whoever wrote it). clichefix was tuned on part of these texts; on the held-back part the five numbers are 0.75, 0.55, 0.46, 0.35 and 0.45, in table order. Licences, what "not run" means and where clichefix is behind: [docs/comparison.md](docs/comparison.md).
 
 ## Status
 
-Early version. Working: a 292-marker dictionary with evidence grades, matching with word forms, whole-text detectors
-(rhythm, structure, repetition, vocabulary richness, specificity, technical traces, human counter-signals, optional
-spaCy grammar) with thresholds fitted on the corpus ([docs/detectors.md](docs/detectors.md)), text modes, HTML report,
-`--fix`, `--anti-prompt`, folder check, `diff`.
-Optional: `--classifier` adds a ready-made AI-text classifier's estimate next to the score (extra `clichefix[classifier]`
-and a model on disk; not part of the score). Output format: [docs/json-output.md](docs/json-output.md). Perplexity:
-measuring tool only (no signal, see docs/detectors.md).
+Early version (0.1.0). It has a 292-marker dictionary with evidence grades, word-form matching, eight whole-text detectors (rhythm, structure, repetition, vocabulary richness, specificity, technical traces, human counter-signals, optional spaCy grammar), text modes, an HTML report, safe fixes, folder checks and `diff`.
 
-## Coding agents
+Optional: `--classifier` shows a ready-made AI-text classifier's estimate next to the score (needs `clichefix[classifier]` and a model on disk; it is not part of the score).
 
-A Claude Code plugin (skill + MCP server), a Cursor rule (`clichefix init --cursor`), the MCP server and an `AGENTS.md` block: see [docs/agents.md](docs/agents.md).
+## More
 
-## CI and pre-commit
-
-    # .github/workflows/prose.yml
-    - uses: actions/checkout@v4
-    - uses: KazKozDev/clichefix@main    # no release tag yet; pin a tag once one exists
-      with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
-    # checkout with fetch-depth: 0 so that diff-base can see the base branch
-
-For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files). A second hook, `clichefix-commit-msg` (stage `commit-msg`), checks the commit message; in the Action, `check-commits: true` checks each commit of a pull request (checkout with `fetch-depth: 0`). Both pre-commit hooks were run from this GitHub repository on 11 December 2026 (a bad file and a bad commit message fail, a plain one passes); the Action (files with annotations, PR description, each commit message) was run in a real pull request the same day.
-
-## Layout
-
-See [docs/architecture.md](docs/architecture.md). Marker format: [docs/marker-schema.md](docs/marker-schema.md).
-Evidence behind the dictionary: [docs/evidence-base.md](docs/evidence-base.md).
+- [docs/web.md](docs/web.md): the web page and what it cannot do
+- [docs/detectors.md](docs/detectors.md): the whole-text detectors
+- [docs/json-output.md](docs/json-output.md): output format
+- [docs/architecture.md](docs/architecture.md), [docs/marker-schema.md](docs/marker-schema.md), [docs/evidence-base.md](docs/evidence-base.md): layout, marker format, evidence behind the dictionary
 
 ## License
 
