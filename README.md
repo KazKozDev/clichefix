@@ -1,8 +1,8 @@
 # clichefix
 
-clichefix marks the phrases that make a text sound written by an AI ("delve into", "a rich tapestry", "in today's fast-paced world"), explains each one and suggests a plainer way to say it.
+Finds the phrases that make a text sound like AI ("delve into", "a rich tapestry") and shows what to write instead.
 
-It can also apply the safe fixes for you and write a "do not use these" list to paste into your next prompt.
+It can also fix some of them for you, and make a "don't use these words" list for your next prompt.
 
 > **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
 
