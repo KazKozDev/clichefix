@@ -14,7 +14,7 @@ claude plugin install clichefix@clichefix
 ```
 
 The marketplace is this repository, `KazKozDev/clichefix` on GitHub. `claude plugin validate .` and
-`claude plugin validate ./plugins/clichefix` pass; installing from a real GitHub marketplace has not been tried.
+`claude plugin validate ./plugins/clichefix` pass; installing from the real GitHub marketplace worked on 11 December 2026 (`marketplace add` and `install`, status enabled). The plugin's MCP server runs `clichefix mcp`, so `clichefix` must be on PATH: until the package is on PyPI, install it from this repository.
 
 ## Cursor: rule and MCP
 
