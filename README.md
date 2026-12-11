@@ -10,8 +10,6 @@ clichefix does that read-through for you. It shows where the text sounds like an
 
 Offline by default · 292 markers with reasons · Open source
 
----
-
 ## Quick start
 
 ```bash
@@ -276,8 +274,6 @@ pytest && ruff check . && mypy src
 ```
 
 </details>
-
----
 
 <div align="center">
 
