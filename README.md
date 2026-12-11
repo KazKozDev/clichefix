@@ -1,6 +1,6 @@
 # clichefix
 
-clichefix is a Python library that keeps text written with an LLM from sounding templated.
+clichefix is a Python library that finds the stock phrases that make LLM-written text sound templated.
 
 Such text is easy to spot: the same stock phrases keep coming back. Readers notice them and trust the text less, as if the author did not put in the effort. Reading a draft for these by eye is slow, and after a while you stop seeing them yourself.
 
@@ -16,7 +16,7 @@ clichefix does that read-through for you. It shows where the text sounds like an
 pip install git+https://github.com/KazKozDev/clichefix     # not on PyPI yet
 ```
 
-Needs Python 3.11 or newer. Add `[rich]` for coloured output. For development: `pip install -e ".[dev]"` from a clone.
+Needs Python 3.11 or newer. For coloured output use `pip install 'clichefix[rich] @ git+https://github.com/KazKozDev/clichefix'`. To work on clichefix itself: `pip install -e ".[dev]"` from a clone.
 
 ## No terminal?
 
@@ -152,7 +152,7 @@ To check texts in every pull request, add the GitHub Action:
     check-pr-body: true                 # also the pull request description
 ```
 
-`check-commits: true` checks every commit message, but give it its own step: a failed step stops the job.
+Add `check-commits: true` to also check every commit message. Give it a separate step: inside one step, a failed files check stops the rest.
 
 To check before every commit, use the pre-commit hooks `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` (the commit message).
 
@@ -164,18 +164,19 @@ We tested it on our own texts: 160 written by people before ChatGPT and 190 writ
 
 ![Share of human and model texts flagged at score 15, 40 and 70, with 95% intervals](docs/img/scores.jpg)
 
-- **A low score proves nothing.** Nearly half of human texts reach 15.
-- **A high score is worth a look, not an accusation.** Only 6% of human texts reach 40.
-- **Some LLMs are caught far better than others.** 66% of DeepSeek and Gemini texts reach 40, but only 29–38% of Claude, GPT and Grok texts.
+- **A low score proves nothing.** Nearly half of human texts score 15 or more.
+- **A high score is worth a look, not an accusation.** Only 6% of human texts score 40 or more.
+- **Some LLMs are caught far better than others.** 66% of DeepSeek and Gemini texts score 40 or more, but only 29–38% of Claude, GPT and Grok texts.
 - **The test is not clean.** The tool tells human and LLM texts apart with an AUC of 0.82 (0.5 is a coin flip, 1 is perfect). On a held-back part it was 0.75, but we had seen that part while building the tool, so treat it as an estimate.
-- **Fiction is the weak spot.** Most of the 292 markers occur fewer than five times in our texts, so their weights come from published word lists.
+- **Fiction is the hardest type of text** for the tool.
+- **Most markers have little data behind them.** Of 292, 278 occur fewer than five times in our texts, so their weights come from published word lists.
 - **Non-native writers** were not flagged more often (4% against 7% at score 40), but that rests on 23 essays.
 
 Details: [docs/corpus-checks.md](docs/corpus-checks.md).
 
 ## How it compares
 
-We ran four similar tools on the same texts. The number is the AUC again.
+We ran four similar tools on the same texts. The number is the AUC, as above.
 
 ![Comparison with similar tools: form, score, fixes and AUC on our corpus](docs/img/comparison.jpg)
 
