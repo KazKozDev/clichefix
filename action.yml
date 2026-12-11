@@ -25,6 +25,9 @@ inputs:
   check-pr-body:
     description: Also check the pull request description ("true" or "false").
     default: "false"
+  check-commits:
+    description: "Also check the commit messages of the pull request, one by one (\"true\" or \"false\"). Needs fetch-depth: 0 in checkout."
+    default: "false"
   python-version:
     description: Python version to run with.
     default: "3.12"
@@ -67,3 +70,20 @@ runs:
         [ -n "$CF_MODE" ] && args+=(--mode "$CF_MODE")
         if [ -z "${CF_PR_BODY//[[:space:]]/}" ]; then echo "The pull request description is empty, nothing to check."; exit 0; fi
         printf '%s' "$CF_PR_BODY" | clichefix check --no-config "${args[@]}"
+    - name: Check commit messages
+      if: ${{ inputs.check-commits == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        CF_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        CF_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        CF_FAIL: ${{ inputs.fail-above }}
+      run: |
+        args=(--commit-msg --no-config)
+        [ -n "$CF_FAIL" ] && args+=(--fail-above "$CF_FAIL")
+        status=0
+        for sha in $(git rev-list --no-merges "$CF_BASE_SHA..$CF_HEAD_SHA"); do
+          echo "::group::commit ${sha:0:9}"
+          git show -s --format=%B "$sha" | clichefix check "${args[@]}" || status=1
+          echo "::endgroup::"
+        done
+        exit $status

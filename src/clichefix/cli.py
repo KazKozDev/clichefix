@@ -9,7 +9,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import antiprompt, baseline, fixer, gitscope, initcmd
+from . import antiprompt, baseline, commitmsg, fixer, gitscope, initcmd
 from . import rewrite as rewrite_mod
 from .api import analyze
 from .config import Config, ConfigError, find_config, load_config
@@ -45,6 +45,10 @@ def build_parser() -> argparse.ArgumentParser:
                         f"(default file {baseline.DEFAULT_FILE}); create or refresh it with --update-baseline")
     c.add_argument("--update-baseline", action="store_true",
                    help="write the current findings to the baseline file (see --baseline) and exit 0")
+    c.add_argument("--commit-msg", action="store_true",
+                   help="the input is a git commit message (a file such as .git/COMMIT_EDITMSG, or stdin): comment "
+                        "lines, trailers (Co-Authored-By, Fixes #1) and merge/fixup messages are ignored, and only "
+                        f"texts under {commitmsg.MIN_WORDS} words get the 'too short' warning")
     c.add_argument("--fail-above", type=int, metavar="N", help="exit 1 if score > N (for CI)")
     c.add_argument("--mode", default=None, choices=[*load_modes(), "auto"],
                    help="text type: weights per category (docs lowers Markdown markers); "
@@ -197,7 +201,14 @@ def _opts(args, cfg: Config, filename: str | None) -> dict:
         opts["dictionary_dir"] = args.dictionary
     if args.no_detectors:
         opts["detectors"] = False
+    if getattr(args, "commit_msg", False):
+        opts["short_text_words"] = commitmsg.MIN_WORDS
     return opts
+
+
+def _prepared(args, text: str) -> str:
+    """The text to analyze: for --commit-msg with git's comments and trailers blanked (same offsets)."""
+    return commitmsg.mask(text) if getattr(args, "commit_msg", False) else text
 
 
 TEXT_SUFFIXES = {".txt", ".md", ".markdown", ".rst", ".adoc", ".text"}
@@ -260,7 +271,7 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
     for path in files:
         try:
             text = path.read_text(encoding="utf-8")
-            report = analyze(text, **_opts(args, cfg, str(path)))
+            report = analyze(_prepared(args, text), **_opts(args, cfg, str(path)))
         except UnicodeDecodeError:
             print(f"clichefix: skipped {path} (not UTF-8)", file=sys.stderr)
             continue
@@ -421,7 +432,7 @@ def main(argv: list[str] | None = None) -> int:
         text = done.text
     opts = _opts(args, cfg, args.file)
     try:
-        report = analyze(text, **opts)
+        report = analyze(_prepared(args, text), **opts)
     except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:  # bad --era, missing spaCy or model
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2

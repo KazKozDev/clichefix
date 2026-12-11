@@ -5,3 +5,9 @@
   language: python
   types: [text]
   files: \.(md|txt|rst)$
+- id: clichefix-commit-msg
+  name: clichefix (commit message)
+  description: Check the commit message for LLM-style clichés (comments and trailers are ignored)
+  entry: clichefix check --commit-msg --fail-above 60
+  language: python
+  stages: [commit-msg]

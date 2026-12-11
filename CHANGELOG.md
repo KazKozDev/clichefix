@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Baseline file for CI: `check --update-baseline` records current findings, `check --baseline` counts only new ones (fingerprint = marker, text, line text; survives line shifts). Action input `baseline`.
+- Commit messages: `check --commit-msg` (ignores `#` comments, trailers, merge/fixup messages; 20-word minimum), pre-commit hook `clichefix-commit-msg`, Action input `check-commits`. `analyze(short_text_words=...)`.
 - `fmt-invisible-unicode` now also flags U+FEFF (byte order mark) and U+00AD (soft hyphen), so `check` flags every invisible character that `--fix` removes. Dictionary version 2026.12.11; `clichefix.html` rebuilt.
 - One-click start: `start-clichefix.command` (macOS), `.bat` (Windows, untested), `.sh` (Linux) build and open the web page, install PyYAML into `~/.clichefix-app` if missing, and fall back to the committed ready-made `clichefix.html` without Python.
 - Packaging: version written once (`__init__.py`, read by hatch), `py.typed`, `rich` is now the optional extra `clichefix[rich]` (plain-text output without it), `mypy src` in CI.

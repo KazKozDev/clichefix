@@ -26,7 +26,8 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
             disable: Iterable[str] = (), allow: Iterable[str] = (),
             era: str | date | None = None, grammar: str | bool = False,
             filename: str | None = None, classifier: str | bool = False,
-            categories: Iterable[str] | None = None, min_weight: float = 0.0) -> Report:
+            categories: Iterable[str] | None = None, min_weight: float = 0.0,
+            short_text_words: int = SHORT_TEXT_WORDS) -> Report:
     """Analyze `text`.
 
     disable: marker ids, categories or detector signal ids to ignore.
@@ -46,6 +47,8 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
         None keeps all. Hits and signals of other categories are dropped before scoring, so the score changes.
     min_weight: drop hits and signals whose effective weight (after mode and era) is below this; the score
         is computed from what is left.
+
+    short_text_words: texts under this many words get the "score is less reliable" warning (default 150).
 
     mode: general, business, fiction, social, docs, or "auto" to guess from the text (see modes.detect_mode).
     """
@@ -88,8 +91,8 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
     words = len(_WORD.findall(text))
     score, cat_scores, density = score_matches(matches, words, signals)
     warnings = []
-    if words < SHORT_TEXT_WORDS:
-        warnings.append(f"Under {SHORT_TEXT_WORDS} words: the score is less reliable "
+    if words < short_text_words:
+        warnings.append(f"Under {short_text_words} words: the score is less reliable "
                         "(whole-text signals need more text).")
     ai_likelihood = classifier_name = None
     if classifier:

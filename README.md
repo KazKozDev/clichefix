@@ -48,6 +48,7 @@ nothing. (The `.bat` file has not been tried on Windows yet.)
     clichefix init                                  # starter .clichefix.toml and a block for coding agents in AGENTS.md
     clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif for code scanning)
     clichefix check README.md --diff-base origin/main   # count only the lines changed in this pull request
+    git log -1 --format=%B | clichefix check --commit-msg   # a commit message: comments and trailers are ignored
     clichefix check docs --update-baseline              # old text with many findings: record them once ...
     clichefix check docs --baseline --fail-above 60     # ... then only new findings count (file .clichefix-baseline.json)
     clichefix check draft.txt --grammar       # spaCy grammar signals (pip install 'clichefix[nlp]')
@@ -130,7 +131,7 @@ measuring tool only (no signal, see docs/detectors.md).
       with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
     # checkout with fetch-depth: 0 so that diff-base can see the base branch
 
-For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files).
+For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files). A second hook, `clichefix-commit-msg` (stage `commit-msg`), checks the commit message; in the Action, `check-commits: true` checks each commit of a pull request (checkout with `fetch-depth: 0`). Both are written from the docs of pre-commit and Actions but have not run on a real repository yet.
 
 ## Layout
 
