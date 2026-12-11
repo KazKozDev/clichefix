@@ -26,7 +26,7 @@
 - `str-triads` no longer counts product names, examples after *such as*, clause fragments or *and more*; new `str-essay-scheme` signal (announce, First/Second/Third, closing).
 - Removed `fmt-curly-quotes` and `fmt-heading-in-prose` (more common in human texts on the dev corpus: 54% vs 32%, 17% vs 7%); `rhy-sentence-length` weights halved. Dictionary is 282 markers. Dev AUC 0.571 → 0.674, mean human score 43.5 → 22.9.
 - 3 structural and 7 tonal markers (conclusion heading, *The bottom line:*, *I apologize for the confusion*, *thrilled to announce*, ...); dictionary is 292 markers. Word forms accept British double l (*unravelled*).
-- `detectors/perplexity.py` and `eval/ppl_probe.py`: token-surprise measurement with a local model; no thresholds and not part of the score (GPT-2 small gave the opposite direction on the corpus).
+- `eval/perplexity.py` and `eval/ppl_probe.py` (measuring tools, not in the package): token-surprise measurement with a local model; no thresholds and not part of the score (GPT-2 small gave the opposite direction on the corpus).
 - `clichefix check FOLDER` (recursive, table by file) and `clichefix diff OLD NEW` (what left, what appeared, score change).
 - `--html FILE`: self-contained HTML report with every flagged place highlighted and a tooltip (reason and replacement) on each.
 - `--fix` / `--diff` (`fixer.py`: invisible characters, no-break spaces, `utm_*` URL parameters; code is skipped, idempotent; dashes and curly quotes deliberately left alone) and `--anti-prompt` (`antiprompt.py`: an LLM instruction banning the clichés found, plus one rule per structural or formatting habit; `build_general()` gives a text-free block).
