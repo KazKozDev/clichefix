@@ -2,7 +2,12 @@
 
 The score shows how templated a text sounds, from 0 to 100. It is built from the flagged places and the whole-text signals ([detectors.md](detectors.md)).
 
+## In short
+
+Every flagged place has a weight. The more weight per 1000 words, the higher the score. A text that triggers several kinds of markers scores a bit higher than one with the same weight in a single kind. The score grows fast at first and flattens near 100.
+
 ## Steps
+
 
 1. Each flagged place has a weight. Add the weights up per category, with the repeat penalty below.
 2. Whole-text signals add `weight * 3` to their category. Counter-signals (negative weight) subtract.

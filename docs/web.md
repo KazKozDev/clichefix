@@ -34,7 +34,7 @@ Same dictionary, formula, text types and whole-text detectors (sentence rhythm, 
 
 These need models, an API key, your folders or git: spaCy grammar, the AI-text classifier, `rewrite`, `--diff-base`, `--baseline`, GitHub and SARIF output, the pre-commit hook, the Action, MCP, `init`, `export-vale`, your own dictionary folder and the config file.
 
-## Technical notes
+## How it was checked
 
 - **Checked on 2026-12-11:** all 390 corpus texts in 15 setting combinations, 5850 comparisons with the Python package: 0 differences in score, hit count, word count, whole-text signals, detected mode and the position of every hit.
 - `tests/test_web_engine.py` repeats this on three sample texts and also compares fixes, word swaps, the LLM instruction, commit-message masking, mode detection, era dates and comment extraction. It runs the page's engine in Node and is skipped without Node. `tests/test_export_web.py` checks that the page makes no network calls and that every pattern compiles. A test also fails when `clichefix.html` is out of date.
