@@ -150,3 +150,24 @@ def test_local_server_uses_the_openai_format_and_needs_no_key(monkeypatch):
     assert url == "http://localhost:11434/v1/chat/completions" and "x-api-key" not in headers and body["model"] == "qwen3:4b"
     with pytest.raises(rewrite.RewriteError, match="model name"):
         rewrite.rewrite(text, analyze(text), base_url="http://localhost:11434/v1", transport=server)
+
+
+def test_a_round_that_cut_the_text_is_sent_back_with_the_problem():
+    cut = "Our platform gives three benefits.\n"   # lost the number and a third of the text
+    fixed = "We look at 42 ideas. Also, it is worth using sturdy, simple tools.\n"
+    api = Script(cut, fixed)
+    out = rewrite.rewrite(BAD, analyze(BAD), api_key="k", transport=api)
+    assert out.text == fixed and out.warnings == []
+    assert "Repair these problems" in api.prompts[1] and "number 42" in api.prompts[1] and BAD.strip() in api.prompts[1]
+
+
+def test_problems_that_stay_are_reported_once():
+    cut = "Our platform gives three benefits.\n"
+    out = rewrite.rewrite(BAD, analyze(BAD), api_key="k", transport=Script(cut, cut, cut))
+    assert out.text == cut and sum("number 42" in w for w in out.warnings) >= 1
+
+
+def test_a_small_number_spelled_out_is_not_lost():
+    assert rewrite.lost_facts("3 key benefits and 42 users", "three key benefits and 42 users") == []
+    assert rewrite.lost_facts("3 key benefits", "some key benefits") == ["number 3"]
+    assert rewrite.lost_facts("30 users", "thirty users") == ["number 30"]

@@ -153,6 +153,9 @@ def _rewrite(args) -> int:
         print(f"clichefix: warning: {w}", file=sys.stderr)
     print("clichefix: score " + " -> ".join(str(x) for x in done.scores) + ". Read the result before you use it.",
           file=sys.stderr)
+    if not done.ok:
+        print("clichefix: the result still has the problems above, so the score does not mean the text is better. "
+              "Try another model or a longer --rounds.", file=sys.stderr)
     if args.out:
         args.out.write_text(done.text, encoding="utf-8")
     if args.diff:
@@ -160,7 +163,7 @@ def _rewrite(args) -> int:
                                                    "original", "rewritten"))
     elif not args.out:
         sys.stdout.write(done.text)
-    return 0
+    return 0 if done.ok else 1
 
 
 def _init(args) -> int:

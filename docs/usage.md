@@ -56,7 +56,7 @@ Paste that into your next prompt. The list is built from what the check found in
 
 `clichefix rewrite` asks an LLM to rewrite the text and then checks the answer itself, with the same engine that gives the score, not with the model. If places are still flagged, it asks again about those places only, up to 3 tries (`--rounds`). A later try is kept only if it loses no numbers or links and the score goes down, so the loop cannot make the text worse. Your file is never changed: the result goes to the screen, or to `--out`, or as a diff with `--diff`.
 
-It works with your Anthropic key or with a local model through `--base-url` (any server that speaks the OpenAI chat format). A local reasoning model can be slow because it thinks first; if it returns no text, try another model. The check cannot tell whether the meaning changed, only whether numbers and links survived: read the result.
+It works with your Anthropic key or with a local model through `--base-url` (any server that speaks the OpenAI chat format). Use a model that answers directly: a local reasoning model thinks first, is slow and may return no text, and very small models sometimes cut the text or copy the instructions into it. Tried with `qwen3:4b-instruct-2507-q4_K_M` (2.5 GB, a few seconds) on a short draft. If the result still has lost numbers or links or a big length change, the command says so and exits with 1. The check cannot tell whether the meaning changed, only whether numbers and links survived: read the result.
 
 ## All commands
 
@@ -119,7 +119,7 @@ clichefix init                                  # create .clichefix.toml and add
 clichefix mcp                                   # start an MCP server so coding agents can call clichefix (docs/mcp.md)
 clichefix export-vale styles                    # export the dictionary as a Vale style (docs/vale.md)
 ANTHROPIC_API_KEY=... clichefix rewrite draft.md --diff      # optional: an LLM rewrites it, clichefix checks the result and asks again (up to 3 tries); this sends the text to the API
-clichefix rewrite draft.md --base-url http://localhost:11434/v1 --model qwen3:4b   # the same with a local model (Ollama, LM Studio, llama.cpp): nothing leaves your machine
+clichefix rewrite draft.md --base-url http://localhost:11434/v1 --model qwen3:4b-instruct-2507-q4_K_M   # the same with a local model (Ollama, LM Studio, llama.cpp): nothing leaves your machine
 ```
 
 

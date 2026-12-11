@@ -36,25 +36,28 @@ Rules:
 - Change only wording and sentence shape. Do not add claims, examples or advice that are not in the draft.
 - Prefer plain, specific words. Vary sentence length. Cut filler instead of replacing it with other filler.
 - Keep the language, the tone and the person ("I", "we", "you") of the draft. Keep the length within 10%.
-- Output only the rewritten text, with no preface or comment.
-
-{avoid}
+- Output only the rewritten draft. Never write anything about these rules or the word list.
 
 Draft:
 <<<
 {text}
->>>"""
+>>>
+{avoid}"""
 
-FIX_PROMPT = """This text was already edited once. These places still sound templated:
-{places}
-
-Rewrite only the sentences that contain these places. Copy every other sentence exactly as it is.
-Keep every fact, number, name, link and the structure. Do not add claims. Keep the length.
+FIX_PROMPT = """This text was already edited once. Fix what is wrong with it.
+{places}{problems}
+Rewrite only the sentences that need it. Copy every other sentence exactly as it is.
+Keep every fact, number, name, link and the structure. Do not add claims. Keep the length of the original.
 Output only the text, with no preface or comment.
 
 {avoid}
 
-Text:
+Original draft, for facts and length:
+<<<
+{original}
+>>>
+
+Text to fix:
 <<<
 {text}
 >>>"""
@@ -71,6 +74,7 @@ class Rewritten:
     text: str
     warnings: list[str]
     scores: list[int]  # score of the original, then of every round that was kept
+    ok: bool = True    # False: the kept text still has lost facts or a big length change; do not trust the score
 
 
 def _post(url: str, headers: dict, body: dict) -> dict:
@@ -89,9 +93,19 @@ _NUM = re.compile(r"\d[\d.,]*")
 _URL = re.compile(r"https?://[^\s)>\]]+")
 
 
+_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+
+
+def _kept(number: str, new: str) -> bool:
+    """A number counts as kept when it is still there as digits, or spelled out (3 -> three) for 0..20."""
+    if number in new:
+        return True
+    return number.isdigit() and int(number) < len(_WORDS) and re.search(rf"\b{_WORDS[int(number)]}\b", new, re.IGNORECASE) is not None
+
+
 def lost_facts(old: str, new: str) -> list[str]:
     """Numbers and links present in `old` but missing from `new`."""
-    out = [f"number {n.rstrip('.,')}" for n in set(_NUM.findall(old)) if n.rstrip(".,") not in new]
+    out = [f"number {n.rstrip('.,')}" for n in set(_NUM.findall(old)) if not _kept(n.rstrip(".,"), new)]
     out += [f"link {u}" for u in set(_URL.findall(old)) if u not in new]
     return sorted(out)
 
@@ -151,7 +165,7 @@ def rewrite(text: str, report: Report, *, api_key: str | None = None, model: str
         key = api_key
         model = model or os.environ.get("CLICHEFIX_REWRITE_MODEL")
         if not model:
-            raise RewriteError("a local server needs a model name: pass --model (for Ollama, for example qwen3:4b)")
+            raise RewriteError("a local server needs a model name: pass --model (for Ollama, for example qwen3:4b-instruct-2507-q4_K_M)")
     else:
         key = api_key or os.environ.get("ANTHROPIC_API_KEY")
         if not key:
@@ -160,23 +174,31 @@ def rewrite(text: str, report: Report, *, api_key: str | None = None, model: str
     if report.words > MAX_WORDS:
         raise RewriteError(f"the text has {report.words} words; rewrite takes at most {MAX_WORDS}. Split the file.")
     tail = "\n" if text.endswith("\n") else ""
-    best, best_report, scores, warnings = text, report, [report.score], []
+    best, best_report = text, report
+    best_problems: list[str] = []
+    scores, warnings = [report.score], []
     for n in range(1, max(1, max_rounds) + 1):
         if n == 1:
             avoid = antiprompt.build(best_report)
-            prompt = PROMPT.format(avoid=("The check found these stock phrases; avoid them and their near relatives:\n" + avoid)
-                                   if avoid else "", text=text)
+            prompt = PROMPT.format(avoid=("\nStock phrases the draft uses, for you only (do not repeat them and do not mention this list):\n"
+                                          + avoid) if avoid else "", text=text)
         else:
-            if best_report.score < CLEAN or not best_report.matches and not any(s.weight > 0 for s in best_report.signals):
+            flagged = bool(best_report.matches) or any(s.weight > 0 for s in best_report.signals)
+            if not best_problems and (best_report.score < CLEAN or not flagged):
                 break
-            prompt = FIX_PROMPT.format(places=_places(best_report), avoid=antiprompt.build(best_report), text=best)
+            places = _places(best_report)
+            prompt = FIX_PROMPT.format(
+                places=("These places still sound templated:\n" + places + "\n") if places else "",
+                problems=("Repair these problems: " + "; ".join(best_problems) + ".\n") if best_problems else "",
+                avoid=antiprompt.build(best_report), original=text, text=best)
         out = _ask(prompt, key, model, report.words, transport, base_url) + tail
         problems = _problems(text, out)  # always against the original, so changes cannot add up
         new_report = analyze(out, mode=mode)
-        if n > 1 and (problems or new_report.score >= best_report.score):
+        better = not problems and (bool(best_problems) or new_report.score < best_report.score)
+        if n > 1 and not better:
             warnings.append(f"round {n} dropped: " + ("; ".join(problems) if problems else "the score did not improve"))
             break
-        best, best_report = out, new_report
+        best, best_report, best_problems = out, new_report, problems
         scores.append(new_report.score)
-        warnings += problems
-    return Rewritten(best, warnings, scores)
+    warnings += best_problems
+    return Rewritten(best, warnings, scores, ok=not best_problems)
