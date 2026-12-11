@@ -1,8 +1,6 @@
 # clichefix — Python linter for AI slop and LLM cliches in English text
 
-clichefix is a Python library and linter that finds AI slop: the stock phrases that make text written by ChatGPT, Claude and other LLMs sound templated.
-
-Such text is easy to spot: the same stock phrases keep coming back. Readers notice them and trust the text less, as if the author did not put in the effort. Reading a draft for these by eye is slow, and after a while you stop seeing them yourself.
+Text written by ChatGPT, Claude and other LLMs is easy to spot: the same stock phrases keep coming back, and the text sounds templated. Readers notice them and trust the text less, as if the author did not put in the effort. Reading a draft for these by eye is slow, and after a while you stop seeing them yourself.
 
 clichefix does that read-through for you. It shows where the text sounds like ChatGPT or another LLM, which overused words and phrases give it away (*delve*, *leverage*, "it's not X, it's Y"), and suggests plainer wording. Then you edit the text yourself, or ask the model to rewrite it using a "do not use these words" list that clichefix makes. It can also apply the safe fixes for you.
 
