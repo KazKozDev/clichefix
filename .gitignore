@@ -13,3 +13,4 @@ eval/results/*
 eval/corpus/meta.csv.bak
 eval/edit_me/*.txt
 .serena/
+.DS_Store
