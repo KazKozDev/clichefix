@@ -202,17 +202,9 @@ Details and limits: [docs/corpus-checks.md](docs/corpus-checks.md).
 
 ## Compared with similar tools
 
-| tool | form | score | fixes text | AUC on our corpus |
-|---|---|---|---|---|
-| **clichefix** | CLI, library, web page | 0-100, places and reasons | safe fixes, anti-prompt | 0.80 (tuned on part of it) |
-| slop-guard | CLI, MCP | 0-100, 100 = clean | no | 0.43 |
-| defluff | CLI, MCP | 0-1 | no | 0.41 |
-| slopvac | CLI, needs Vale | 0-100 | via agents | 0.34 |
-| slop-chop | CLI, Action, web | density | yes | 0.50 |
-| dslop, vale-ai-tells, vale-llm-slop | CLI, Vale styles | flags and alerts | no | not run |
-| unsloppify, unslop, slopbuster, deslop-text | skills and plugins | varies | rewrite with an LLM | not run |
+![Comparison with similar tools: form, score, fixes and AUC on our corpus](docs/img/comparison.jpg)
 
-A low AUC is not a verdict on the others: they answer a different question (is there filler in this text, whoever wrote it). On the held-back part clichefix scores 0.75 against 0.55, 0.46, 0.35 and 0.45 (table order). Licences and where clichefix is behind: [docs/comparison.md](docs/comparison.md).
+A low AUC is not a verdict on the others: they answer a different question (is there filler in this text, whoever wrote it). On the held-back part clichefix scores 0.75 against 0.55, 0.46, 0.35 and 0.45 (the footnote under the picture). Licences and where clichefix is behind: [docs/comparison.md](docs/comparison.md).
 
 ## Status and docs
 
