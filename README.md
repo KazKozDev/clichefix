@@ -1,6 +1,8 @@
 # clichefix
 
-Finds stock phrases, formatting habits and structural patterns typical of LLM-written English, says why each one stands out, and suggests a plainer wording. It can also apply safe fixes and write an instruction that tells the model what to avoid.
+clichefix marks the phrases that make a text sound written by an AI ("delve into", "a rich tapestry", "in today's fast-paced world"), explains each one and suggests a plainer way to say it.
+
+It can also apply the safe fixes for you and write a "do not use these" list to paste into your next prompt.
 
 > **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
 
