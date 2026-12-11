@@ -1,8 +1,12 @@
-"""`clichefix rewrite`: ask an LLM to rewrite the flagged places, with your own API key.
+"""`clichefix rewrite`: ask an LLM to rewrite the flagged places, with your own API key or a local model.
 
 Nothing here runs unless you call the command. The text is sent to the Anthropic API (api.anthropic.com) with
-the findings of the check, so the model knows what to avoid; the result is printed, never written over your file.
-The rewrite is rescored and checked for lost numbers and links, because a rewrite must not change the facts.
+the findings of the check, so the model knows what to avoid; with `base_url` it goes to a server of your choice
+instead (Ollama, LM Studio, llama.cpp: anything that speaks the OpenAI chat format), so a local model never
+sends it off your machine. The result is printed, never written over your file.
+Every answer is checked again by the clichefix engine (not by the model). If places are still flagged, the model is
+asked once more about those places only, up to `max_rounds`. A later round is kept only if it loses no numbers or
+links and lowers the score, so the loop cannot make the text worse.
 """
 
 from __future__ import annotations
@@ -16,11 +20,14 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from . import antiprompt
+from .api import analyze
 from .models import Report
 
 API_URL = "https://api.anthropic.com/v1/messages"
 DEFAULT_MODEL = "claude-sonnet-5-5"
 MAX_WORDS = 6000
+CLEAN = 15  # below this score the text counts as clean (see scoring.md): no more rounds
+MAX_PLACES = 20
 
 PROMPT = """You are editing a draft. Rewrite it so it reads like a careful human wrote it.
 
@@ -38,6 +45,20 @@ Draft:
 {text}
 >>>"""
 
+FIX_PROMPT = """This text was already edited once. These places still sound templated:
+{places}
+
+Rewrite only the sentences that contain these places. Copy every other sentence exactly as it is.
+Keep every fact, number, name, link and the structure. Do not add claims. Keep the length.
+Output only the text, with no preface or comment.
+
+{avoid}
+
+Text:
+<<<
+{text}
+>>>"""
+
 Transport = Callable[[str, dict, dict], dict]
 
 
@@ -49,18 +70,19 @@ class RewriteError(RuntimeError):
 class Rewritten:
     text: str
     warnings: list[str]
+    scores: list[int]  # score of the original, then of every round that was kept
 
 
 def _post(url: str, headers: dict, body: dict) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
+        with urllib.request.urlopen(req, timeout=600) as resp:
             return json.loads(resp.read())
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace")[:300]
-        raise RewriteError(f"the API answered {exc.code}: {detail}") from exc
+        raise RewriteError(f"the server answered {exc.code}: {detail}") from exc
     except (urllib.error.URLError, TimeoutError) as exc:
-        raise RewriteError(f"cannot reach the API: {exc}") from exc
+        raise RewriteError(f"cannot reach the server: {exc}") from exc
 
 
 _NUM = re.compile(r"\d[\d.,]*")
@@ -74,29 +96,87 @@ def lost_facts(old: str, new: str) -> list[str]:
     return sorted(out)
 
 
+def _places(report: Report) -> str:
+    seen: dict[str, None] = {}
+    for m in report.matches:
+        seen.setdefault(f"- '{m.text}': {m.explanation_en}", None)
+    for sig in report.signals:
+        if sig.weight > 0:
+            seen.setdefault(f"- (whole text) {sig.explanation_en}", None)
+    return "\n".join(list(seen)[:MAX_PLACES])
+
+
+def _ask(prompt: str, key: str | None, model: str | None, words: int, transport: Transport,
+         base_url: str | None = None) -> str:
+    tokens = min(16000, int(words * 2.5) + 500 + (6000 if base_url else 0))  # local reasoning models think first
+    messages = [{"role": "user", "content": prompt}]
+    if base_url:  # a local (or any OpenAI-compatible) server
+        headers = {"content-type": "application/json"}
+        if key:
+            headers["authorization"] = f"Bearer {key}"
+        data = transport(base_url.rstrip("/") + "/chat/completions", headers,
+                         {"model": model, "max_tokens": tokens, "messages": messages})
+        try:
+            out = data["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
+            raise RewriteError("unexpected answer from the server") from exc
+    else:
+        data = transport(API_URL, {"x-api-key": key or "", "anthropic-version": "2023-06-01",
+                                   "content-type": "application/json"},
+                         {"model": model or os.environ.get("CLICHEFIX_REWRITE_MODEL") or DEFAULT_MODEL,
+                          "max_tokens": tokens, "messages": messages})
+        try:
+            out = "".join(b["text"] for b in data["content"] if b.get("type") == "text").strip()
+        except (KeyError, TypeError) as exc:
+            raise RewriteError("unexpected answer from the API") from exc
+    if not out:
+        raise RewriteError("the model returned no text" + (" (a reasoning model may have used all its tokens "
+                           "thinking: try another model)" if base_url else ""))
+    return re.sub(r"^<<<\s*|\s*>>>$", "", out).strip()
+
+
+def _problems(old: str, new: str) -> list[str]:
+    found = [f"lost in the rewrite: {x}" for x in lost_facts(old, new)]
+    ratio = len(new.split()) / max(1, len(old.split()))
+    if not 0.7 <= ratio <= 1.3:
+        found.append(f"length changed by {round((ratio - 1) * 100)}%")
+    return found
+
+
 def rewrite(text: str, report: Report, *, api_key: str | None = None, model: str | None = None,
-            transport: Transport = _post) -> Rewritten:
-    key = api_key or os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
-        raise RewriteError("set ANTHROPIC_API_KEY (your own key) to use rewrite; nothing was sent")
+            transport: Transport = _post, max_rounds: int = 3, mode: str = "general",
+            base_url: str | None = None) -> Rewritten:
+    base_url = base_url or os.environ.get("CLICHEFIX_REWRITE_URL")
+    if base_url:
+        key = api_key
+        model = model or os.environ.get("CLICHEFIX_REWRITE_MODEL")
+        if not model:
+            raise RewriteError("a local server needs a model name: pass --model (for Ollama, for example qwen3:4b)")
+    else:
+        key = api_key or os.environ.get("ANTHROPIC_API_KEY")
+        if not key:
+            raise RewriteError("set ANTHROPIC_API_KEY (your own key) to use rewrite, or use a local model with "
+                               "--base-url; nothing was sent")
     if report.words > MAX_WORDS:
         raise RewriteError(f"the text has {report.words} words; rewrite takes at most {MAX_WORDS}. Split the file.")
-    avoid = antiprompt.build(report)
-    prompt = PROMPT.format(avoid=("The check found these stock phrases; avoid them and their near relatives:\n" + avoid)
-                           if avoid else "", text=text)
-    data = transport(API_URL, {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                     {"model": model or os.environ.get("CLICHEFIX_REWRITE_MODEL") or DEFAULT_MODEL,
-                      "max_tokens": min(16000, int(report.words * 2.5) + 500),
-                      "messages": [{"role": "user", "content": prompt}]})
-    try:
-        out = "".join(b["text"] for b in data["content"] if b.get("type") == "text").strip()
-    except (KeyError, TypeError) as exc:
-        raise RewriteError("unexpected answer from the API") from exc
-    if not out:
-        raise RewriteError("the API returned no text")
-    out = re.sub(r"^<<<\s*|\s*>>>$", "", out).strip() + ("\n" if text.endswith("\n") else "")
-    warnings = [f"lost in the rewrite: {x}" for x in lost_facts(text, out)]
-    ratio = len(out.split()) / max(1, len(text.split()))
-    if not 0.7 <= ratio <= 1.3:
-        warnings.append(f"length changed by {round((ratio - 1) * 100)}%")
-    return Rewritten(out, warnings)
+    tail = "\n" if text.endswith("\n") else ""
+    best, best_report, scores, warnings = text, report, [report.score], []
+    for n in range(1, max(1, max_rounds) + 1):
+        if n == 1:
+            avoid = antiprompt.build(best_report)
+            prompt = PROMPT.format(avoid=("The check found these stock phrases; avoid them and their near relatives:\n" + avoid)
+                                   if avoid else "", text=text)
+        else:
+            if best_report.score < CLEAN or not best_report.matches and not any(s.weight > 0 for s in best_report.signals):
+                break
+            prompt = FIX_PROMPT.format(places=_places(best_report), avoid=antiprompt.build(best_report), text=best)
+        out = _ask(prompt, key, model, report.words, transport, base_url) + tail
+        problems = _problems(text, out)  # always against the original, so changes cannot add up
+        new_report = analyze(out, mode=mode)
+        if n > 1 and (problems or new_report.score >= best_report.score):
+            warnings.append(f"round {n} dropped: " + ("; ".join(problems) if problems else "the score did not improve"))
+            break
+        best, best_report = out, new_report
+        scores.append(new_report.score)
+        warnings += problems
+    return Rewritten(best, warnings, scores)

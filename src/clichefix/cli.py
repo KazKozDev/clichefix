@@ -5,9 +5,11 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import os
 import sys
 from dataclasses import asdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 from . import antiprompt, baseline, comments, commitmsg, fixer, gitscope, initcmd
 from . import rewrite as rewrite_mod
@@ -116,9 +118,14 @@ def build_parser() -> argparse.ArgumentParser:
     wp = sub.add_parser("export-web", help="write one self-contained HTML page that checks text in the browser (nothing is uploaded)")
     wp.add_argument("out", type=Path, nargs="?", default=Path("clichefix.html"), help="output file (default clichefix.html)")
     sub.add_parser("mcp", help="run as an MCP server over stdio, so coding agents can call check/explain/anti_prompt/fix")
-    w = sub.add_parser("rewrite", help="ask an LLM (your own ANTHROPIC_API_KEY) to rewrite the draft; prints the result")
+    w = sub.add_parser("rewrite", help="ask an LLM (your own ANTHROPIC_API_KEY, or a local model with --base-url) to rewrite "
+                                       "the draft, check it again and retry; prints the result")
     w.add_argument("file", help="text file to rewrite (never modified)")
-    w.add_argument("--model", default=None, help="Anthropic model id (default: CLICHEFIX_REWRITE_MODEL or claude-sonnet-5-5)")
+    w.add_argument("--model", default=None, help="model id (default: CLICHEFIX_REWRITE_MODEL, or claude-sonnet-5-5 for Anthropic)")
+    w.add_argument("--base-url", default=None, help="a local or OpenAI-compatible server instead of Anthropic, "
+                   "e.g. http://localhost:11434/v1 for Ollama (also CLICHEFIX_REWRITE_URL); then --model is required")
+    w.add_argument("--rounds", type=int, default=3, help="at most this many tries; later ones fix only what is still flagged (default 3)")
+    w.add_argument("--diff", action="store_true", help="print what changed (unified diff) instead of the whole text")
     w.add_argument("--out", type=Path, default=None, help="write the rewritten text here instead of stdout")
     w.add_argument("--mode", default="general", help="mode used for the check that guides the rewrite")
     w.add_argument("--no-config", action="store_true", help=argparse.SUPPRESS)
@@ -133,20 +140,25 @@ def _rewrite(args) -> int:
         print(f"clichefix: cannot read {args.file}: {exc}", file=sys.stderr)
         return 2
     before = analyze(text, mode=args.mode)
-    print(f"clichefix: sending {before.words} words to api.anthropic.com with your own API key "
-          f"(score before: {before.score}).", file=sys.stderr)
+    base_url = args.base_url or os.environ.get("CLICHEFIX_REWRITE_URL")
+    target = f"{urlparse(base_url).netloc or base_url}" if base_url else "api.anthropic.com with your own API key"
+    print(f"clichefix: sending {before.words} words to {target} (score before: {before.score}).", file=sys.stderr)
     try:
-        done = rewrite_mod.rewrite(text, before, model=args.model)
+        done = rewrite_mod.rewrite(text, before, model=args.model, max_rounds=args.rounds, mode=args.mode,
+                                   base_url=base_url)
     except rewrite_mod.RewriteError as exc:
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2
-    after = analyze(done.text, mode=args.mode)
     for w in done.warnings:
         print(f"clichefix: warning: {w}", file=sys.stderr)
-    print(f"clichefix: score {before.score} -> {after.score}. Read the result before you use it.", file=sys.stderr)
+    print("clichefix: score " + " -> ".join(str(x) for x in done.scores) + ". Read the result before you use it.",
+          file=sys.stderr)
     if args.out:
         args.out.write_text(done.text, encoding="utf-8")
-    else:
+    if args.diff:
+        sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), done.text.splitlines(True),
+                                                   "original", "rewritten"))
+    elif not args.out:
         sys.stdout.write(done.text)
     return 0
 
