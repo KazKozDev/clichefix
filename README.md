@@ -55,9 +55,11 @@ Start here:
 clichefix check draft.txt
 ```
 
-You get a score from 0 to 100, the flagged places, and a reason and a plainer wording for each. Everything below is an option or another command.
+You get a score from 0 to 100, the flagged places, and a reason and a plainer wording for each. Everything below is an option or another command; click a group to open it.
 
-### Check
+<details>
+<summary><b>Check</b></summary>
+
 
 ```bash
 clichefix check draft.txt                       # one file
@@ -69,7 +71,11 @@ clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # only t
 clichefix check draft.txt --grammar             # grammar signals (needs: pip install 'clichefix[nlp]')
 ```
 
-### Fix
+</details>
+
+<details>
+<summary><b>Fix</b></summary>
+
 
 ```bash
 clichefix check draft.txt --diff                # show the safe fixes, write nothing
@@ -78,21 +84,33 @@ clichefix check draft.md --fix-words --diff     # swap stock words for plain one
 clichefix check draft.txt --anti-prompt         # print an instruction for the LLM that bans the clichés found
 ```
 
-### Compare and report
+</details>
+
+<details>
+<summary><b>Compare and report</b></summary>
+
 
 ```bash
 clichefix diff old.txt new.txt                  # which clichés left, which appeared, how the score moved
 clichefix check draft.txt --html report.html    # the text with every flagged place highlighted
 ```
 
-### Other kinds of text
+</details>
+
+<details>
+<summary><b>Other kinds of text</b></summary>
+
 
 ```bash
 clichefix check src --comments                  # only comments and docstrings of source files
 git log -1 --format=%B | clichefix check --commit-msg    # a commit message (comments and trailers are ignored)
 ```
 
-### Pull requests and old text
+</details>
+
+<details>
+<summary><b>Pull requests and old text</b></summary>
+
 
 ```bash
 clichefix check docs/ --format github           # annotations in a GitHub Actions run (or --format sarif)
@@ -101,7 +119,11 @@ clichefix check docs --update-baseline          # old text with many findings: r
 clichefix check docs --baseline --fail-above 60 # ... then only new findings count
 ```
 
-### Pages, agents and other tools
+</details>
+
+<details>
+<summary><b>Pages, agents and other tools</b></summary>
+
 
 ```bash
 clichefix export-web clichefix.html             # one HTML page that checks text in the browser (see docs/web.md)
@@ -111,7 +133,11 @@ clichefix export-vale styles                    # the dictionary as a Vale style
 ANTHROPIC_API_KEY=... clichefix rewrite draft.md > better.md   # optional LLM rewrite; sends the text to the API
 ```
 
-### From Python
+</details>
+
+<details>
+<summary><b>From Python</b></summary>
+
 
 ```python
 from clichefix import analyze
@@ -119,6 +145,8 @@ from clichefix import analyze
 report = analyze("Let's delve into the rich tapestry of...")
 print(report.score)
 ```
+
+</details>
 
 ## Settings
 
