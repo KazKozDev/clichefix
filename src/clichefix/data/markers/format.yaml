@@ -107,7 +107,7 @@ markers:
 - id: fmt-invisible-unicode
   family: technical-traces
   kind: regex
-  pattern: '[​‌‍⁠  ]'
+  pattern: "[​‌‍⁠  \uFEFF­]"
   weight: 2
   evidence: B
   example: zero​width

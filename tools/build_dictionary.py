@@ -417,7 +417,7 @@ rx(F, "typography", r"\w—\w", 1, "B", "It's simple—yet powerful.", mid="unsp
 # fmt-curly-quotes removed 2026-12-10: on the dev corpus 54% of human vs 32% of model texts (lift 0.6); typeset books and word processors produce curly quotes. tec-mixed-quotes still catches pasted text.
 rx(F, "typography", r"^(?-i:(?:[A-Z][a-z']*\s){3,}[A-Z][a-z']*)\s*$", 2, "C", "How To Build A Successful Brand",
    mid="title-case-line")
-rx(F, "technical-traces", r"[​‌‍⁠  ]", 2, "B", "zero\u200bwidth",  # noqa: PLE2515 (the literal invisible characters are the pattern)
+rx(F, "technical-traces", r"[​‌‍⁠  ﻿­]", 2, "B", "zero\u200bwidth",  # noqa: PLE2515 (the literal invisible characters are the pattern)
    sugg="(delete)", mid="invisible-unicode")
 rx(F, "technical-traces", r"utm_source=(?:chatgpt\.com|openai|copilot\.com)|referrer=grok\.com", 5, "C",
    "https://example.com/?utm_source=chatgpt.com", sugg="(delete) remove the utm_source parameter", mid="utm-source",

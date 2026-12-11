@@ -50,3 +50,13 @@ def test_cli_anti_prompt_in_json(tmp_path, capsys):
     f.write_text("We delve into it. " * 5, encoding="utf-8")
     main(["check", str(f), "--json", "--anti-prompt"])
     assert "delve" in json.loads(capsys.readouterr().out)["anti_prompt"]
+
+
+def test_check_flags_every_invisible_character_that_fix_removes():
+    from clichefix import analyze
+
+    text = "A plain sentence about a meeting on Tuesday. " * 6
+    for code in (0x200B, 0x200C, 0x200D, 0x2060, 0x00A0, 0x202F, 0xFEFF, 0x00AD):
+        ch = chr(code)
+        report = analyze(text.replace("meeting", "meet" + ch + "ing", 1))
+        assert "fmt-invisible-unicode" in {m.marker_id for m in report.matches}, hex(code)
