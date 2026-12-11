@@ -4,6 +4,10 @@ Finds stock phrases, formatting habits and structural patterns typical of LLM-wr
 
 > **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
 
+![The clichefix web page: paste a draft, see the highlighted phrases and the score, swap stock words](docs/img/demo.gif)
+
+The web page above is one file that runs in your browser; nothing is uploaded. The command line does the same and more (see Use).
+
 ## Install
 
 ```bash
