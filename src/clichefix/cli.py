@@ -9,7 +9,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import antiprompt, fixer, gitscope, initcmd
+from . import antiprompt, baseline, fixer, gitscope, initcmd
 from . import rewrite as rewrite_mod
 from .api import analyze
 from .config import Config, ConfigError, find_config, load_config
@@ -40,6 +40,11 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--diff-base", metavar="REV",
                    help="only count hits on lines changed since this git revision (for pull requests); "
                         "whole-text signals are switched off")
+    c.add_argument("--baseline", nargs="?", const=baseline.DEFAULT_FILE, metavar="FILE",
+                   help=f"ignore findings already listed in this baseline file, so only new ones count "
+                        f"(default file {baseline.DEFAULT_FILE}); create or refresh it with --update-baseline")
+    c.add_argument("--update-baseline", action="store_true",
+                   help="write the current findings to the baseline file (see --baseline) and exit 0")
     c.add_argument("--fail-above", type=int, metavar="N", help="exit 1 if score > N (for CI)")
     c.add_argument("--mode", default=None, choices=[*load_modes(), "auto"],
                    help="text type: weights per category (docs lowers Markdown markers); "
@@ -219,10 +224,31 @@ def _format(args) -> str:
     return "json" if args.json else (args.format or "text")
 
 
-def _scoped(args, path: Path, text: str, report):
-    if not args.diff_base:
-        return report
-    return gitscope.restrict(report, text, gitscope.added_lines(args.diff_base, path))
+SCOPE_ERRORS = (gitscope.GitScopeError, baseline.BaselineError)
+
+
+def _scoped(args, path: Path | None, text: str, report):
+    """Narrow a report to what counts: findings not in the baseline, then lines changed since --diff-base."""
+    if args.baseline and not args.update_baseline:
+        if getattr(args, "_baseline_data", None) is None:
+            args._baseline_data = baseline.load(Path(args.baseline))
+        report = baseline.only_new(report, text, args._baseline_data, baseline.file_key(path))
+    if args.diff_base and path is not None:
+        report = gitscope.restrict(report, text, gitscope.added_lines(args.diff_base, path))
+    return report
+
+
+def _write_baseline(args, items) -> int:
+    from . import __version__
+    from .dictionary import dictionary_version
+
+    target = Path(args.baseline or baseline.DEFAULT_FILE)
+    data = baseline.build(items, __version__, dictionary_version())
+    baseline.save(target, data)
+    n = sum(sum(v.values()) for v in data["files"].values())
+    print(f"clichefix: wrote {target}: {n} known finding(s) in {len(data['files'])} file(s). "
+          f"Check with --baseline {target}; only new findings will count.", file=sys.stderr)
+    return 0
 
 
 def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
@@ -230,6 +256,7 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
         print(f"clichefix: no text files ({', '.join(sorted(TEXT_SUFFIXES))}) in {', '.join(args.paths)}", file=sys.stderr)
         return 2
     results = []
+    updates: list = []
     for path in files:
         try:
             text = path.read_text(encoding="utf-8")
@@ -243,12 +270,17 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
         except ValueError as exc:  # bad --era or --categories
             print(f"clichefix: {exc}", file=sys.stderr)
             return 2
+        if args.update_baseline:
+            updates.append((baseline.file_key(path), text, report))
+            continue
         try:
             report = _scoped(args, path, text, report)
-        except gitscope.GitScopeError as exc:
+        except SCOPE_ERRORS as exc:
             print(f"clichefix: {exc}", file=sys.stderr)
             return 2
         results.append((path, report, text))
+    if args.update_baseline:
+        return _write_baseline(args, updates)
     fail_above = args.fail_above if args.fail_above is not None else cfg.fail_above
     fmt = _format(args)
     if fmt == "json":
@@ -393,13 +425,15 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:  # bad --era, missing spaCy or model
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2
-    if args.diff_base:
-        if not args.file:
-            print("clichefix: --diff-base needs a file, not stdin", file=sys.stderr)
-            return 2
+    if args.update_baseline:
+        return _write_baseline(args, [(baseline.file_key(args.file), text, report)])
+    if args.diff_base and not args.file:
+        print("clichefix: --diff-base needs a file, not stdin", file=sys.stderr)
+        return 2
+    if args.diff_base or args.baseline:
         try:
-            report = _scoped(args, Path(args.file), text, report)
-        except gitscope.GitScopeError as exc:
+            report = _scoped(args, Path(args.file) if args.file else None, text, report)
+        except SCOPE_ERRORS as exc:
             print(f"clichefix: {exc}", file=sys.stderr)
             return 2
     if args.html:
