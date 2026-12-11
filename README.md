@@ -1,4 +1,4 @@
-# clichefix
+# clichefix — Python library for finding LLM cliches in English text
 
 clichefix is a Python library that finds the stock phrases that make LLM-written text sound templated.
 
@@ -8,33 +8,83 @@ clichefix does that read-through for you. It shows where the text sounds like an
 
 > **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
 
-![The clichefix web page: paste a draft, see the highlighted phrases and the score, swap stock words](docs/img/demo.gif)
-
-## Install
-
 ```bash
-pip install git+https://github.com/KazKozDev/clichefix     # not on PyPI yet
+pip install git+https://github.com/KazKozDev/clichefix
 ```
 
-Needs Python 3.11 or newer. For coloured output use `pip install 'clichefix[rich] @ git+https://github.com/KazKozDev/clichefix'`. To work on clichefix itself: `pip install -e ".[dev]"` from a clone.
+![The clichefix web page: a draft is pasted, stock phrases are highlighted with a score, a menu swaps stock words and the score drops](https://raw.githubusercontent.com/KazKozDev/clichefix/main/docs/img/demo.gif)
 
-To use the web page without a terminal, download the repository and double-click:
+Offline by default · 292 markers with reasons · Open source
 
-- macOS: `start-clichefix.command` (the first time: right-click, Open)
-- Windows: `start-clichefix.bat` (not tested yet)
-- Linux: run `./start-clichefix.sh`
+---
 
-It opens the page in your browser and uploads nothing ([docs/web.md](docs/web.md)). Without Python or internet it opens the ready-made `clichefix.html` from the same folder.
+## Quick start
 
-## Use
+```bash
+pip install git+https://github.com/KazKozDev/clichefix
+```
 
-Most of the time you need one command. It prints every flagged place with the reason and a plainer wording, then the score.
+This adds the `clichefix` command. It is not on PyPI yet.
 
 ```bash
 clichefix check draft.txt
 ```
 
-Other commands, by purpose (click to open):
+It prints every flagged place with the reason and a plainer wording, then a score from 0 (clean) to 100. Texts under 150 words get a warning: the score is less reliable.
+
+## Clean up a draft you wrote with ChatGPT or Claude
+
+You used an LLM and the text sounds templated. Check it, look at the safe fixes, apply them, then edit the rest by hand.
+
+```bash
+clichefix check draft.txt                    # every flagged place, with a reason and a plainer wording
+clichefix check draft.txt --diff             # show the safe fixes, change nothing
+clichefix check draft.txt --fix              # apply them: invisible characters, no-break spaces, utm_* in links
+clichefix check draft.md --fix-words --diff  # swap stock words for plain ones (leverage -> use)
+```
+
+To work in a browser instead, `clichefix export-web clichefix.html` writes one offline page that does the same. Without a terminal, see "Web page without a terminal" at the bottom.
+
+## Stop LLM cliches from reaching your docs and pull requests
+
+You want a check that runs without you. Locally:
+
+```bash
+clichefix check docs/ --fail-above 60                    # exit code 1 if a file scores above 60
+clichefix check README.md --diff-base origin/main        # count only the lines this pull request changed
+git log -1 --format=%B | clichefix check --commit-msg    # a commit message
+```
+
+In GitHub Actions (there is no release tag yet, so it uses `main`):
+
+```yaml
+- uses: actions/checkout@v4
+  with: {fetch-depth: 0}
+- uses: KazKozDev/clichefix@main
+  with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
+```
+
+`format: github` marks the flagged lines in the pull request. Add `check-commits: true` in a separate step to check every commit message: inside one step, a failed files check stops the rest. pre-commit hooks `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` are in `.pre-commit-hooks.yaml`.
+
+## Make the model avoid its own cliches in the next prompt
+
+You asked a model to rewrite the text and you want it to stop reaching for the same words.
+
+```bash
+clichefix check draft.txt --anti-prompt
+```
+
+```text
+Write like a person, not a template.
+Do not use these words and phrases: 'in today's fast-paced', 'leverage', 'seamless', 'empowers teams to', 'unlock', 'crucial', 'robust', 'moreover'.
+Keep the tone plain; no enthusiasm, apologies or reassurance phrases.
+```
+
+Paste that into your next prompt. The list is built from what the check found in your text. Coding agents can call clichefix themselves through an MCP server (`clichefix mcp`), a Claude Code plugin or a Cursor rule: [docs/agents.md](docs/agents.md).
+
+## All commands
+
+By purpose (click to open):
 
 <details>
 <summary><b>Check</b></summary>
@@ -119,42 +169,13 @@ print(analyze("Let's delve into the rich tapestry of...").score)
 
 </details>
 
-## Settings
+## How it works
 
-To set your own defaults, put a `.clichefix.toml` file in your project (`clichefix init` creates one), or a `[tool.clichefix]` table in `pyproject.toml`:
+clichefix hides code, block quotes and URLs, then matches 292 dictionary markers against the text: words with their inflections, phrases and patterns. Each marker has a weight and an evidence grade from A (measured) to D (from memory). Eight whole-text detectors add what no single word shows: sentence rhythm, structure, repetition, vocabulary spread, concreteness, technical traces, syntax, and counter-signals that count in favour of a human text. Weights add up per category, with a penalty for repeats, and become the score. The formula is in [docs/scoring.md](docs/scoring.md).
 
-```toml
-mode = "docs"                          # kind of text: general, business, fiction, social, docs, or "auto" to guess
-era = "gpt5"                           # which model wrote the texts (gpt4, gpt4o, gpt5, gpt6), or a date like 2025-03
-fail_above = 40                        # exit code 1 above this score
-skip_quotes = "block"                  # "none", "block" (lines starting with >) or "all" (also quoted passages)
-disable = ["lex-moreover", "format"]   # marker ids or categories to switch off
-allow = ["robust", "game plan"]        # words that are never flagged
+```text
+text → hide code and quotes → match markers + run detectors → weights per category → score 0–100 + report
 ```
-
-Skip text with `<!-- clichefix: off -->` ... `<!-- clichefix: on -->`, or `clichefix: ignore` on one line (`clichefix: ignore-next` for the next one). Code and block quotes are skipped by default.
-
-## Automatic checks
-
-To check texts in every pull request, add the GitHub Action:
-
-```yaml
-- uses: actions/checkout@v4
-  with: {fetch-depth: 0}                # needed for diff-base and check-commits
-- uses: KazKozDev/clichefix@main        # no release tag yet
-  with:
-    paths: "docs README.md"
-    fail-above: 60
-    format: github                      # annotations on the changed lines
-    diff-base: origin/main              # only lines changed in the pull request
-    check-pr-body: true                 # also the pull request description
-```
-
-Add `check-commits: true` to also check every commit message. Give it a separate step: inside one step, a failed files check stops the rest.
-
-To check before every commit, use the pre-commit hooks `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` (the commit message).
-
-For coding agents there are a Claude Code plugin, a Cursor rule and an MCP server: [docs/agents.md](docs/agents.md).
 
 ## Does the score mean anything?
 
@@ -180,10 +201,96 @@ We ran four similar tools on the same texts. The number is the AUC, as above.
 
 A low number does not mean the others are bad: they answer a different question (is there filler in the text, whoever wrote it). clichefix was tuned on part of these texts, which is why its number has a star. Details: [docs/comparison.md](docs/comparison.md).
 
-## More
+## Configuration
 
-[Detectors](docs/detectors.md) · [output format](docs/json-output.md) · [architecture](docs/architecture.md) · [marker format](docs/marker-schema.md) · [evidence behind the dictionary](docs/evidence-base.md)
+Put `.clichefix.toml` in your project (`clichefix init` creates one) or a `[tool.clichefix]` table in `pyproject.toml`.
 
-## License
+| Option | Default | What it does |
+|---|---|---|
+| `mode` | `general` | kind of text: `general`, `business`, `fiction`, `social`, `docs`, or `auto` to guess |
+| `era` | none | which model wrote the text (`gpt4`, `gpt4o`, `gpt5`, `gpt6`) or a date like `2025-03`; markers of other eras count less |
+| `fail_above` | none | exit code 1 above this score |
+| `skip_quotes` | `block` | `none`, `block` (lines starting with `>`) or `all` (also quoted passages) |
+| `detectors` | `true` | whole-text detectors on or off |
+| `disable` | `[]` | marker ids, categories or signal ids to switch off |
+| `allow` | `[]` | words and phrases that are never flagged |
+| `dictionary` | none | folder with your own marker YAML files |
+| `grammar` | `false` | grammar signals; needs `clichefix[nlp]` |
+| `classifier` | `false` | extra estimate from a ready-made classifier, not part of the score; needs `clichefix[classifier]` and a model on disk |
 
-MIT, see [LICENSE](LICENSE). The evaluation texts in `eval/corpus/` are not in the repository and keep their own licences.
+```toml
+mode = "docs"                          # kind of text: general, business, fiction, social, docs, or "auto" to guess
+era = "gpt5"                           # which model wrote the texts (gpt4, gpt4o, gpt5, gpt6), or a date like 2025-03
+fail_above = 40                        # exit code 1 above this score
+skip_quotes = "block"                  # "none", "block" (lines starting with >) or "all" (also quoted passages)
+disable = ["lex-moreover", "format"]   # marker ids or categories to switch off
+allow = ["robust", "game plan"]        # words that are never flagged
+```
+
+Skip text with `<!-- clichefix: off -->` ... `<!-- clichefix: on -->`, or `clichefix: ignore` on one line (`clichefix: ignore-next` for the next one). Code and block quotes are skipped by default.
+
+### Environment variables
+
+| Variable | Required | What it does |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | only for `clichefix rewrite` | the optional LLM rewrite sends the text to the Anthropic API with your key |
+| `CLICHEFIX_REWRITE_MODEL` | no | model for `clichefix rewrite` (default `claude-sonnet-5-5`) |
+
+## Requirements
+
+- Python 3.11 or newer
+- macOS or Linux (CI runs on Linux with Python 3.11 and 3.12; the author runs it on macOS)
+- English text
+- optional extras: `clichefix[rich]` (colours), `clichefix[nlp]` (spaCy grammar), `clichefix[classifier]`
+
+## Limitations
+
+- It is an editing aid, not an AI detector. The score shows how templated a text sounds, not who wrote it.
+- English only. Fiction is the weakest kind of text; some LLMs are caught far better than others.
+- There is no clean accuracy test yet: the held-back part was seen while the tool was built (see above).
+- Most markers have little data behind them, so their weights come from published word lists.
+- Windows, the `.bat` launcher and the Cursor rule are untested.
+- It is not on PyPI yet.
+
+<details>
+<summary>Manual installation, web page without a terminal, development setup</summary>
+
+### From source
+
+```bash
+git clone https://github.com/KazKozDev/clichefix
+cd clichefix
+pip install -e ".[dev]"
+```
+
+For colours: `pip install 'clichefix[rich] @ git+https://github.com/KazKozDev/clichefix'`.
+
+### Web page without a terminal
+
+Download the repository and double-click:
+
+- macOS: `start-clichefix.command` (the first time: right-click, Open)
+- Windows: `start-clichefix.bat` (not tested yet)
+- Linux: run `./start-clichefix.sh`
+
+It opens the page in your browser and uploads nothing ([docs/web.md](docs/web.md)). Without Python or internet it opens the ready-made `clichefix.html` from the same folder.
+
+### Development
+
+```bash
+pytest && ruff check . && mypy src
+```
+
+</details>
+
+---
+
+<div align="center">
+
+![macOS](https://img.shields.io/badge/macOS-333?style=flat-square&logo=apple&logoColor=fff) ![Linux](https://img.shields.io/badge/Linux-333?style=flat-square&logo=linux&logoColor=fff)
+
+[![Tests](https://github.com/KazKozDev/clichefix/actions/workflows/ci.yml/badge.svg)](https://github.com/KazKozDev/clichefix/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+
+[Issues](https://github.com/KazKozDev/clichefix/issues) · [License](LICENSE) · [Architecture](docs/architecture.md) · [Detectors](docs/detectors.md) · [Output format](docs/json-output.md) · [Marker format](docs/marker-schema.md) · [Evidence](docs/evidence-base.md) · [Agents](docs/agents.md) · [LinkedIn](https://www.linkedin.com/in/kazkozdev)
+
+</div>
