@@ -12,6 +12,19 @@ Everything here runs from `eval/`. The texts themselves are git-ignored, because
 
 The split is 70% `dev` and 30% `holdout`, by a hash of the task or file, so one task never lands on both sides. Weights, bands and constants are fitted on `dev` only.
 
+## What the score means in numbers
+
+Numbers for the part used to tune the tool (119 human texts, 133 model texts), model texts counted as the positive class.
+
+![Share of human and model texts flagged at score 15, 40 and 70, with 95% intervals](img/scores.jpg)
+
+- **A low score proves nothing.** Nearly half of human texts score 15 or more.
+- **A high score is worth a look, not an accusation.** Only 6% of human texts score 40 or more.
+- **Some LLMs are caught far better than others.** 66% of DeepSeek and Gemini texts score 40 or more, but only 29–38% of Claude, GPT and Grok texts. Texts written with "avoid clichés" in the prompt still reach 40 half the time.
+- **The test is not clean.** AUC is 0.82 on the tuning part (0.5 is a coin flip, 1 is perfect). On a held-back part it was 0.75, but we had seen that part while building the tool, so treat it as an estimate.
+- **Fiction is the hardest type of text.** Strongest on academic and social writing (AUC 0.92 and 0.88), weakest on fiction (0.78).
+- **Non-native writers** were not flagged more often (4% against 7% at score 40), but that rests on 23 essays.
+
 ## The checks
 
 | question | command |

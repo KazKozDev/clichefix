@@ -4,6 +4,8 @@ State on 10 December 2026. Stars, licences and dates come from the GitHub API, f
 
 "Run on our corpus" means we ran the tool on the same texts as clichefix. "Not run" means we read about it only.
 
+![Comparison with similar tools: form, score, fixes and AUC on our corpus](img/comparison.jpg)
+
 ## Tools that check or score text
 
 | tool | stars | licence | form | score | fixes text itself | run on our corpus |
