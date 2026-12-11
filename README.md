@@ -157,7 +157,6 @@ pytest && ruff check . && mypy src
 
 [![Tests](https://github.com/KazKozDev/clichefix/actions/workflows/ci.yml/badge.svg)](https://github.com/KazKozDev/clichefix/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue?style=flat-square) [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
-[Issues](https://github.com/KazKozDev/clichefix/issues) · [License](LICENSE) · [Architecture](docs/architecture.md) · [Accuracy](docs/corpus-checks.md) · [Comparison](docs/comparison.md) · [Detectors](docs/detectors.md) · [Agents](docs/agents.md)
-<!-- TODO(user): add your LinkedIn link at the end of this row -->
+[Issues](https://github.com/KazKozDev/clichefix/issues) · [License](LICENSE) · [Architecture](docs/architecture.md) · [Accuracy](docs/corpus-checks.md) · [Comparison](docs/comparison.md) · [Detectors](docs/detectors.md) · [Agents](docs/agents.md) · [LinkedIn](https://www.linkedin.com/in/kazkozdev)
 
 </div>
