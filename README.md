@@ -10,8 +10,6 @@ clichefix does that read-through for you. It shows where the text sounds like an
 
 ![The clichefix web page: paste a draft, see the highlighted phrases and the score, swap stock words](docs/img/demo.gif)
 
-The picture is the web page: one file that runs in your browser and uploads nothing. The command line does the same and more.
-
 ## Install
 
 ```bash
