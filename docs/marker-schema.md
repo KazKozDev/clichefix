@@ -25,6 +25,4 @@ Rules enforced by tests:
 - every bundled marker has a `suggestion`, and `(delete)` / `(rephrase)` are the only parenthesised forms;
 - every `exclude` / allowlist context contains the marker's word, and allowlist entries name real markers.
 
-Families group one phenomenon recorded in several forms (e.g. all "not X but Y" variants).
-Scoring does not dedupe them yet: repeating a device is meant to weigh more, not less.
-A repetition detector will handle that (see `detectors/repetition.py`).
+A family groups one phenomenon written in several forms (for example all "not X but Y" variants). Scoring does not merge them: repeating a device is meant to weigh more, not less (see the repeat penalty in [scoring.md](scoring.md)).
