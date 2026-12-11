@@ -1,8 +1,10 @@
 # clichefix
 
-Finds the phrases that make a text sound like AI ("delve into", "a rich tapestry") and shows what to write instead.
+clichefix is a Python library that keeps text written with an LLM from sounding templated.
 
-It can also fix some of them for you, and make a "don't use these words" list for your next prompt.
+Such text is easy to spot: the same stock phrases keep coming back. Readers notice them and trust the text less, as if the author did not put in the effort. Reading a draft for these by eye is slow, and after a while you stop seeing them yourself.
+
+clichefix does that read-through for you. It shows where the text sounds like an LLM and suggests plainer wording. Then you edit the text yourself, or ask the model to rewrite it using a "do not use these words" list that clichefix makes. It can also apply the safe fixes for you.
 
 > **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
 
