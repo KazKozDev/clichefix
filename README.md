@@ -2,18 +2,28 @@
 
 Finds stock phrases, formatting habits and structural patterns typical of LLM-written English, says why each one stands out, and suggests a plainer wording. It can also apply safe fixes and write an instruction that tells the model what to avoid.
 
-> **An editing aid, not an AI detector.** The score shows how templated a text sounds. It does not prove who wrote it. Use it on your own drafts, not to accuse anyone.
+> **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
+
+Take a draft:
 
 ```text
-$ clichefix check draft.txt
-In today's fast-paced (phrasal): Empty opener that says nothing.  ->  (delete) start with the actual topic
-crucial (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  important, needed
-leverage (lexical): Verb from the LLM vocabulary: used far more than in human writing.  ->  use
-...
-Score: 71/100 (strong), 22 words, 10 hits
+In today's fast-paced world, it is crucial to leverage robust tools.
 ```
 
-The score runs from 0 (clean) to 100. Texts under 150 words are less reliable.
+```bash
+clichefix check draft.txt
+```
+
+```text
+In today's fast-paced (phrasal): Empty opener that says nothing.  ->  (delete) start with the actual topic
+fast-paced (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  busy, fast
+crucial (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  important, needed
+leverage (lexical): Verb from the LLM vocabulary: used far more than in human writing.  ->  use
+robust (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  strong, reliable
+Score: 43/100 (noticeable), 11 words, 5 hits
+```
+
+Each line is a flagged place: the text, its kind, the reason and a plainer wording. The score runs from 0 (clean) to 100; under 150 words it is less reliable.
 
 ## Install
 
