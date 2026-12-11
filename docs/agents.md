@@ -8,13 +8,12 @@ The repository is also a plugin marketplace (`.claude-plugin/marketplace.json`) 
 a skill that tells the agent when and how to check prose, and the MCP server (`clichefix mcp`, see [mcp.md](mcp.md)).
 
 ```bash
-pip install clichefix        # the plugin's MCP server runs this command
+pip install git+https://github.com/KazKozDev/clichefix    # the plugin's MCP server runs `clichefix mcp`, so it must be on PATH
 claude plugin marketplace add KazKozDev/clichefix
 claude plugin install clichefix@clichefix
 ```
 
-The marketplace is this repository, `KazKozDev/clichefix` on GitHub. `claude plugin validate .` and
-`claude plugin validate ./plugins/clichefix` pass; installing from the real GitHub marketplace worked on 11 December 2026 (`marketplace add` and `install`, status enabled). The plugin's MCP server runs `clichefix mcp`, so `clichefix` must be on PATH: until the package is on PyPI, install it from this repository.
+Tried on 11 December 2026: `marketplace add` and `install` from GitHub worked and the plugin showed as enabled. `claude plugin validate` passes for the marketplace and the plugin.
 
 ## Cursor: rule and MCP
 
@@ -28,7 +27,7 @@ For the MCP tools, add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (
 {"mcpServers": {"clichefix": {"command": "clichefix", "args": ["mcp"]}}}
 ```
 
-The file formats come from Cursor's public docs and community guides; not tried in Cursor itself.
+Not tried in Cursor itself: the file formats come from Cursor's public docs and community guides.
 
 ## Any agent: AGENTS.md
 

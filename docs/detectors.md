@@ -1,5 +1,24 @@
 # Detectors (whole-text checks)
 
+## In short
+
+Words and phrases are flagged one by one by the dictionary. Detectors look at the text as a whole and report what no single word shows:
+
+| group | what it notices |
+|---|---|
+| rhythm | sentences or paragraphs that are all about the same length |
+| structure | lists of three ("X, Y, and Z"), paragraphs that all open with *Moreover*, one-line punchline paragraphs, the stock essay scheme (intro, First/Second/Third, conclusion), a moral at the end of every paragraph |
+| repetition | "not just X, but Y" again and again; the same five-word phrases coming back |
+| specificity | almost no numbers or names: the text stays abstract |
+| technical | many em dashes, mixed straight and curly quotes, Title Case headings |
+| syntax | many comma-led "-ing" clauses (grammar group: the same with spaCy, plus nominalizations and agentless passives) |
+| human | plain constructions (*very, perhaps, in order to*) count *against* the score |
+| diversity | vocabulary that repeats words *less* than people do |
+
+Each one adds a small weight to the score, or removes some (human). The full rules and thresholds follow.
+
+## Reference
+
 Detectors look at the text as a whole, not at single words. They return either a `Match` (a span
 that can be highlighted) or a `Signal` (a measurement with no single location, e.g. even rhythm).
 A `Signal` adds `weight * 3` to the weighted density; a negative weight (counter-signal) lowers it.
