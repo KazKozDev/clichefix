@@ -183,7 +183,7 @@ A Claude Code plugin (skill + MCP server), a Cursor rule (`clichefix init --curs
       with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
     # checkout with fetch-depth: 0 so that diff-base can see the base branch
 
-For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files). A second hook, `clichefix-commit-msg` (stage `commit-msg`), checks the commit message; in the Action, `check-commits: true` checks each commit of a pull request (checkout with `fetch-depth: 0`). Both pre-commit hooks were run from this GitHub repository on 11 December 2026 (a bad file and a bad commit message fail, a plain one passes); the Action's `check-commits` step has not run in a real pull request yet.
+For pre-commit, use the hook in `.pre-commit-hooks.yaml` (checks the staged `.md`, `.txt`, `.rst` files). A second hook, `clichefix-commit-msg` (stage `commit-msg`), checks the commit message; in the Action, `check-commits: true` checks each commit of a pull request (checkout with `fetch-depth: 0`). Both pre-commit hooks were run from this GitHub repository on 11 December 2026 (a bad file and a bad commit message fail, a plain one passes); the Action (files with annotations, PR description, each commit message) was run in a real pull request the same day.
 
 ## Layout
 
