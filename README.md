@@ -4,27 +4,6 @@ Finds stock phrases, formatting habits and structural patterns typical of LLM-wr
 
 > **An editing aid, not an AI detector.** The score shows how templated a text sounds, not who wrote it.
 
-Take a draft:
-
-```text
-In today's fast-paced world, it is crucial to leverage robust tools.
-```
-
-```bash
-clichefix check draft.txt
-```
-
-```text
-In today's fast-paced (phrasal): Empty opener that says nothing.  ->  (delete) start with the actual topic
-fast-paced (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  busy, fast
-crucial (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  important, needed
-leverage (lexical): Verb from the LLM vocabulary: used far more than in human writing.  ->  use
-robust (lexical): Adjective from the LLM vocabulary: inflated or empty evaluation.  ->  strong, reliable
-Score: 43/100 (noticeable), 11 words, 5 hits
-```
-
-Each line is a flagged place: the text, its kind, the reason and a plainer wording. The score runs from 0 (clean) to 100; under 150 words it is less reliable.
-
 ## Install
 
 ```bash
