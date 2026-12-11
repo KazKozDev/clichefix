@@ -14,7 +14,7 @@ from .detectors import run_all
 from .dictionary import dictionary_version, load_markers
 from .eras import apply_era, resolve_era
 from .matcher import find_matches
-from .models import CATEGORIES, Report
+from .models import CATEGORIES, Report, Signal
 from .modes import AUTO, apply_mode, detect_mode
 from .scoring import SHORT_TEXT_WORDS, contributions, label_for, score_matches
 
@@ -60,7 +60,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
     markers = load_markers(dictionary_dir)
     checked = mask_excluded(text, skip_quotes)  # same length as text, excluded spans blanked
     matches = find_matches(checked, markers)
-    signals = []
+    signals: list[Signal] = []
     if detectors:
         nlp = None
         if grammar:

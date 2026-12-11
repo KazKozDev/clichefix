@@ -20,7 +20,7 @@ from .modes import load_modes
 from .report.formats import github_annotations, sarif
 from .report.html import render_html
 from .report.jsonout import envelope, to_dict
-from .report.terminal import render_terminal
+from .report.terminal import print_table, render_terminal
 from .scoring import SHORT_TEXT_WORDS
 
 NOTE = ("clichefix shows where text sounds like typical LLM output. "
@@ -260,15 +260,10 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
     elif fmt == "sarif":
         print(json.dumps(sarif([(str(p), t, r) for p, r, t in results]), ensure_ascii=False, indent=2))
     else:
-        from rich.console import Console
-        from rich.table import Table
-
-        table = Table(title=f"{base or 'files'}: {len(results)} files, worst first")
-        for col, right in (("file", False), ("score", True), ("label", False), ("words", True), ("hits", True)):
-            table.add_column(col, justify="right" if right else "left")
-        for p, r, _ in sorted(results, key=lambda x: -x[1].score):
-            table.add_row(str(p.relative_to(base)) if base else str(p), str(r.score), r.label, str(r.words), str(len(r.matches)))
-        Console().print(table)
+        rows = [(str(p.relative_to(base)) if base else str(p), str(r.score), r.label, str(r.words), str(len(r.matches)))
+                for p, r, _ in sorted(results, key=lambda x: -x[1].score)]
+        print_table(f"{base or 'files'}: {len(results)} files, worst first",
+                    [("file", False), ("score", True), ("label", False), ("words", True), ("hits", True)], rows)
         short = sum(r.words < SHORT_TEXT_WORDS for _, r, _ in results)
         if short:
             print(f"{short} file(s) are under {SHORT_TEXT_WORDS} words: their score is less reliable.")

@@ -11,7 +11,20 @@ model what to avoid next time.
 
 ## Install
 
-    pip install -e ".[dev]"
+    pip install -e ".[dev]"      # dev also installs rich; for colours alone: pip install 'clichefix[rich]'
+
+## No terminal? One click
+
+Download or copy the whole folder, then double-click:
+
+- **macOS:** `start-clichefix.command` (the first time: right-click, Open)
+- **Windows:** `start-clichefix.bat`
+- **Linux:** `./start-clichefix.sh`
+
+It opens the clichefix web page in your browser: paste a text, see the marked places and the score. Nothing is uploaded.
+It needs Python 3.11+ and installs the one dependency (PyYAML) into its own folder `~/.clichefix-app`, not into your
+system Python. With no Python or no internet it opens the ready-made `clichefix.html` from the same folder, which needs
+nothing. (The `.bat` file has not been tried on Windows yet.)
 
 ## Use
 

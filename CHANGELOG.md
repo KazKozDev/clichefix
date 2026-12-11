@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- One-click start: `start-clichefix.command` (macOS), `.bat` (Windows, untested), `.sh` (Linux) build and open the web page, install PyYAML into `~/.clichefix-app` if missing, and fall back to the committed ready-made `clichefix.html` without Python.
+- Packaging: version written once (`__init__.py`, read by hatch), `py.typed`, `rich` is now the optional extra `clichefix[rich]` (plain-text output without it), `mypy src` in CI.
 - `eval/corpus_fresh/`: separate 40-text check set (20 human, 20 DeepSeek, new tasks), `--corpus` option for `build_meta.py` and `run_eval.py`. First read: AUC 0.841 (95% interval 0.71-0.96).
 - Project skeleton: dictionary, matcher, scoring, CLI.
 - Term exclusions: `exclude` field and `data/terms_allowlist.yaml` ("robust standard errors" is not flagged).

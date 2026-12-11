@@ -102,3 +102,19 @@ def test_short_text_warning_in_terminal_and_html(tmp_path, capsys):
     assert main(["check", str(f), "--no-config", "--html", str(html)]) == 0
     assert "less reliable" in capsys.readouterr().out
     assert "less reliable" in html.read_text()
+
+
+def test_terminal_output_works_without_rich(tmp_path, capsys, monkeypatch):
+    from clichefix.report import terminal
+
+    monkeypatch.setattr(terminal, "Console", None)  # what happens when rich is not installed
+    f = tmp_path / "t.txt"
+    f.write_text(BAD)
+    assert main(["check", str(f), "--no-config"]) == 0
+    out = capsys.readouterr().out
+    assert "share of score" in out and "Score:" in out and "\x1b[" not in out
+    folder = tmp_path / "docs"
+    folder.mkdir()
+    (folder / "a.txt").write_text(BAD)
+    assert main(["check", str(folder), "--no-config"]) == 0
+    assert "worst first" in capsys.readouterr().out

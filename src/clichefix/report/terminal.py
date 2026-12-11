@@ -2,16 +2,86 @@
 
 from __future__ import annotations
 
-from rich.console import Console
-from rich.table import Table
-from rich.text import Text
+from collections.abc import Sequence
 
 from ..models import Report
+
+try:  # rich is optional: `pip install clichefix[rich]` for colours; without it the output is plain text
+    from rich.console import Console
+    from rich.table import Table
+    from rich.text import Text
+except ImportError:  # pragma: no cover - depends on the environment
+    Console = Table = Text = None  # type: ignore[assignment,misc]
 
 NOTE = "Editing aid, not an AI detector: the score shows how templated the text sounds."
 
 
+def have_rich() -> bool:
+    return Console is not None
+
+
+def print_table(title: str, columns: Sequence[tuple[str, bool]], rows: Sequence[Sequence[str]]) -> None:
+    """Print a table; `columns` are (name, right-aligned). Plain aligned text when rich is missing."""
+    if have_rich():
+        table = Table(title=title)
+        for name, right in columns:
+            table.add_column(name, justify="right" if right else "left")
+        for row in rows:
+            table.add_row(*row)
+        Console().print(table)
+        return
+    widths = [max(len(name), *(len(r[i]) for r in rows)) if rows else len(name) for i, (name, _) in enumerate(columns)]
+
+    def line(cells: Sequence[str]) -> str:
+        return "  ".join(c.rjust(w) if right else c.ljust(w)
+                         for c, w, (_, right) in zip(cells, widths, columns, strict=True)).rstrip()
+    print(f"\n{title}")
+    print(line([name for name, _ in columns]))
+    print("  ".join("-" * w for w in widths))
+    for row in rows:
+        print(line(row))
+
+
 def render_terminal(text: str, report: Report) -> None:
+    if not have_rich():
+        _render_plain(text, report)
+        return
+    _render_rich(text, report)
+
+
+def _shares(report: Report, items) -> list[tuple[str, str, str]]:
+    pushing_up = sum(v for v in report.category_scores.values() if v > 0)
+    return [(name, f"{dens:.2f}", f"{100 * dens / pushing_up:.0f}%" if dens > 0 and pushing_up else "counts in favour")
+            for name, dens in items]
+
+
+def _render_plain(text: str, report: Report) -> None:
+    print(text)
+    print_table("By category (weighted hits per 1000 words)",
+                [("category", False), ("density", True), ("share of score", True)],
+                _shares(report, sorted(report.category_scores.items(), key=lambda kv: -kv[1])))
+    if report.contributions:
+        print_table("Biggest contributors (marker or whole-text signal)",
+                    [("id", False), ("density", True), ("share of score", True)],
+                    _shares(report, list(report.contributions.items())[:8]))
+    print()
+    for m in report.matches:
+        hint = f"  ->  {m.suggestion}" if m.suggestion else ""
+        print(f"{m.text} ({m.category}): {m.explanation_en}{hint}")
+    for sig in report.signals:
+        sign = "-" if sig.weight < 0 else "+"
+        print(f"{sign} {sig.id} ({sig.category}, value {sig.value}, threshold {sig.threshold}): {sig.explanation_en}")
+    print(f"\nScore: {report.score}/100 ({report.label}), {report.words} words, {len(report.matches)} hits "
+          f"(dictionary {report.dictionary_version})")
+    for warning in report.warnings:
+        print(f"Warning: {warning}")
+    if report.ai_likelihood is not None:
+        print(f"Classifier: {report.ai_likelihood:.2f} estimated probability of AI text "
+              f"({report.classifier_model}); separate from the score, a black box, not proof")
+    print(NOTE)
+
+
+def _render_rich(text: str, report: Report) -> None:
     console = Console()
     out = Text(text)
     for m in report.matches:

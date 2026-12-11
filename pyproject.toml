@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "clichefix"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Highlights stylistic clichés typical of LLM-written English text. An editing aid, not an AI detector."
 readme = "README.md"
 license = "MIT"
@@ -24,11 +24,11 @@ classifiers = [
 ]
 dependencies = [
     "PyYAML>=6.0",
-    "rich>=13.0",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5"]
+rich = ["rich>=13.0"]  # coloured terminal output; without it the output is plain text
+dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "rich>=13.0", "types-PyYAML"]
 nlp = ["spacy>=3.7"]
 perplexity = ["transformers>=4.40", "torch>=2.2"]
 classifier = ["transformers>=4.40", "torch>=2.2"]
@@ -36,11 +36,18 @@ classifier = ["transformers>=4.40", "torch>=2.2"]
 [project.scripts]
 clichefix = "clichefix.cli:main"
 
+[tool.hatch.version]
+path = "src/clichefix/__init__.py"  # the one place the version is written
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/clichefix"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true  # spacy, torch and transformers are optional extras
 
 [tool.ruff]
 line-length = 100

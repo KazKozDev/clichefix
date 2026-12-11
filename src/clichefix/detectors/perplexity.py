@@ -64,7 +64,7 @@ def load_model(name: str = DEFAULT_MODEL):
     except (OSError, ValueError) as exc:
         raise PerplexityUnavailable(f"language model {name!r} not found. {INSTALL_HINT}") from exc
     device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model.to(device).eval()
+    model.to(device).eval()  # type: ignore[arg-type]
     return tok, model, device
 
 

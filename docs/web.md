@@ -2,7 +2,8 @@
 
 `clichefix export-web clichefix.html` writes one self-contained HTML file (about 90 KB): paste a draft, see the marked
 places with the reason on hover, a 0-100 score and a table of the strongest hits. Open it by double-click or host it as a
-static page.
+static page. The repository root holds a ready-made copy, `clichefix.html` (a test fails when it is out of date), and
+`start-clichefix.command` / `.bat` / `.sh` that build a fresh one and open it.
 
 - **Nothing is uploaded.** The dictionary and a JavaScript port of the matcher and score formula are inside the file. The page
   has no network code and a Content-Security-Policy that forbids connections (`default-src 'none'`), so a browser would

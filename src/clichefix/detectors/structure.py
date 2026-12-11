@@ -108,8 +108,8 @@ def detect(text: str) -> list[Match | Signal]:
                 "Many one-line punchline paragraphs."))
     if len(paras) >= 4:
         announce = bool(ANNOUNCE.search(paras[0]))
-        ordinals = {re.sub(r"ly$", "", m.group(0).lower()) for p in paras[1:-1]
-                    if (m := ORDINAL.match(p))}
+        ordinals = {re.sub(r"ly$", "", om.group(0).lower()) for p in paras[1:-1]
+                    if (om := ORDINAL.match(p))}
         closing = bool(CLOSING.match(paras[-1]))
         parts = announce + (len(ordinals) >= 3) + closing
         if parts == 3 or (parts == 2 and len(ordinals) >= 3):
@@ -120,10 +120,10 @@ def detect(text: str) -> list[Match | Signal]:
     long_paras = [p for p in paras if len(sentences(p)) >= 3]
     if len(long_paras) >= 4:
         morals = sum(bool(MORAL.match(sentences(p)[-1])) for p in long_paras) / len(long_paras)
-        for limit, weight in ((0.6, 2.0), (0.4, 1.0)):
-            if morals >= limit:
+        for moral_limit, moral_weight in ((0.6, 2.0), (0.4, 1.0)):
+            if morals >= moral_limit:
                 out.append(_signal(
-                    "str-paragraph-morals", "paragraph-morals", weight, "D", morals, limit,
+                    "str-paragraph-morals", "paragraph-morals", moral_weight, "D", morals, moral_limit,
                     "Most paragraphs end in a summing-up sentence (This shows..., Ultimately...): "
                     "a mini-conclusion by template."))
                 break
