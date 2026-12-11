@@ -10,7 +10,7 @@ clichefix does that read-through for you. It shows where the text sounds like an
 
 ![The clichefix web page: paste a draft, see the highlighted phrases and the score, swap stock words](docs/img/demo.gif)
 
-The web page above is one file that runs in your browser; nothing is uploaded. The command line does the same and more (see Use).
+The picture is the web page: one file that runs in your browser and uploads nothing. The command line does the same and more.
 
 ## Install
 
@@ -18,20 +18,27 @@ The web page above is one file that runs in your browser; nothing is uploaded. T
 pip install git+https://github.com/KazKozDev/clichefix     # not on PyPI yet
 ```
 
-Add `[rich]` for coloured output. For development: `pip install -e ".[dev]"` from a clone.
+Needs Python 3.11 or newer. Add `[rich]` for coloured output. For development: `pip install -e ".[dev]"` from a clone.
 
 ## No terminal?
 
-Double-click `start-clichefix.command` (macOS, first time: right-click, Open), `start-clichefix.bat` (Windows, untested) or run `./start-clichefix.sh` (Linux). It opens a web page in your browser; nothing is uploaded ([docs/web.md](docs/web.md)).
-It needs Python 3.11+. Without Python or internet it opens the ready-made `clichefix.html` from the same folder.
+You can use the web page without a terminal. Download the repository and double-click:
+
+- macOS: `start-clichefix.command` (the first time: right-click, Open)
+- Windows: `start-clichefix.bat` (not tested yet)
+- Linux: run `./start-clichefix.sh`
+
+It opens the page in your browser and uploads nothing ([docs/web.md](docs/web.md)). Without Python or internet it opens the ready-made `clichefix.html` from the same folder.
 
 ## Use
+
+Most of the time you need one command. It prints every flagged place with the reason and a plainer wording, then the score.
 
 ```bash
 clichefix check draft.txt
 ```
 
-More commands, by group (click to open):
+Other commands, by purpose (click to open):
 
 <details>
 <summary><b>Check</b></summary>
@@ -118,7 +125,7 @@ print(analyze("Let's delve into the rich tapestry of...").score)
 
 ## Settings
 
-Put `.clichefix.toml` in your project (`clichefix init` creates one) or a `[tool.clichefix]` table in `pyproject.toml`:
+To set your own defaults, put a `.clichefix.toml` file in your project (`clichefix init` creates one), or a `[tool.clichefix]` table in `pyproject.toml`:
 
 ```toml
 mode = "docs"                          # general, business, fiction, social, docs, or "auto"
@@ -131,9 +138,9 @@ allow = ["robust", "game plan"]        # words that are never flagged
 
 Skip text with `<!-- clichefix: off -->` ... `<!-- clichefix: on -->`, or `clichefix: ignore` on one line (`clichefix: ignore-next` for the next one). Code and block quotes are skipped by default.
 
-## CI, pre-commit and agents
+## Automatic checks
 
-GitHub Action:
+To check texts in every pull request, add the GitHub Action:
 
 ```yaml
 - uses: actions/checkout@v4
@@ -149,28 +156,32 @@ GitHub Action:
 
 `check-commits: true` checks every commit message, but give it its own step: a failed step stops the job.
 
-pre-commit hooks: `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg`.
+To check before every commit, use the pre-commit hooks `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` (the commit message).
 
-Claude Code plugin, Cursor rule and MCP server: [docs/agents.md](docs/agents.md).
+For coding agents there are a Claude Code plugin, a Cursor rule and an MCP server: [docs/agents.md](docs/agents.md).
 
-## How well does it work
+## Does the score mean anything?
 
-Measured on our own texts: 160 written by people before ChatGPT and 190 from five models. These numbers are for the part used to tune the tool (119 human, 133 model texts).
+We tested it on our own texts: 160 written by people before ChatGPT and 190 written by five LLMs. The numbers below come from the part we used to tune the tool (119 human texts, 133 LLM texts).
 
 ![Share of human and model texts flagged at score 15, 40 and 70, with 95% intervals](docs/img/scores.jpg)
 
-- **A low score proves nothing.** Nearly half of human texts reach 15. A score of 40 or more is rare in human texts (6%): worth a look, not an accusation.
-- **Models differ.** 66% of DeepSeek and Gemini texts reach 40, 29–38% of Claude, GPT and Grok texts.
-- **Not independently tested.** Separation (AUC) is 0.82 on the tuning part and 0.75 on a held-back part that was seen while building the tool.
-- **Weak spots:** fiction. Most of the 292 markers occur fewer than five times in our corpus, so their weights come from published word lists. Non-native writers were not flagged more often (4% against 7% at 40), but that rests on 23 essays.
+- **A low score proves nothing.** Nearly half of human texts reach 15.
+- **A high score is worth a look, not an accusation.** Only 6% of human texts reach 40.
+- **Some LLMs are caught far better than others.** 66% of DeepSeek and Gemini texts reach 40, but only 29–38% of Claude, GPT and Grok texts.
+- **The test is not clean.** The tool tells human and LLM texts apart with an AUC of 0.82 (0.5 is a coin flip, 1 is perfect). On a held-back part it was 0.75, but we had seen that part while building the tool, so treat it as an estimate.
+- **Fiction is the weak spot.** Most of the 292 markers occur fewer than five times in our texts, so their weights come from published word lists.
+- **Non-native writers** were not flagged more often (4% against 7% at score 40), but that rests on 23 essays.
 
 Details: [docs/corpus-checks.md](docs/corpus-checks.md).
 
-## Compared with similar tools
+## How it compares
+
+We ran four similar tools on the same texts. The number is the AUC again.
 
 ![Comparison with similar tools: form, score, fixes and AUC on our corpus](docs/img/comparison.jpg)
 
-A low AUC is not a verdict on the others: they answer a different question (is there filler in this text, whoever wrote it). Details: [docs/comparison.md](docs/comparison.md).
+A low number does not mean the others are bad: they answer a different question (is there filler in the text, whoever wrote it). clichefix was tuned on part of these texts, which is why its number has a star. Details: [docs/comparison.md](docs/comparison.md).
 
 ## More
 
