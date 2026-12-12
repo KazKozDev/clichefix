@@ -75,6 +75,25 @@ By model (AUC, all texts):
 | slopvac | 0.16 | 0.08 | 0.30 | 0.47 | 0.48 |
 | slop-chop | 0.33 | 0.33 | 0.38 | 0.65 | 0.62 |
 
+## On a public benchmark (RAID)
+
+RAID (Dugan et al., ACL 2024) is the shared benchmark that detector papers report on, with one rule: set the threshold so that 5% of the human texts are flagged, then count the model texts above it. `eval/raid_check.py` repeats that rule for clichefix (general mode, no model, no network). Run on 12 December 2026 on **one slice only**: the first Parquet file of the labelled train set (209 MB), which holds the *abstracts* domain and six generators (GPT-2, Llama-chat, Mistral, Mistral-chat, MPT, MPT-chat), 1766 clean human texts. No ChatGPT, GPT-4 or other domains. Threshold: score above 38, which flagged 4.9% of the human texts.
+
+| generator | texts | caught |
+|---|---|---|
+| Llama-chat | 300 | 59% |
+| GPT-2 | 300 | 13% |
+| Mistral-chat | 300 | 13% |
+| MPT | 300 | 9% |
+| MPT-chat | 300 | 8% |
+| Mistral | 300 | 4% |
+| **all** | 1800 | **18%** |
+
+- **Low, and expected.** The dictionary is built from the habits of chat assistants of 2023-2026 (*delve*, *tapestry*, "it's not X, it's Y"). Plain base models (GPT-2, Mistral, MPT) do not write like that, so clichefix sees almost nothing in them. Only Llama-chat, which is tuned to sound like an assistant, is caught often (59%). RAID's texts come from 2023-2024 and older models, so this number is a point of comparison with other detectors, not a measure of how clichefix does on current models; the corpus checks in [corpus-checks.md](corpus-checks.md) are that.
+- **Attacks** (same threshold, 150 model and 150 human texts each, a different sample from the clean 18%, so the comparison is rough). Paraphrase takes the catch rate down to 5%, the one attack that clearly hurts. Misspellings, deleted articles, numbers, paragraph breaks, spacing, case, British spelling and synonym swaps all stay at 19-26%, none below the clean rate.
+- **The homoglyph row is not a detection.** It shows 91% caught, but 100% of the attacked *human* texts are flagged too: RAID swaps so many letters that every text carries many mixed-alphabet words, and the `det-homoglyph` finding fires on all of them. clichefix reports the disguise, not who wrote the text (see [corpus-checks.md](corpus-checks.md)).
+- **Not done.** Other detectors were not run on this slice, so there is no side-by-side table. Nothing was submitted to the RAID leaderboard: that is a public submission and needs the 1.2 GB unlabelled test set. Only English prose is used (Czech, German and code are dropped), and one domain is not RAID's eleven.
+
 ## How to read these numbers
 
 - **This is not a fair test of what the other tools are for.** They look for filler and formulaic patterns in any text and never claim to tell human from model. A human README full of bold labels, or a speech with stock phrases, is a real finding for them. Our measure asks something else: does the score go up for model text?
@@ -93,3 +112,9 @@ python eval/compare_tools.py report eval/results/cmp_*.csv
 ```
 
 `slopvac` and `slop-chop` are run as programs; see the header of `eval/compare_tools.py`.
+
+For the RAID slice, download `raid/partial-train/0000.parquet` from the `refs/convert/parquet` branch of `liamdugan/raid` on Hugging Face (209 MB, MIT), then (about 10 minutes):
+
+```bash
+python eval/raid_check.py PATH/0000.parquet
+```

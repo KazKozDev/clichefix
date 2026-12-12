@@ -71,7 +71,7 @@ def cmd_score(tool: str, out: str) -> None:
 
 
 def cmd_report(paths: list[str]) -> None:
-    from evallib import analyze_docs, auc, load_docs, split_scores
+    from evallib import analyze_docs, auc, caught_at, load_docs, split_scores
 
     docs = load_docs(split="all")
     tools: dict[str, dict[str, float]] = {}
@@ -81,12 +81,6 @@ def cmd_report(paths: list[str]) -> None:
     for p in paths:
         with open(p, encoding="utf-8", newline="") as fh:
             tools[Path(p).stem.removeprefix("cmp_")] = {r["file"]: float(r["score"]) for r in csv.DictReader(fh)}
-
-    def caught_at(human: list[float], llm: list[float], fpr: float) -> float:
-        ranked = sorted(human, reverse=True)
-        k = max(int(len(ranked) * fpr), 0)
-        cut = ranked[k] if k < len(ranked) else -1.0  # strictly above the (k+1)-th highest human score
-        return sum(s > cut for s in llm) / len(llm)
 
     for split in ("dev", "holdout", "all"):
         sel = [d for d in docs if split == "all" or d.split == split]

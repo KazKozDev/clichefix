@@ -112,6 +112,20 @@ def rank_sum(*score_lists: list[float]) -> list[float]:
     return [sum(r) for r in zip(*(ranks(s) for s in score_lists), strict=True)]
 
 
+def fpr_cut(human: list[float], fpr: float) -> float:
+    """The score that lets at most `fpr` of the human texts through: a text is flagged only if it scores
+    strictly above it (the false-positive rule of RAID, Dugan et al. 2024). Ties with the cut are not flagged."""
+    ranked = sorted(human, reverse=True)
+    k = max(int(len(ranked) * fpr), 0)
+    return ranked[k] if k < len(ranked) else -1.0  # the (k+1)-th highest human score
+
+
+def caught_at(human: list[float], llm: list[float], fpr: float) -> float:
+    """Share of `llm` scores strictly above the cut that lets `fpr` of the human scores through."""
+    cut = fpr_cut(human, fpr)
+    return sum(s > cut for s in llm) / len(llm)
+
+
 def rate_at(scores: list[float], threshold: float) -> float | None:
     return sum(s >= threshold for s in scores) / len(scores) if scores else None
 
