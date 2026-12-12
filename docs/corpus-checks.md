@@ -124,6 +124,31 @@ Run on the main corpus with that day's dictionary. Nothing was changed afterward
 - **Limits.** One small local model and a prompt that asks for literary language, which pulls in clichés; a stronger model or a different prompt may do better. Twenty texts, so every share moves by 5 points per text. Liang et al.'s drop from 100% to 13% was for GPT detectors on essays and is not reproduced here.
 - **Not done:** the other direction of Liang et al. (making native text look non-native), and a larger sample.
 
+## Tells named by expert readers (Russell et al.)
+
+**In short:** the paper's experts also pointed to three tells that are not in our dictionary: the names *Emily* and *Sarah*, titles like *Dr.* and *Prof.*, and quotations always placed the same way. On our corpus none of them shows up in model texts, so none was added. The paper's main clue groups (words, sentence shape, grammar) are already covered; the fourth, originality, is the one real gap, and a rule-based tool cannot judge it well.
+
+`python eval/expert_signs.py` (non-fiction only, 127 human and 152 model texts):
+
+| group | texts | Emily or Sarah | a title | 2+ paragraphs ending in a quote |
+|---|---|---|---|---|
+| human | 127 | 0 | 1 (1%) | 14 (11%) |
+| all models | 152 | 1 (1%) | 0 | 2 (1%) |
+
+- **The names.** One model text of 152 has one of them, no human text does. The paper found them in 63 to 70% of the non-fiction articles that GPT-4o and Claude 3.5 Sonnet wrote. Our tasks are other kinds of text (an email, an abstract, a README, a blog post), so the names do not come up. A signal would almost never fire here.
+- **Titles.** One human text and no model text. The paper saw the excess mostly after "humanizing" a text; we do not have that case.
+- **Quotes in the same place.** The direction is the opposite one: human texts have two or more paragraphs ending in a quotation more often (11%) than model texts (1%), so it would flag people. It was built as a simple count, not as the paper's "same format everywhere", so this is a weak test of the idea.
+- Not measured on fiction as a signal; with fiction included the picture is the same (names 0% and 1%, quotes 19% human and 12% model).
+
+How the paper's clue groups map to what clichefix has (the paper's share is the part of the experts' explanations that named the group):
+
+| paper's clue group | share | what clichefix has | gap |
+|---|---|---|---|
+| vocabulary | 53.1% | 218 dictionary markers (96 lexical, 110 phrasal, 12 tonal), including the paper's examples *delve* and *crucial*; vocabulary richness (`div-rich-vocabulary`) | none |
+| sentence structure | 35.9% | rule of three (`str-triads`), sentence and paragraph rhythm, repeated phrases, "not X but Y", question-then-answer, 9 structural markers | covered, but weaker than vocabulary |
+| grammar | 24.8% | participial clauses, nominalizations, agentless passives (`--grammar`) | needs spaCy and is off by default |
+| originality | 23.7% | only a rough proxy: few numbers and names (`spe-low-concreteness`) | not covered: no check for generic ideas or the lack of a view |
+
 ## Open checks
 
 - Robustness: how much the score falls after a model paraphrases the text.
