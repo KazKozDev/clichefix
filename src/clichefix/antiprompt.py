@@ -10,6 +10,7 @@ fell from 57 to 34 because the banned things disappeared, but an independent cla
 
 from __future__ import annotations
 
+from .homoglyphs import fold
 from .models import Match, Report
 
 _WORD_CATEGORIES = ("lexical", "phrasal", "tonal", "fiction")
@@ -43,7 +44,7 @@ _RULES: tuple[tuple[str, str], ...] = (
 def _phrases(matches: list[Match]) -> list[str]:
     seen: dict[str, None] = {}
     for m in sorted(matches, key=lambda x: -x.weight):
-        text = " ".join(m.text.lower().split()).strip(" ,;:.-")
+        text = " ".join(fold(m.text).lower().split()).strip(" ,;:.-")  # plain letters, not the disguised ones
         # regex markers can match a whole clause: those are covered by a rule line instead
         if text and m.category in _WORD_CATEGORIES and not m.marker_id.startswith("det-") and len(text.split()) <= 5:
             seen.setdefault(text, None)

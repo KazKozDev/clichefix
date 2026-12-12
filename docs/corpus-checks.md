@@ -35,6 +35,7 @@ Numbers for the part used to tune the tool (119 human texts, 133 model texts), m
 | Are there words we do not know yet? Words much more frequent in model texts. Mostly task words, so each needs a person's judgement | `python eval/find_markers.py` |
 | One look at the holdout, with constants already chosen | `python eval/tune_weights.py --final` |
 | Does a ready-made classifier agree? (a measuring tool, not part of the score) | `python eval/detector_probe.py` |
+| Does the score hold when a text is disguised? Homoglyphs, zero-width spaces, extra spaces, case, deleted articles, British spelling, misspellings, shuffled digits (RAID attack list, no model needed) | `python eval/attacks.py` |
 | Does the anti-prompt work? (10 tasks, one model) | `python eval/antiprompt_probe.py` |
 | Is the dictionary consistent? Exact duplicates and overlapping markers | `python tools/check_dictionary.py` |
 
@@ -71,6 +72,30 @@ Run on the main corpus with that day's dictionary. Nothing was changed afterward
 - The named-character markers (*Elara*, *Kaelen*, ...) fire in 4 model stories and in no human story, but they are rare.
 - `find_markers.py --genre fiction` found no new tell. The top candidates on `dev` are plain narrative words (*dark*, *pulled*, *against the*, *above the*) that come from the prompts and from the human side being 19th-century books. None repeats on `holdout`.
 - With 15 model stories per split, nothing is strong enough for the dictionary, so it was left as it is. Use the score on fiction as a weak hint and read the places it marks.
+
+## Disguised text (character attacks)
+
+`python eval/attacks.py` applies the RAID attacks that need no model (Dugan et al., ACL 2024; see [evidence-base.md](evidence-base.md)) to all 350 texts, with a fixed seed, and scores them again. The subtle attacks touch only a small share of the text, as in RAID. Run on 12 December 2026, threshold 40.
+
+| attack | model texts, mean score | change | human texts, mean score | model texts at 40+ | human texts at 40+ |
+|---|---|---|---|---|---|
+| none | 40.1 | +0.0 | 15.8 | 47% | 6% |
+| homoglyph, 1 in 5 look-alike letters | 81.5 | +41.3 | 77.7 | 81% | 79% |
+| homoglyph, every e | 82.9 | +42.8 | 79.1 | 81% | 79% |
+| zero-width space in 1 in 5 words | 83.4 | +43.3 | 81.3 | 81% | 79% |
+| extra spaces after 1 in 5 spaces | 36.8 | -3.3 | 12.8 | 40% | 4% |
+| case swapped in 1 in 10 words | 39.2 | -0.9 | 14.9 | 44% | 4% |
+| articles deleted | 43.9 | +3.7 | 19.1 | 53% | 11% |
+| British spelling | 40.0 | -0.1 | 15.6 | 47% | 6% |
+| misspelling in 1 in 10 words | 40.6 | +0.5 | 16.6 | 48% | 6% |
+| digits shuffled | 40.1 | +0.0 | 15.8 | 47% | 6% |
+
+- **Homoglyphs used to hide the dictionary.** Before the fix (`homoglyphs.py`), swapping 1 in 5 look-alike letters lowered the share of model texts at 40+ from 47% to 36%, and swapping every Latin `e` for the Cyrillic one lowered it to 21% (mean score 22.1). Now the markers are found again.
+- **Why the score goes up, for human texts too.** A word that mixes alphabets is reported as a finding (`det-homoglyph`, weight 1), and such an attack makes hundreds of them, so the score reaches about 80 whoever wrote the text. That is a flag on the disguise, not on the style. Zero-width spaces behave the same way through the existing invisible-character marker. One stray look-alike letter in a 500-word text adds about 6 points (8 to 14 on a test text). `disable=["det-homoglyph"]` turns the finding off and leaves the score where the original text had it.
+- **Not caught.** A word made only of look-alikes (a lone Cyrillic `а`). The web page (`engine.js`) does not fold look-alikes yet.
+- **Extra spaces cost a little.** Phrase markers expect exactly one space, so double spaces hide some of them (-3.3 points, 47% to 40% at 40+). Listed in `TODO.md` 11.1.
+- **The other attacks do not matter.** Case, deleted articles, British spelling, misspellings and shuffled digits move the model-text mean by less than 4 points.
+- Paraphrase and synonym swaps (model attacks) are not run here: see the open check below.
 
 ## Open checks
 

@@ -13,6 +13,7 @@ from .detectors import grammar as grammar_detector
 from .detectors import run_all
 from .dictionary import dictionary_version, load_markers
 from .eras import apply_era, resolve_era
+from .homoglyphs import fold, homoglyph_matches, restore_text
 from .matcher import find_matches
 from .models import CATEGORIES, Report, Signal
 from .modes import AUTO, apply_mode, detect_mode
@@ -61,7 +62,8 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
         mode = detect_mode(text, filename)
     era = resolve_era(era)
     markers = load_markers(dictionary_dir)
-    checked = mask_excluded(text, skip_quotes)  # same length as text, excluded spans blanked
+    masked = mask_excluded(text, skip_quotes)  # same length as text, excluded spans blanked
+    checked = fold(masked)  # look-alike letters back to Latin, still the same length
     matches = find_matches(checked, markers)
     signals: list[Signal] = []
     if detectors:
@@ -71,6 +73,8 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
             nlp = grammar_detector.load_nlp(model)
         det_matches, signals = run_all(checked, nlp)
         matches = sorted(matches + det_matches, key=lambda m: (m.start, -(m.end - m.start)))
+    matches = sorted(restore_text(matches, text) + homoglyph_matches(text, masked),
+                     key=lambda m: (m.start, -(m.end - m.start)))
     disabled = set(disable)
     if disabled:
         matches = [m for m in matches if m.marker_id not in disabled and m.category not in disabled]
@@ -88,7 +92,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
     if min_weight > 0:
         matches = [m for m in matches if m.weight >= min_weight]
         signals = [x for x in signals if abs(x.weight) >= min_weight]
-    words = len(_WORD.findall(text))
+    words = len(_WORD.findall(fold(text)))
     score, cat_scores, density = score_matches(matches, words, signals)
     warnings = []
     if words < short_text_words:
