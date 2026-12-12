@@ -32,7 +32,7 @@ Same dictionary, formula, text types and whole-text detectors (sentence rhythm, 
 
 ## Not on the page
 
-These need models, an API key, your folders or git: spaCy grammar, the AI-text classifier, `rewrite`, `--diff-base`, `--baseline`, GitHub and SARIF output, the pre-commit hook, the Action, MCP, `init`, `export-vale`, your own dictionary folder and the config file.
+These need models, an API key, your folders or git: spaCy grammar, the AI-text classifier, the predictability number, `rewrite`, `--diff-base`, `--baseline`, GitHub and SARIF output, the pre-commit hook, the Action, MCP, `init`, `export-vale`, your own dictionary folder and the config file.
 
 ## How it was checked
 

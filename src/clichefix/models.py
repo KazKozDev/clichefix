@@ -67,6 +67,8 @@ class Report:
     mode_detected: bool = False  # True when `mode="auto"` chose it
     ai_likelihood: float | None = None  # optional classifier estimate 0..1; NOT part of the score
     classifier_model: str | None = None
+    predictability: float | None = None  # optional Binoculars score (low = model-like); NOT part of the score
+    predictability_models: str | None = None  # "observer + performer" that produced it
     contributions: dict[str, float] = field(default_factory=dict)  # marker / signal id -> weighted hits per 1000 words
     warnings: list[str] = field(default_factory=list)  # e.g. a text too short for a reliable score
     dictionary_version: str = ""

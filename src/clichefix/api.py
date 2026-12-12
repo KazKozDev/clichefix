@@ -10,6 +10,7 @@ from pathlib import Path
 from .context import mask_excluded, phrase_spans
 from .detectors import classifier as classifier_detector
 from .detectors import grammar as grammar_detector
+from .detectors import predictability as predictability_detector
 from .detectors import run_all
 from .dictionary import dictionary_version, load_markers
 from .eras import apply_era, resolve_era
@@ -27,6 +28,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
             disable: Iterable[str] = (), allow: Iterable[str] = (),
             era: str | date | None = None, grammar: str | bool = False,
             filename: str | None = None, classifier: str | bool = False,
+            predictability: tuple[str, str] | bool = False,
             categories: Iterable[str] | None = None, min_weight: float = 0.0,
             short_text_words: int = SHORT_TEXT_WORDS) -> Report:
     """Analyze `text`.
@@ -43,6 +45,10 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
     classifier: True or a model folder/name turns on the optional AI-text classifier (needs `clichefix[classifier]`
         and a model on disk, raises ClassifierUnavailable otherwise). It fills `Report.ai_likelihood` and never
         changes the score.
+    predictability: True, or an (observer, performer) pair of language-model folders/names, adds the Binoculars
+        score of the text (needs `clichefix[classifier]` and two models on disk, heavy: raises
+        PredictabilityUnavailable otherwise). It fills `Report.predictability` and never changes the score.
+        Texts under 100 words are skipped with a warning.
 
     categories: keep only these categories (lexical, phrasal, structural, format, tonal, fiction, human);
         None keeps all. Hits and signals of other categories are dropped before scoring, so the score changes.
@@ -102,8 +108,20 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
     if classifier:
         classifier_name = classifier_detector.DEFAULT_MODEL if classifier is True else str(classifier)
         ai_likelihood = classifier_detector.probability(text, classifier_name)
+    predictability_value, predictability_models = None, None
+    if predictability:
+        if words < predictability_detector.MIN_WORDS:
+            warnings.append(f"Under {predictability_detector.MIN_WORDS} words: the predictability number is "
+                            "skipped (too noisy on short text).")
+        else:
+            observer, performer = (
+                (predictability_detector.DEFAULT_OBSERVER, predictability_detector.DEFAULT_PERFORMER)
+                if isinstance(predictability, bool) else predictability)
+            predictability_value = predictability_detector.score(text, observer, performer)
+            predictability_models = f"{observer} + {performer}"
     return Report(score=score, label=label_for(score), words=words, matches=matches,
                   signals=signals, category_scores=cat_scores, density_per_1000=density, mode=mode, mode_detected=detected,
                   ai_likelihood=ai_likelihood, classifier_model=classifier_name,
+                  predictability=predictability_value, predictability_models=predictability_models,
                   contributions=contributions(matches, words, signals), warnings=warnings,
                   dictionary_version=dictionary_version())

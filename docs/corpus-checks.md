@@ -149,6 +149,27 @@ How the paper's clue groups map to what clichefix has (the paper's share is the 
 | grammar | 24.8% | participial clauses, nominalizations, agentless passives (`--grammar`) | needs spaCy and is off by default |
 | originality | 23.7% | only a rough proxy: few numbers and names (`spe-low-concreteness`) | not covered: no check for generic ideas or the lack of a view |
 
+## Texts with no ideas of their own (originality)
+
+**In short:** we tried to catch "generic text, no thoughts of its own" with seven simple counts. None of them separates model texts from human ones the way the idea predicts. On our corpus models are about as concrete as people, and they use fewer vague words, not more. The one rough proxy we already had (few numbers and names) is weak and works only in academic and fiction texts. So rules alone do not detect missing ideas; the closest thing that works is predictability (Binoculars, [detectors.md](detectors.md)), which is not in the package. No new signal was added.
+
+`python eval/originality_probe.py --by-genre --by-model`. AUC with model texts as the positive class (0.5 = no difference; below 0.5 the model texts have *less* of it):
+
+| feature (per 100 words) | AUC dev | AUC held-back | mean, human | mean, model |
+|---|---|---|---|---|
+| numbers | 0.54 | 0.41 | 1.63 | 1.30 |
+| names (capitalised, mid-sentence) | 0.47 | 0.48 | 4.44 | 3.87 |
+| dates, percentages, money, units | 0.58 | 0.44 | 0.38 | 0.35 |
+| vague words (*various*, *factors*, *aspects*, ...) | 0.37 | 0.37 | 0.89 | 0.51 |
+| hedges (*may*, *often*, *typically*, ...) | 0.47 | 0.47 | 0.41 | 0.32 |
+| first person | 0.39 | 0.58 | 2.18 | 1.63 |
+| sentences that restate an earlier one | 0.45 | 0.46 | 1% | 0% |
+
+- **Nothing points the expected way on both parts.** Dates and numbers look slightly useful on dev (0.58, 0.54) and flip below 0.5 on the held-back part. First person flips the other way. Vague words are the only steady one, and they say the opposite of the idea: people use more of them than models do (0.37 on both parts, in every model but Claude).
+- **The existing proxy** (`spe-low-concreteness`, texts of 200+ words) fires for 24% of human and 28% of model texts. Its AUC is 0.53 on dev and 0.62 on the held-back part. By genre it works in academic texts (0.78; 13% of human against 42% of model texts) and fiction (0.68), is near chance in business and docs, and points the wrong way in social texts (0.41; 53% of human against 45% of model texts). It stays at its small weight; it should not be read as an originality check.
+- **Why this is hard.** The models in the corpus were asked for concrete things (an email, an abstract, a README), and they put in numbers and names. Missing ideas show up as a lack of a point of view or of a surprising example, which counting words cannot see.
+- **What we did with it:** predictability (Binoculars) is the closest stand-in for originality. It separates the groups well (AUC 0.93 and 0.89) but it measures how expected the wording is, not whether the idea is new. It is now an optional extra that never changes the score, like the classifier's `ai_likelihood`: `--predictability` ([detectors.md](detectors.md)).
+
 ## Open checks
 
 - Robustness: how much the score falls after a model paraphrases the text.

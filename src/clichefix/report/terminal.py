@@ -78,6 +78,10 @@ def _render_plain(text: str, report: Report) -> None:
     if report.ai_likelihood is not None:
         print(f"Classifier: {report.ai_likelihood:.2f} estimated probability of AI text "
               f"({report.classifier_model}); separate from the score, a black box, not proof")
+    if report.predictability is not None:
+        print(f"Predictability: {report.predictability:.2f} (Binoculars; lower = more predictable, more model-like)")
+        print("It is not part of the score and not proof of authorship.")
+        print(f"Models: {report.predictability_models}")
     print(NOTE)
 
 
@@ -121,4 +125,9 @@ def _render_rich(text: str, report: Report) -> None:
     if report.ai_likelihood is not None:
         console.print(f"Classifier: [bold]{report.ai_likelihood:.2f}[/bold] estimated probability of AI text "
                       f"({report.classifier_model}); separate from the score, a black box, not proof")
+    if report.predictability is not None:
+        console.print(f"Predictability: [bold]{report.predictability:.2f}[/bold] (Binoculars; lower = more predictable, "
+                      "more model-like)")
+        console.print("It is not part of the score and not proof of authorship.")
+        console.print(f"Models: {report.predictability_models}", markup=False)
     console.print(f"[dim]{NOTE}[/dim]")

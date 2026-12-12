@@ -17,6 +17,7 @@ from .api import analyze
 from .config import Config, ConfigError, find_config, load_config
 from .detectors.classifier import ClassifierUnavailable
 from .detectors.grammar import GrammarUnavailable
+from .detectors.predictability import PredictabilityUnavailable
 from .models import CATEGORIES
 from .modes import load_modes
 from .report.formats import github_annotations, sarif
@@ -71,6 +72,11 @@ def build_parser() -> argparse.ArgumentParser:
                    help="also report a ready-made AI-text classifier's estimate (does not change the score; "
                         "pip install 'clichefix[classifier]' and a model)")
     c.add_argument("--classifier-model", metavar="DIR", help="classifier model folder or cached name (implies --classifier)")
+    c.add_argument("--predictability", action="store_true",
+                   help="also report a Binoculars predictability number from two local language models (slow, about "
+                        "10 GB of memory; does not change the score; needs clichefix[classifier])")
+    c.add_argument("--predictability-models", nargs=2, metavar=("OBSERVER", "PERFORMER"),
+                   help="the two models for --predictability: folders or cached names with one tokenizer (implies it)")
     c.add_argument("--fix-words", action="store_true",
                    help="also swap a short list of stock words for the plain word (leverage -> use; exact form only, "
                         "see docs); with --fix, --diff or alone; stdin prints the result")
@@ -215,6 +221,10 @@ def _opts(args, cfg: Config, filename: str | None) -> dict:
         opts["classifier"] = args.classifier_model
     elif getattr(args, "classifier", False):
         opts["classifier"] = True
+    if getattr(args, "predictability_models", None):
+        opts["predictability"] = tuple(args.predictability_models)
+    elif getattr(args, "predictability", False):
+        opts["predictability"] = True
     if getattr(args, "categories", None):
         opts["categories"] = [c.strip() for c in args.categories.split(",") if c.strip()]
     if getattr(args, "min_weight", 0):
@@ -447,7 +457,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.fix_words:
             try:
                 swapped = fixer.fix_words(done.text, analyze(done.text, **_opts(args, cfg, args.file)).matches)
-            except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:
+            except (ValueError, GrammarUnavailable, ClassifierUnavailable, PredictabilityUnavailable) as exc:
                 print(f"clichefix: {exc}", file=sys.stderr)
                 return 2
             done = fixer.FixResult(swapped.text, {**done.changes, **swapped.changes})
@@ -468,7 +478,7 @@ def main(argv: list[str] | None = None) -> int:
     opts = _opts(args, cfg, args.file)
     try:
         report = analyze(_prepared(args, text, args.file), **opts)
-    except (ValueError, GrammarUnavailable, ClassifierUnavailable) as exc:  # bad --era, missing spaCy or model
+    except (ValueError, GrammarUnavailable, ClassifierUnavailable, PredictabilityUnavailable) as exc:  # bad --era, missing spaCy or model
         print(f"clichefix: {exc}", file=sys.stderr)
         return 2
     if args.update_baseline:

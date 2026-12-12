@@ -71,6 +71,7 @@ clichefix check draft.txt --era gpt5            # which model wrote it: gpt4, gp
 clichefix check draft.txt --json --fail-above 60    # print JSON; exit code 1 if the score is above 60
 clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # count only these kinds of markers and only the strong ones
 clichefix check draft.txt --grammar             # also look at grammar (needs: pip install 'clichefix[nlp]')
+clichefix check draft.txt --predictability     # extra number from two local language models (Binoculars; slow, about 10 GB of memory); low = predictable, model-like; not part of the score
 clichefix check draft.txt --classifier          # extra estimate from a ready-made classifier; needs clichefix[classifier] and a model on disk; not part of the score
 ```
 

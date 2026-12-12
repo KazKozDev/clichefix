@@ -61,6 +61,9 @@ def render_html(text: str, report: Report, title: str = "clichefix report") -> s
     classifier = (f"<p>Classifier: {report.ai_likelihood:.2f} estimated probability of AI text "
                   f"({escape(str(report.classifier_model))}); separate from the score, a black box.</p>"
                   if report.ai_likelihood is not None else "")
+    predictability = (f"<p>Predictability: {report.predictability:.2f} (Binoculars; lower = more predictable, more "
+                      f"model-like; {escape(str(report.predictability_models))}). Not part of the score, not proof.</p>"
+                      if report.predictability is not None else "")
     warnings = "".join(f'<p class="note"><b>Warning:</b> {escape(w)}</p>' for w in report.warnings)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>
@@ -75,7 +78,7 @@ li{{margin:.3rem 0}} .note{{color:#666;font-size:.9rem}}
 <p class="score">Score <b>{report.score}/100</b> ({report.label}) &middot; {report.words} words &middot;
 {len(report.matches)} flagged places &middot; mode {escape(report.mode)} &middot; dictionary {escape(report.dictionary_version)}</p>
 {warnings}<p class="legend">{legend}</p>
-{classifier}<h2>Text</h2>
+{classifier}{predictability}<h2>Text</h2>
 <div class="text">{"".join(parts)}</div>
 <h2>Whole-text findings (no single place to point at)</h2>
 <ul>{findings or "<li>none</li>"}</ul>

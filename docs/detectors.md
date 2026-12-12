@@ -60,6 +60,8 @@ The first guess was the wrong way round: models reuse words *less* than people, 
 
 **Classifier** (`--classifier`). A ready-made Hugging Face model for AI text (default Fakespot RoBERTa-base, Apache-2.0, about 0.5 GB; `--classifier-model DIR` for another folder). It fills `ai_likelihood` (0 to 1) and never changes the score, because it is a black box and the score has to stay explainable. On the dev corpus AUC is 0.67 for Fakespot and 0.73 for Desklib (DeBERTa-large, MIT, 1.7 GB, measured only). Claude texts are caught (Desklib 0.85), but GPT-5/6 texts look human to both. Texts under 50 words give no value.
 
+**Predictability** (`--predictability`, or `--predictability-models OBSERVER PERFORMER`). The Binoculars score from two local language models (default Qwen3.5-4B-Base as observer and Qwen3.5-0.8B-Base as performer, from the Hugging Face cache; about 10 GB in memory, so it is slow). It fills `predictability` and `predictability_models` and never changes the score. **Low means the wording is as expected as model text is, high means it holds surprises.** On the corpus AUC is 0.93 on the dev part and 0.89 on the held-back part, the best single number we measured, but it is a black box and was not checked on other kinds of text beyond the corpus; it measures how expected the wording is, not whether the idea is new. Texts under 100 words are skipped with a warning. Needs `clichefix[classifier]`; nothing is downloaded.
+
 **Perplexity** (`eval/perplexity.py`, `eval/ppl_probe.py`). It measures how surprising each token is to a local language model. It is not part of `analyze`. On the dev corpus (251 texts), AUC with model texts as positive:
 
 | model | AUC (perplexity / spread of surprise) |

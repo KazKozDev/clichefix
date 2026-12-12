@@ -20,4 +20,5 @@ New fields do not raise it, so read the fields you need and ignore the rest.
 | `density_per_1000` | the density the score is computed from |
 | `warnings[]` | for example a text under 150 words |
 | `ai_likelihood`, `classifier_model` | only with `--classifier`; not part of the score |
+| `predictability`, `predictability_models` | only with `--predictability`; the Binoculars score (low = model-like) and the two models; not part of the score |
 | `anti_prompt` | only with `--anti-prompt` |
