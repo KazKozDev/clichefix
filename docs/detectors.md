@@ -72,6 +72,19 @@ A bigger model helps a lot. With the 4B model, by LLM: DeepSeek 0.91, Claude 0.8
 
 Added to the clichefix score (AUC 0.818 on the same 251 texts), with no fitted weights (the two ranks are simply added): 0.850 with the spread of surprise, 0.841 with perplexity. It helps most where clichefix is weak (Claude 0.68 to 0.85) and hurts on GPT (0.76 to 0.63). On the held-back part (97 texts: 40 human, 57 model) the gain held and was larger: the clichefix score alone 0.739, spread of surprise alone 0.802, the two added 0.839 (perplexity added: 0.786). That part is small, so the interval is wide (roughly plus or minus 0.08). GPT texts stay the weak spot (0.57 combined; 0.36 with perplexity). The choice of the spread of surprise was made after seeing the dev part, and it is also the best on the held-back part, which supports it. It is still not in `analyze`: it needs a 9 GB model and seconds per text. Run it with `python eval/ppl_probe.py --model DIR` (a model folder; nothing is downloaded; loaded in half precision). Pangram also calls burstiness and perplexity detectors unreliable.
 
+**Binoculars** (`eval/perplexity.py`, `python eval/ppl_probe.py --observer DIR --performer DIR`). Hans et al. (ICML 2024) divide the observer's log perplexity of the text by the log cross-perplexity between two close models (how far the second model's guesses are from the first one's). Plain perplexity calls any easy text machine-made; the division takes the text's own difficulty out. Model texts score *lower*. Not part of `analyze`: it needs two models in memory (here 9.3 GB and 1.7 GB) and about 11 seconds per text on this Mac. One pair was tried and nothing was tuned: observer Qwen3.5-4B-Base, performer Qwen3.5-0.8B-Base (same tokenizer, from the local Hugging Face cache). The paper pairs a base model with its instruct version; here the pair differs in size instead, so the numbers are not the paper's setup. Ollama was considered and cannot be used: it returns probabilities only for text it generates, not for a given text, and never the full distribution over the vocabulary that the cross-perplexity needs. AUC, model texts as positive:
+
+| | dev (118 human, 133 model) | held-back (40 human, 57 model) |
+|---|---|---|
+| Binoculars | **0.930** | **0.889** |
+| perplexity (same 4B model) | 0.752 | 0.723 |
+| spread of surprise | 0.758 | 0.802 |
+| clichefix score alone | 0.818 | 0.739 |
+| clichefix + Binoculars (sum of ranks, no fitted weights) | 0.948 | 0.900 |
+| clichefix + spread of surprise | 0.856 | 0.852 |
+
+By LLM, Binoculars on dev / held-back: Claude 0.99 / 0.94, DeepSeek 0.99 / 0.96, Gemini 0.97 / 0.95, Grok 1.00 / 0.97, **GPT 0.64 / 0.53**. By genre it is 0.92-0.96 on dev and 0.81-1.00 on the held-back part (fiction is the lowest, 0.81), where perplexity gave 0.63-0.83. So Binoculars is the best single signal measured so far. It is better than perplexity and the spread of surprise in every genre except docs, where the spread is level on dev (0.92) and ahead on the held-back part (0.96 against 0.91). The question was whether the wrong-way result on GPT goes away. On dev it does (perplexity 0.29, Binoculars 0.64), but on the held-back part it does not: 0.53 is chance, with only 9 GPT texts. Added to clichefix, it no longer hurts GPT texts (dev 0.78 against 0.76 alone; held-back 0.59 against 0.59 alone), but it does not help them on the held-back part either. That part is small (the interval is roughly plus or minus 0.08). Not tested: the paper's own pair (base plus instruct), other pairs, texts under 100 words (skipped) and the part of a text beyond 2048 tokens (cut).
+
 **Empty attribution** (*studies show*, *experts argue*) is handled by dictionary markers, not by a detector.
 
 ## Checked so far

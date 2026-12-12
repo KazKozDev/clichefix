@@ -101,3 +101,62 @@ def measure(text: str, name: str = DEFAULT_MODEL) -> Stats | None:
     mean = sum(surprises) / n
     var = sum((s - mean) ** 2 for s in surprises) / n
     return Stats(tokens=n, perplexity=math.exp(mean), surprise_std=math.sqrt(var), top10_share=top10 / n)
+
+
+@dataclass(frozen=True)
+class BinocularsStats:
+    tokens: int
+    log_ppl: float        # the observer's mean surprise on the text (log perplexity)
+    cross_log_ppl: float  # mean cross-entropy of the observer against the performer's guesses
+    score: float          # log_ppl / cross_log_ppl; low = model-like (Hans et al., ICML 2024)
+
+
+def binoculars_terms(observer_logits, performer_logits, targets) -> tuple[float, float]:
+    """Mean surprise of `targets` under the observer, and mean cross-entropy between the performer's
+    next-token distribution and the observer's, over all positions. Logits are (positions, vocabulary)."""
+    import torch
+
+    observer_logp = torch.log_softmax(observer_logits.float(), dim=-1)
+    performer_p = torch.softmax(performer_logits.float(), dim=-1)
+    surprise = -observer_logp.gather(1, targets.unsqueeze(1)).squeeze(1)
+    cross = -(performer_p * observer_logp).sum(dim=-1)
+    return float(surprise.mean()), float(cross.mean())
+
+
+def binoculars_score(log_ppl: float, cross_log_ppl: float) -> float:
+    if cross_log_ppl <= 0:
+        raise ValueError("cross-perplexity must be positive")
+    return log_ppl / cross_log_ppl
+
+
+def measure_binoculars(text: str, observer: str, performer: str) -> BinocularsStats | None:
+    """Binoculars score of `text` with two models that share one tokenizer (None if it has no tokens).
+
+    Needs both models in memory. The paper pairs a base model (observer) with its instruct version
+    (performer); a pair of different sizes of one family also works but was not tested by the authors."""
+    import torch
+
+    tok, obs_model, device = load_model(observer)
+    perf_tok, perf_model, perf_device = load_model(performer)
+    clean = normalize(text)
+    ids = tok(clean, return_tensors="pt", truncation=False)["input_ids"][0][:MAX_TOKENS]
+    perf_ids = perf_tok(clean, return_tensors="pt", truncation=False)["input_ids"][0][:MAX_TOKENS]
+    if not torch.equal(ids, perf_ids):
+        raise PerplexityUnavailable(f"{observer!r} and {performer!r} split text into different tokens")
+    if len(ids) < 2:
+        return None
+    bos = tok.bos_token_id if tok.bos_token_id is not None else tok.eos_token_id
+    surprise_sum = cross_sum = 0.0
+    with torch.no_grad():
+        for i in range(0, len(ids), CHUNK):
+            chunk = ids[i:i + CHUNK]
+            inp = torch.cat([torch.tensor([bos]), chunk]).unsqueeze(0)
+            obs_logits = obs_model(inp.to(device)).logits[0, :-1].float().cpu()
+            perf_logits = perf_model(inp.to(perf_device)).logits[0, :-1].float().cpu()
+            surprise, cross = binoculars_terms(obs_logits, perf_logits, chunk)
+            surprise_sum += surprise * len(chunk)
+            cross_sum += cross * len(chunk)
+    n = len(ids)
+    log_ppl, cross_log_ppl = surprise_sum / n, cross_sum / n
+    return BinocularsStats(tokens=n, log_ppl=log_ppl, cross_log_ppl=cross_log_ppl,
+                           score=binoculars_score(log_ppl, cross_log_ppl))

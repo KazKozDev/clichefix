@@ -90,6 +90,28 @@ def auc(pos: list[float], neg: list[float]) -> float | None:
     return (rank_sum - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
 
 
+def ranks(values: list[float]) -> list[float]:
+    """1-based ranks, smallest value first; equal values share their average rank."""
+    order = sorted(range(len(values)), key=lambda i: values[i])
+    out = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j < len(order) and values[order[j]] == values[order[i]]:
+            j += 1
+        for k in range(i, j):
+            out[order[k]] = (i + j + 1) / 2
+        i = j
+    return out
+
+
+def rank_sum(*score_lists: list[float]) -> list[float]:
+    """Combine detectors without fitted weights: add each text's rank in every list (higher = more model-like)."""
+    if len({len(s) for s in score_lists}) > 1:
+        raise ValueError("score lists must have the same length")
+    return [sum(r) for r in zip(*(ranks(s) for s in score_lists), strict=True)]
+
+
 def rate_at(scores: list[float], threshold: float) -> float | None:
     return sum(s >= threshold for s in scores) / len(scores) if scores else None
 
