@@ -1,0 +1,108 @@
+file,label,genre,model,version,date,prompt_id,variant,source,license,split,writer
+llm/claude__aca-21__plain.txt,llm,academic,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,aca-21,plain,generated,,fresh,
+llm/claude__aca-22__plain.txt,llm,academic,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,aca-22,plain,generated,,fresh,
+llm/claude__aca-23__plain.txt,llm,academic,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,aca-23,plain,generated,,fresh,
+llm/claude__aca-24__plain.txt,llm,academic,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,aca-24,plain,generated,,fresh,
+llm/claude__aca-25__plain.txt,llm,academic,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,aca-25,plain,generated,,fresh,
+llm/claude__fic-21__plain.txt,llm,fiction,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,fic-21,plain,generated,,fresh,
+llm/claude__fic-22__plain.txt,llm,fiction,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,fic-22,plain,generated,,fresh,
+llm/claude__fic-23__plain.txt,llm,fiction,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,fic-23,plain,generated,,fresh,
+llm/claude__fic-24__plain.txt,llm,fiction,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,fic-24,plain,generated,,fresh,
+llm/claude__fic-25__plain.txt,llm,fiction,claude,Claude Sonnet 5.5 (medium effort),2026-12-12,fic-25,plain,generated,,fresh,
+llm/deepseek__aca-21__plain.txt,llm,academic,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,aca-21,plain,generated,,fresh,
+llm/deepseek__aca-22__plain.txt,llm,academic,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,aca-22,plain,generated,,fresh,
+llm/deepseek__aca-23__plain.txt,llm,academic,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,aca-23,plain,generated,,fresh,
+llm/deepseek__aca-24__plain.txt,llm,academic,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,aca-24,plain,generated,,fresh,
+llm/deepseek__aca-25__plain.txt,llm,academic,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,aca-25,plain,generated,,fresh,
+llm/deepseek__fic-21__plain.txt,llm,fiction,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,fic-21,plain,generated,,fresh,
+llm/deepseek__fic-22__plain.txt,llm,fiction,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,fic-22,plain,generated,,fresh,
+llm/deepseek__fic-23__plain.txt,llm,fiction,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,fic-23,plain,generated,,fresh,
+llm/deepseek__fic-24__plain.txt,llm,fiction,deepseek,DeepSeek V4.1 Flash (not confirmed for this set),2026-12-12,fic-24,plain,generated,,fresh,
+llm/gemini__aca-21__plain.txt,llm,academic,gemini,auto (Gemini app; exact version unknown),2026-12-12,aca-21,plain,generated,,fresh,
+llm/gemini__aca-22__plain.txt,llm,academic,gemini,auto (Gemini app; exact version unknown),2026-12-12,aca-22,plain,generated,,fresh,
+llm/gemini__aca-23__plain.txt,llm,academic,gemini,auto (Gemini app; exact version unknown),2026-12-12,aca-23,plain,generated,,fresh,
+llm/gemini__aca-24__plain.txt,llm,academic,gemini,auto (Gemini app; exact version unknown),2026-12-12,aca-24,plain,generated,,fresh,
+llm/gemini__aca-25__plain.txt,llm,academic,gemini,auto (Gemini app; exact version unknown),2026-12-12,aca-25,plain,generated,,fresh,
+llm/gemini__fic-21__plain.txt,llm,fiction,gemini,auto (Gemini app; exact version unknown),2026-12-12,fic-21,plain,generated,,fresh,
+llm/gemini__fic-22__plain.txt,llm,fiction,gemini,auto (Gemini app; exact version unknown),2026-12-12,fic-22,plain,generated,,fresh,
+llm/gemini__fic-23__plain.txt,llm,fiction,gemini,auto (Gemini app; exact version unknown),2026-12-12,fic-23,plain,generated,,fresh,
+llm/gemini__fic-24__plain.txt,llm,fiction,gemini,auto (Gemini app; exact version unknown),2026-12-12,fic-24,plain,generated,,fresh,
+llm/gemini__fic-25__plain.txt,llm,fiction,gemini,auto (Gemini app; exact version unknown),2026-12-12,fic-25,plain,generated,,fresh,
+llm/gpt__aca-21__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,aca-21,plain,generated,,fresh,
+llm/gpt__aca-22__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,aca-22,plain,generated,,fresh,
+llm/gpt__aca-23__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,aca-23,plain,generated,,fresh,
+llm/gpt__aca-24__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,aca-24,plain,generated,,fresh,
+llm/gpt__aca-25__plain.txt,llm,academic,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,aca-25,plain,generated,,fresh,
+llm/gpt__fic-21__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,fic-21,plain,generated,,fresh,
+llm/gpt__fic-22__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,fic-22,plain,generated,,fresh,
+llm/gpt__fic-23__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,fic-23,plain,generated,,fresh,
+llm/gpt__fic-24__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,fic-24,plain,generated,,fresh,
+llm/gpt__fic-25__plain.txt,llm,fiction,gpt,ChatGPT Astra 6.2 (same as the main corpus; effort not confirmed),2026-12-12,fic-25,plain,generated,,fresh,
+llm/grok__aca-21__plain.txt,llm,academic,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,aca-21,plain,generated,,fresh,
+llm/grok__aca-22__plain.txt,llm,academic,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,aca-22,plain,generated,,fresh,
+llm/grok__aca-23__plain.txt,llm,academic,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,aca-23,plain,generated,,fresh,
+llm/grok__aca-24__plain.txt,llm,academic,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,aca-24,plain,generated,,fresh,
+llm/grok__aca-25__plain.txt,llm,academic,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,aca-25,plain,generated,,fresh,
+llm/grok__fic-21__plain.txt,llm,fiction,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,fic-21,plain,generated,,fresh,
+llm/grok__fic-22__plain.txt,llm,fiction,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,fic-22,plain,generated,,fresh,
+llm/grok__fic-23__plain.txt,llm,fiction,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,fic-23,plain,generated,,fresh,
+llm/grok__fic-24__plain.txt,llm,fiction,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,fic-24,plain,generated,,fresh,
+llm/grok__fic-25__plain.txt,llm,fiction,grok,Grok Expert 4.7 (same as the main corpus; not confirmed for this set),2026-12-12,fic-25,plain,generated,,fresh,
+human/academic__plos-journal-pone-0222440.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0222440 (Molecular evolution of genes encoding allergen proteins in the peanuts; Khidir W. Hilu et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0222953.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0222953 (Effects of arthroscopic vs. mini-open rotator cuff repair on function,; Goris Nazari et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0223365.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0223365 (Conspicuous and cryptic reef fishes from a unique and economically imp; Calder J. Atta et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0223668.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0223668 (Estimation of the number of HCV-positive patients in Italy; Ivan Gardini et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0223688.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0223688 (Elucidating optical field directed hierarchical self-assembly of homog; Dipankar Mondal et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0223967.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0223967 (Recommendation system in social networks with topical attention and pr; Weiwei Zhang et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0223994.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0223994 (Visualizing a field of research: A methodology of systematic scientome; Chaomei Chen et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224079.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224079 (Typological analysis of public-private partnerships in the veterinary ; Margot Galière et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224109.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224109 (Green synthesis of silver nanoparticles using <i>Solanum mammosum</i> ; Fernanda Pilaquinga et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224148.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224148 (Integrative proteomic and phosphoproteomic profiling of prostate cell ; Maria Katsogiannou et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224163.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224163 (Ang-(1-7)/ MAS1 receptor axis inhibits allergic airway inflammation vi; Ahmed Z. El-Hashim et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224261.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224261 (Kinematic analyses including finite helical axes of drop jump landings; Helena Grip et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224330.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224330 (The association between vaccination confidence, vaccination behavior, ; Linda Cecilia Karlsson et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224386.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224386 (Surveillance of panicle positions by unmanned aerial vehicle to reveal; Daisuke Ogawa et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224424.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224424 (Public perception of coastal habitat loss and habitat creation using a; Jessica Ware et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224426.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224426 (A deep learning reconstruction framework for X-ray computed tomography; Jianbing Dong et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224483.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224483 (Analytic performance of PANArray HPV and HPV 9G DNA chip tests for gen; Jiyoung Kim et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224518.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224518 (Genomic comparison of diverse <i>Salmonella</i> serovars isolated from; Sushim K. Gupta et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224527.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224527 (MitoToxy assay: A novel cell-based method for the assessment of metabo; Yasna Contreras-Baeza et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224556.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224556 (Transcriptome sequencing reveals the effect of biochar improvement on ; Shen Yan et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224577.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224577 (Time series experimental design under one-shot sampling: The importanc; Xiaohan Kang et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224600.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224600 (MEK inhibition suppresses B regulatory cells and augments anti-tumor i; Mark Yarchoan et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224613.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224613 (Insight into the relationship between aryl-hydrocarbon receptor and β-; Kazuhiro Shiizaki et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224622.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224622 (Characterization of 20 complete plastomes from the tribe Laureae (Laur; Sangjin Jo et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224623.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224623 (An examination of the Kuleshov effect using still photographs; John Mullennix et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224668.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224668 (Respiratory health and inflammatory markers - Exposure to respirable d; Lena Andersson et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224685.txt,human,academic,,,2019-10-31,,,"PLOS: https://doi.org/10.1371/journal.pone.0224685 (<i>“The car is my extra legs”</i> – Experiences of outdoor mobility am; Helena Selander et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/academic__plos-journal-pone-0224759.txt,human,academic,,,2019-11-01,,,"PLOS: https://doi.org/10.1371/journal.pone.0224759 (Variation in hybridogenetic hybrid emergence between populations of wa; Dmitrij Dedukh et al.), excerpt from the article introduction",CC BY 4.0,fresh,native
+human/fiction__awakening-1.txt,human,fiction,,,1899,,,"Project Gutenberg #160: The Awakening, and Selected Short Stories, Kate Chopin (excerpt)",Public domain (US),fresh,native
+human/fiction__awakening-2.txt,human,fiction,,,1899,,,"Project Gutenberg #160: The Awakening, and Selected Short Stories, Kate Chopin (excerpt)",Public domain (US),fresh,native
+human/fiction__awakening-3.txt,human,fiction,,,1899,,,"Project Gutenberg #160: The Awakening, and Selected Short Stories, Kate Chopin (excerpt)",Public domain (US),fresh,native
+human/fiction__babbitt-1.txt,human,fiction,,,1922,,,"Project Gutenberg #1156: Babbitt, Sinclair Lewis (excerpt)",Public domain (US),fresh,native
+human/fiction__babbitt-2.txt,human,fiction,,,1922,,,"Project Gutenberg #1156: Babbitt, Sinclair Lewis (excerpt)",Public domain (US),fresh,native
+human/fiction__babbitt-3.txt,human,fiction,,,1922,,,"Project Gutenberg #1156: Babbitt, Sinclair Lewis (excerpt)",Public domain (US),fresh,native
+human/fiction__ethan-frome-1.txt,human,fiction,,,1911,,,"Project Gutenberg #4517: Ethan Frome, Edith Wharton (excerpt)",Public domain (US),fresh,native
+human/fiction__ethan-frome-2.txt,human,fiction,,,1911,,,"Project Gutenberg #4517: Ethan Frome, Edith Wharton (excerpt)",Public domain (US),fresh,native
+human/fiction__ethan-frome-3.txt,human,fiction,,,1911,,,"Project Gutenberg #4517: Ethan Frome, Edith Wharton (excerpt)",Public domain (US),fresh,native
+human/fiction__heart-of-darkness-1.txt,human,fiction,,,1902,,,"Project Gutenberg #219: Heart of Darkness, Joseph Conrad (excerpt)",Public domain (US),fresh,native
+human/fiction__heart-of-darkness-2.txt,human,fiction,,,1902,,,"Project Gutenberg #219: Heart of Darkness, Joseph Conrad (excerpt)",Public domain (US),fresh,native
+human/fiction__heart-of-darkness-3.txt,human,fiction,,,1902,,,"Project Gutenberg #219: Heart of Darkness, Joseph Conrad (excerpt)",Public domain (US),fresh,native
+human/fiction__martin-eden-1.txt,human,fiction,,,1909,,,"Project Gutenberg #1056: Martin Eden, Jack London (excerpt)",Public domain (US),fresh,native
+human/fiction__martin-eden-2.txt,human,fiction,,,1909,,,"Project Gutenberg #1056: Martin Eden, Jack London (excerpt)",Public domain (US),fresh,native
+human/fiction__martin-eden-3.txt,human,fiction,,,1909,,,"Project Gutenberg #1056: Martin Eden, Jack London (excerpt)",Public domain (US),fresh,native
+human/fiction__my-antonia-1.txt,human,fiction,,,1918,,,"Project Gutenberg #242: My Ántonia, Willa Cather (excerpt)",Public domain (US),fresh,native
+human/fiction__my-antonia-2.txt,human,fiction,,,1918,,,"Project Gutenberg #242: My Ántonia, Willa Cather (excerpt)",Public domain (US),fresh,native
+human/fiction__my-antonia-3.txt,human,fiction,,,1918,,,"Project Gutenberg #242: My Ántonia, Willa Cather (excerpt)",Public domain (US),fresh,native
+human/fiction__o-pioneers-1.txt,human,fiction,,,1913,,,"Project Gutenberg #24: O Pioneers!, Willa Cather (excerpt)",Public domain (US),fresh,native
+human/fiction__o-pioneers-2.txt,human,fiction,,,1913,,,"Project Gutenberg #24: O Pioneers!, Willa Cather (excerpt)",Public domain (US),fresh,native
+human/fiction__o-pioneers-3.txt,human,fiction,,,1913,,,"Project Gutenberg #24: O Pioneers!, Willa Cather (excerpt)",Public domain (US),fresh,native
+human/fiction__red-badge-1.txt,human,fiction,,,1895,,,"Project Gutenberg #73: The Red Badge of Courage, Stephen Crane (excerpt)",Public domain (US),fresh,native
+human/fiction__red-badge-2.txt,human,fiction,,,1895,,,"Project Gutenberg #73: The Red Badge of Courage, Stephen Crane (excerpt)",Public domain (US),fresh,native
+human/fiction__red-badge-3.txt,human,fiction,,,1895,,,"Project Gutenberg #73: The Red Badge of Courage, Stephen Crane (excerpt)",Public domain (US),fresh,native
+human/fiction__sister-carrie-1.txt,human,fiction,,,1900,,,"Project Gutenberg #233: Sister Carrie, Theodore Dreiser (excerpt)",Public domain (US),fresh,native
+human/fiction__sister-carrie-2.txt,human,fiction,,,1900,,,"Project Gutenberg #233: Sister Carrie, Theodore Dreiser (excerpt)",Public domain (US),fresh,native
+human/fiction__sister-carrie-3.txt,human,fiction,,,1900,,,"Project Gutenberg #233: Sister Carrie, Theodore Dreiser (excerpt)",Public domain (US),fresh,native
+human/fiction__winesburg-1.txt,human,fiction,,,1919,,,"Project Gutenberg #416: Winesburg, Ohio, Sherwood Anderson (excerpt)",Public domain (US),fresh,native
+human/fiction__winesburg-2.txt,human,fiction,,,1919,,,"Project Gutenberg #416: Winesburg, Ohio, Sherwood Anderson (excerpt)",Public domain (US),fresh,native
+human/fiction__winesburg-3.txt,human,fiction,,,1919,,,"Project Gutenberg #416: Winesburg, Ohio, Sherwood Anderson (excerpt)",Public domain (US),fresh,native

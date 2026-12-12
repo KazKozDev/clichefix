@@ -96,6 +96,37 @@ RAID (Dugan et al., ACL 2024) is the shared benchmark that detector papers repor
 - **The homoglyph row is not a detection.** It shows 91% caught, but 100% of the attacked *human* texts are flagged too: RAID swaps so many letters that every text carries many mixed-alphabet words, and the `det-homoglyph` finding fires on all of them. clichefix reports the disguise, not who wrote the text (see [corpus-checks.md](corpus-checks.md)).
 - **Not done.** Other detectors were not run on this slice, so there is no side-by-side table. Nothing was submitted to the RAID leaderboard: that is a public submission and needs the 1.2 GB unlabelled test set. Only English prose is used (Czech, German and code are dropped), and one domain is not RAID's eleven.
 
+### More of RAID: four domains and eleven generators
+
+**In short:** on the whole labelled training part we downloaded (about 2.3 million texts, four domains) clichefix catches 10% of the model texts in abstracts, 12% in poetry, 25% in news and 30% in books. The picture is not "weak everywhere": it catches 72 to 90% of ChatGPT and GPT-4 texts in books and news, and almost nothing from base models and older GPT-3 or Cohere texts. In abstracts even ChatGPT and GPT-4 are caught only 3 to 6% of the time, because human abstracts are formal and stiff too.
+
+`python eval/raid_check.py FOLDER --by-domain` (December 2026): all ten files of `raid/partial-train` (about 2.4 GB, English prose only), at most 300 texts per generator and domain, a separate threshold for each domain so that 5% of its human texts (about 1,770) are flagged. No attacks in this run. Domain tables show the share of model texts above that threshold.
+
+| domain | threshold | human flagged | model texts | caught |
+|---|---|---|---|---|
+| abstracts | 38 | 4.9% | 3,300 | 10% |
+| books | 44 | 4.8% | 3,300 | 30% |
+| news | 40 | 4.6% | 3,300 | 25% |
+| poetry | 42 | 4.8% | 1,800 | 12% |
+
+| generator | abstracts | books | news | poetry |
+|---|---|---|---|---|
+| GPT-4 | 6% | 90% | 72% | - |
+| ChatGPT | 3% | 75% | 82% | - |
+| Llama-chat | 63% | 57% | 45% | 25% |
+| Mistral-chat | 11% | 60% | 33% | 11% |
+| MPT-chat | 6% | 15% | 19% | 12% |
+| Cohere-chat | 4% | 16% | 4% | - |
+| GPT-2 | 8% | 4% | 6% | 14% |
+| MPT | 8% | 3% | 5% | 5% |
+| Mistral | 2% | 3% | 3% | 7% |
+| Cohere | 4% | 4% | 4% | - |
+| GPT-3 | 0% | 1% | 2% | - |
+
+- **It follows the assistant style.** Chat-tuned models (ChatGPT, GPT-4, Llama-chat, Mistral-chat) are caught; plain base models are not. This is what the dictionary is built for, so it is expected, not a surprise.
+- **The genre decides.** The same GPT-4 is caught 6% of the time in abstracts and 90% in books. In abstracts the human texts already carry the formal habits (*furthermore*, triads), which pushes the threshold up.
+- **Limits.** Four of RAID's eleven domains (recipes, Reddit, reviews, Wikipedia and others are in parts we did not take), poetry is partial, and the generators are 2023 models; nothing newer than GPT-4. A threshold per domain is kinder than one threshold for everything. Other detectors were not run on it and nothing was submitted to the leaderboard.
+
 ## How to read these numbers
 
 - **This is not a fair test of what the other tools are for.** They look for filler and formulaic patterns in any text and never claim to tell human from model. A human README full of bold labels, or a speech with stock phrases, is a real finding for them. Our measure asks something else: does the score go up for model text?

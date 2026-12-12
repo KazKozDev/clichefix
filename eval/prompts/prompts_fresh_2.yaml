@@ -1,0 +1,16 @@
+# Writing tasks for the SECOND fresh set (eval/corpus_fresh_2): the human side is 28 introductions of PLOS ONE articles and
+# 30 excerpts of public-domain novels (eval/build_fresh_human.py). The same task goes to all five models, `plain` variant only.
+# Read once, never tune on it. Ids use the numbers 21 and up so they cannot be confused with the main (01-06) or the
+# first fresh (11-14) tasks.
+
+- {id: aca-21, genre: academic, core: false, task: "Write the introduction of a research article on the link between physical activity and cognitive decline in older adults."}
+- {id: aca-22, genre: academic, core: false, task: "Write the introduction of a research article on antibiotic resistance in hospital-acquired infections."}
+- {id: aca-23, genre: academic, core: false, task: "Write the introduction of a research article on how social media use relates to sleep in teenagers."}
+- {id: aca-24, genre: academic, core: false, task: "Write the introduction of a research article on the effect of drought on the crop yields of small farms in sub-Saharan Africa."}
+- {id: aca-25, genre: academic, core: false, task: "Write the introduction of a research article on machine-learning methods for predicting hospital readmission."}
+
+- {id: fic-21, genre: fiction, core: false, task: "Write a scene in which a farmer and her neighbour argue about a fence line the night before a storm."}
+- {id: fic-22, genre: fiction, core: false, task: "Write a scene in which a young clerk brings bad news to a wealthy client in an old city office."}
+- {id: fic-23, genre: fiction, core: false, task: "Write the opening of a story in which a teenage girl waits at a train station for a relative she has never met."}
+- {id: fic-24, genre: fiction, core: false, task: "Write a scene on a fishing boat where the crew finds something unexpected in the net."}
+- {id: fic-25, genre: fiction, core: false, task: "Write a scene at a dinner party where an old friendship quietly breaks."}

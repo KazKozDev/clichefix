@@ -7,6 +7,7 @@ dist/
 build/
 eval/corpus/**/*.txt
 eval/corpus_fresh/**/*.txt
+eval/corpus_fresh_2/**/*.txt
 !eval/corpus/**/.gitkeep
 eval/results/*
 !eval/results/.gitkeep

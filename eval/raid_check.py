@@ -1,6 +1,7 @@
 """Run clichefix on a part of the RAID benchmark (Dugan et al., ACL 2024) and report how many model texts it catches.
 
 python eval/raid_check.py PARQUET [--fpr 0.05] [--per-model 300] [--per-attack 150] [--seed 1]
+python eval/raid_check.py FOLDER --by-domain [--per-cell 400]   # all the *.parquet files of a folder, one cut per domain
 
 RAID's rule: set the threshold so that only 5% of the human texts are flagged, then count the model texts above it.
 The package `raid-bench` pins old numpy and pandas, so the metric is repeated here (it is simple). Input is a
@@ -29,6 +30,7 @@ NOT_ENGLISH_PROSE = ("czech", "german", "code")
 HUMAN = "human"
 CLEAN = "none"
 MAX_HUMAN = 2000  # human texts that set the threshold
+PER_CELL = 400  # kept per (domain, generator, attack) when a whole folder is read, to bound memory
 
 
 @dataclass(frozen=True)
@@ -106,12 +108,54 @@ def format_result(result: Result, fpr: float) -> str:
     return "\n".join(lines)
 
 
-def load(path: Path) -> Any:
+def thin(df: Any, per_cell: int, seed: int, human_cap: int = MAX_HUMAN) -> Any:
+    """At most `per_cell` rows per (domain, generator, attack); the clean human texts that set the threshold get `human_cap`."""
     import pandas as pd
 
-    df = pd.read_parquet(path, columns=["model", "attack", "domain", "generation"])
-    df = df[~df["domain"].isin(NOT_ENGLISH_PROSE)]
+    parts = []
+    for (_, model, attack), group in df.groupby(["domain", "model", "attack"], sort=True):
+        cap = human_cap if (model == HUMAN and attack == CLEAN) else per_cell
+        parts.append(group if len(group) <= cap else group.sample(n=cap, random_state=seed))
+    return pd.concat(parts) if parts else df
+
+
+def load(path: Path, per_cell: int = PER_CELL, seed: int = 1) -> Any:
+    """One Parquet file, or every *.parquet in a folder, thinned file by file so that all of RAID never sits in memory."""
+    import pandas as pd
+
+    files = sorted(path.glob("*.parquet")) if path.is_dir() else [path]
+    parts = []
+    for file in files:
+        df = pd.read_parquet(file, columns=["model", "attack", "domain", "generation"])
+        parts.append(thin(df[~df["domain"].isin(NOT_ENGLISH_PROSE)], per_cell, seed))
+    df = thin(pd.concat(parts), per_cell, seed)
     return df.rename(columns={"generation": "text"}).reset_index(drop=True)
+
+
+def by_domain(df: Any, score_texts: Callable[[list[str]], list[float]], fpr: float, per_model: int,
+              seed: int) -> dict[str, Result]:
+    """`run` once per domain, each with its own threshold; a domain without clean human texts is skipped. No attacks."""
+    results: dict[str, Result] = {}
+    for domain in sorted(set(df["domain"])):
+        part = df[df["domain"] == domain]
+        if len(select_rows(part, 1, seed, model=HUMAN, attack=CLEAN)) == 0:
+            continue
+        results[domain] = run(part, score_texts, fpr, per_model, 0, seed)
+    return results
+
+
+def format_domains(results: dict[str, Result], fpr: float) -> str:
+    lines = [f"threshold per domain, set so that {fpr:.0%} of its human texts are flagged", "",
+             "| domain | threshold | human flagged | model texts | caught |", "|---|---|---|---|---|"]
+    lines += [f"| {d} | {r.cut:g} | {r.human.rate:.1%} of {r.human.n} | {r.machine.n} | {r.machine.rate:.0%} |"
+              for d, r in results.items()]
+    domains = list(results)
+    generators = sorted({m for r in results.values() for m in r.by_model})
+    lines += ["", "| generator | " + " | ".join(domains) + " |", "|---|" + "---|" * len(domains)]
+    for g in generators:
+        cells = [f"{results[d].by_model[g].rate:.0%}" if g in results[d].by_model else "-" for d in domains]
+        lines.append(f"| {g} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -122,6 +166,8 @@ def main() -> None:
     ap.add_argument("--per-attack", type=int, default=150)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--mode", default="general", help="clichefix mode (RAID abstracts are academic prose)")
+    ap.add_argument("--by-domain", action="store_true", help="one threshold and one table per domain (no attack table)")
+    ap.add_argument("--per-cell", type=int, default=PER_CELL, help="rows kept per (domain, generator, attack) when reading a folder")
     args = ap.parse_args()
 
     from clichefix import analyze
@@ -129,9 +175,12 @@ def main() -> None:
     def score_texts(texts: list[str]) -> list[float]:
         return [float(analyze(t, mode=args.mode).score) for t in texts]
 
-    df = load(args.parquet)
+    df = load(args.parquet, args.per_cell, args.seed)
     print(f"{len(df)} English-prose rows, domains: {sorted(set(df['domain']))}", file=sys.stderr)
-    print(format_result(run(df, score_texts, args.fpr, args.per_model, args.per_attack, args.seed), args.fpr))
+    if args.by_domain:
+        print(format_domains(by_domain(df, score_texts, args.fpr, args.per_model, args.seed), args.fpr))
+    else:
+        print(format_result(run(df, score_texts, args.fpr, args.per_model, args.per_attack, args.seed), args.fpr))
 
 
 if __name__ == "__main__":

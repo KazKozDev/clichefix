@@ -51,7 +51,7 @@ Rules that keep the numbers honest:
 - **Most markers have no data.** 218 of 292 never appear in the corpus and 60 more appear fewer than five times. Their weights come from published word lists and editor consensus. Do not raise or delete them on these counts.
 - **Texts edited by a person are missing**, which is the commonest real use. The score on them is unknown until the 15 `edited` files exist.
 - **Genres are uneven.** Fiction and docs separate worst. The human business texts are speeches and blog posts, not emails (false positives 22% on dev).
-- **One run per prompt and model.** Versions: claude = Sonnet 5.5, gpt = ChatGPT Astra 6.2, grok = Expert 4.7, gemini = automatic choice (version unknown), deepseek = "V4.1 Flash" by the user's word. Models change, so the numbers will go stale.
+- **One run per prompt and model.** Versions: claude = Sonnet 5.5 at medium effort (the user's word), gpt = ChatGPT Astra 6.2, grok = Expert 4.7, gemini = automatic choice (version unknown), deepseek = "V4.1 Flash" by the user's word. Models change, so the numbers will go stale.
 - **Few learner and translated texts** (30 and 11), so their false-positive rates have wide intervals.
 
 ## Two weak spots, checked marker by marker (11 December 2026)
@@ -170,8 +170,51 @@ How the paper's clue groups map to what clichefix has (the paper's share is the 
 - **Why this is hard.** The models in the corpus were asked for concrete things (an email, an abstract, a README), and they put in numbers and names. Missing ideas show up as a lack of a point of view or of a surprising example, which counting words cannot see.
 - **What we did with it:** predictability (Binoculars) is the closest stand-in for originality. It separates the groups well (AUC 0.93 and 0.89) but it measures how expected the wording is, not whether the idea is new. It is now an optional extra that never changes the score, like the classifier's `ai_likelihood`: `--predictability` ([detectors.md](detectors.md)).
 
+## Closeness to a typical model answer (originality, second try)
+
+**In short:** since counting words cannot see missing ideas, we tried a different way: ask a local model to write the task a text could have answered, let it answer that task twice, and measure how close the text is in meaning to those answers. Model texts are closer to the typical answer than human texts are, and the effect holds on both parts of the corpus (AUC 0.68 and 0.75). It is weaker than Binoculars (0.93 and 0.89) but it is a different kind of information: it hardly overlaps with the clichefix score (correlation 0.21), and the two together reach 0.77 and 0.80 against 0.76 and 0.73 for clichefix alone. It works well for business texts (0.92) and not at all for academic ones (0.51). Nothing was added to the package; it needs a generating model, which is too heavy for a linter.
+
+`python eval/typical_answer_probe.py generate ...` then `score` (160 raw texts, 40 per label and split; `qwen3:4b-instruct` writes the task and two answers of about the text's length, `multilingual-e5-small` measures similarity; model texts are the raw `plain` variant only). Same method for human and model texts, because the corpus has no human text written for the same task.
+
+| number | AUC dev | AUC held-back | mean, human | mean, model |
+|---|---|---|---|---|
+| similarity to the answers | 0.68 | 0.75 | 0.87 | 0.90 |
+| best match | 0.67 | 0.77 | 0.88 | 0.90 |
+| task gain (minus similarity to answers of the same genre) | 0.55 | 0.65 | 0.05 | 0.06 |
+
+By genre (similarity, all 160 texts): business 0.92, fiction 0.81, social 0.79, docs 0.68, academic 0.51.
+
+- **What it shows.** Texts of assistants stay closer to what a model would say on the topic, in both topic and wording. That is the nearest thing to "an idea a model would have had anyway" that we could measure.
+- **What it does not show.** Part of it may be style, not ideas: a model's wording is close to a model's wording. The "task gain" column removes what is common to a whole genre, and its AUC drops to 0.55 and 0.65, so a good part of the signal is genre and style.
+- **Caveats.** 80 human and 80 model texts, so the difference between 0.68 and 0.75 is within noise; the reference answers come from one small model, and the task is guessed from the text itself, so a human text whose task was not typical gets a poor reference.
+- **Combination.** clichefix with the similarity, by sum of ranks without fitted weights: AUC 0.77 on dev and 0.80 on the held-back part (clichefix alone 0.76 and 0.73). The gain is not large and rests on 160 texts.
+
+## A second fresh set, read once (2026-12-12)
+
+**In short:** we built a new set that was never used to pick any weight or threshold and read it once. Overall clichefix separates model texts from human ones well (AUC 0.83), and in scientific introductions very well (0.96), but with two problems at the usual threshold of 40. In academic texts it flags 36% of human introductions (10 of 28), and in fiction it catches none of the model texts (0 of 24) although it ranks them correctly (AUC 0.91). So the order is good and the cut-off is wrong for these genres. Nothing was changed because of this set; a change would make it no longer independent.
+
+What is in it (`eval/corpus_fresh_2/`; the texts are git-ignored, the tables are tracked):
+
+- **Human, 58 texts:** 28 introductions of PLOS ONE research articles (CC BY, published before 2022-11-30) and 30 excerpts of 10 public-domain novels (Project Gutenberg). `eval/build_fresh_human.py` builds them.
+- **Model, 49 texts:** 10 new tasks (`eval/prompts/prompts_fresh_2.yaml`: 5 introductions of articles, 5 fiction scenes) sent to GPT, Claude, Grok, Gemini and DeepSeek, one new chat per task, plain variant, answers saved unedited. One text is missing (DeepSeek, task fic-25). Versions: Claude Sonnet 5.5 at medium effort; GPT, Grok and DeepSeek assumed to be as in the main corpus, not confirmed; Gemini auto. A first try of GPT in one chat for all ten tasks was thrown away because the texts could have influenced each other, and two Grok answers that lost their spaces were left out.
+
+`python eval/run_eval.py --corpus eval/corpus_fresh_2`:
+
+| | human | model | AUC | human flagged at 40 | model caught at 40 |
+|---|---|---|---|---|---|
+| all | 58 | 49 | 0.83 | 17% (9-28%) | 49% (35-61%) |
+| academic | 28 | 25 | 0.96 | 36% | 96% |
+| fiction | 30 | 24 | 0.91 | 0% | 0% |
+
+By model, share caught at 40: Claude 40%, DeepSeek 56%, Gemini 50%, GPT 50%, Grok 50%. The brackets are 95% bootstrap intervals; with 107 texts they are wide.
+
+- **Academic false alarms.** The human texts that score highest carry *furthermore*, *valuable*, *plays a role*, *pivotal*, *paramount*. These are common in the introductions of scientific articles, and this is a different part of the article from the main corpus (excerpts of the article body, 6% flagged), so the two rates are not comparable one to one. It is still a real weakness for the case where someone checks an introduction.
+- **Fiction.** Model fiction scores 20 on average against 6.7 for human fiction. Both are far below 40, so the usual threshold never fires; a lower cut-off for the fiction mode would be needed. We did not choose one on this set.
+- **Headings.** 12 of 25 model introductions begin with a heading such as `**Introduction**` (3 of 30 in the main corpus), the human excerpts have none. Removing the heading before scoring leaves the academic AUC at 0.961 and the catch rate at 24 of 25, so the result does not depend on it.
+- **Size.** 10 tasks, two genres, one text missing. It says where to look, not how accurate the tool is.
+
 ## Open checks
 
 - Robustness: how much the score falls after a model paraphrases the text.
 - Per-model markers (the `models` field): only if a larger corpus shows that different models really have different tells.
-- A fresh holdout (new tasks and texts) before any claim about accuracy is published.
+- A larger fresh holdout with all five genres. The second fresh set (above) covers academic and fiction only, with 10 tasks.

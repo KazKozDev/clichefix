@@ -79,3 +79,67 @@ def test_run_needs_clean_human_texts():
 
     with pytest.raises(ValueError, match="human"):
         raid_check.run(df, fake_scores, fpr=0.05, per_model=10, per_attack=10, seed=1)
+
+
+def make_domain_frame():
+    """Two domains; in 'news' model texts say 'delve', in 'books' they do not (so nothing is caught there)."""
+    rows = []
+    for domain in ("news", "books"):
+        for i in range(40):
+            rows.append({"model": "human", "attack": "none", "domain": domain,
+                         "text": "delve here" if (domain == "news" and i == 0) else f"plain {domain} text {i}"})
+        for model in ("gpt2", "gpt4"):
+            for i in range(10):
+                said = "we delve into it" if domain == "news" else "a calm sentence"
+                rows.append({"model": model, "attack": "none", "domain": domain, "text": said})
+    return pd.DataFrame(rows)
+
+
+def test_thin_keeps_at_most_the_cap_per_domain_model_and_attack():
+    df = make_domain_frame()
+
+    thin = raid_check.thin(df, per_cell=4, seed=1, human_cap=30)
+
+    assert (thin[thin["model"] == "gpt2"].groupby("domain").size() == 4).all()
+    assert (thin[thin["model"] == "human"].groupby("domain").size() == 30).all()
+
+
+def test_thin_is_deterministic():
+    df = make_domain_frame()
+
+    assert list(raid_check.thin(df, 4, 1, 30).index) == list(raid_check.thin(df, 4, 1, 30).index)
+
+
+def test_load_reads_every_file_of_a_folder_and_drops_other_languages(tmp_path):
+    for n, domain in enumerate(("news", "german", "books")):
+        frame = pd.DataFrame({"model": ["human"] * 3, "attack": ["none"] * 3, "domain": [domain] * 3,
+                              "generation": [f"{domain} {i}" for i in range(3)]})
+        frame.to_parquet(tmp_path / f"000{n}.parquet")
+
+    df = raid_check.load(tmp_path, per_cell=10, seed=1)
+
+    assert sorted(set(df["domain"])) == ["books", "news"] and len(df) == 6 and "text" in df
+
+
+def test_by_domain_sets_a_separate_cut_in_each_domain():
+    results = raid_check.by_domain(make_domain_frame(), fake_scores, fpr=0.05, per_model=10, seed=1)
+
+    assert set(results) == {"books", "news"}
+    assert results["news"].machine.rate == 1.0   # in news every model text is above the cut
+    assert results["books"].machine.rate == 0.0  # in books none is
+
+
+def test_by_domain_skips_a_domain_without_clean_human_texts():
+    df = make_domain_frame()
+    df = df[~((df["domain"] == "books") & (df["model"] == "human"))]
+
+    assert set(raid_check.by_domain(df, fake_scores, 0.05, 10, 1)) == {"news"}
+
+
+def test_the_domain_report_has_one_row_per_domain_and_a_generator_matrix():
+    results = raid_check.by_domain(make_domain_frame(), fake_scores, fpr=0.05, per_model=10, seed=1)
+
+    text = raid_check.format_domains(results, 0.05)
+
+    assert "| news |" in text and "| books |" in text
+    assert "| gpt4 | 0% | 100% |" in text  # the matrix: generators in rows, domains in columns (books, news)
