@@ -59,12 +59,18 @@ Rules that keep the numbers honest:
 Run on the main corpus with that day's dictionary. Nothing was changed afterwards, so these are also the current numbers.
 
 **Writers who are not native speakers.**
+
+**In short:** learners are not flagged more often than native writers. On these 30 essays they look *more* human to the model-based probes, and their vocabulary is as rich as native writers'. The sample is small, so this is a first look, not proof.
+
 - All 30 learner essays are *social* (Write & Improve), so the comparison is with the 19 native social texts. None of those reaches 40.
 - One learner text of 30 reaches 40 (3%; native texts overall 7%). Mean score 19.2 against 15.6.
 - It is flagged for *moreover*, *furthermore* and *in conclusion*, the connectors that essay courses teach, plus low concreteness. The learners' most frequent markers are the same three connectors (4, 3 and 3 texts of 30).
 - So the risk is real but small: a learner who writes a school-style essay can pick up a few points from connectors that a model also loves.
 - An earlier worry of 17% against 8% does not reproduce here. The fresh set has only 2 learner texts (one flagged), which says nothing either way.
 - Not ruled out: learners writing in other genres, and a larger sample.
+- **Model-based probes** (`python eval/learner_check.py --reference CSV`, with the CSV from `ppl_probe.py`). The cut lets 5% of the native human texts through. Above it: clichefix 3% of learners (1 of 30), perplexity 0%, Binoculars 0%, spread of surprise 7% (2 of 30), top-10 share 3%. Learners have a *higher* perplexity than native social texts (20.1 against 15.0) and a higher Binoculars score (0.83 against 0.77), which reads as less model-like. Liang et al. found the opposite for TOEFL exam essays. These are informal Write & Improve essays full of errors, and errors raise perplexity, so it is not the same test.
+- **Vocabulary richness.** The idea was that learners have a poorer vocabulary and so would sit lower on `div-rich-vocabulary`. They do not: mean MATTR is 0.681 against 0.679 for native social texts (0.676 for all native). The marker fires for 2 of 30 learners (7%) and for 4 of 19 native social texts (21%).
+- With 0 of 30 flagged, the true rate could still be as high as about 10%. All 30 essays are *social*.
 
 **Fiction.**
 - 33 human and 38 model stories. No human story reaches 40. 2 model stories do (5%), and 21 of 38 reach 15.
@@ -74,6 +80,8 @@ Run on the main corpus with that day's dictionary. Nothing was changed afterward
 - With 15 model stories per split, nothing is strong enough for the dictionary, so it was left as it is. Use the score on fiction as a weak hint and read the places it marks.
 
 ## Disguised text (character attacks)
+
+**In short:** swapping letters for look-alikes from another alphabet used to hide a text from clichefix, and now it does not. Case, spelling, misspellings and deleted articles change little. Double spaces still hide a few phrases.
 
 `python eval/attacks.py` applies the RAID attacks that need no model (Dugan et al., ACL 2024; see [evidence-base.md](evidence-base.md)) to all 350 texts, with a fixed seed, and scores them again. The subtle attacks touch only a small share of the text, as in RAID. Run on 12 December 2026, threshold 40.
 
@@ -96,6 +104,25 @@ Run on the main corpus with that day's dictionary. Nothing was changed afterward
 - **Extra spaces cost a little.** Phrase markers expect exactly one space, so double spaces hide some of them (-3.3 points, 47% to 40% at 40+). Listed in `TODO.md` 11.1.
 - **The other attacks do not matter.** Case, deleted articles, British spelling, misspellings and shuffled digits move the model-text mean by less than 4 points.
 - Paraphrase and synonym swaps (model attacks) are not run here: see the open check below.
+
+## Asking a model to polish the text (Liang et al.)
+
+**In short:** when a model is asked to "elevate the language" of its own text, the probes that rest on perplexity lose it (flagged: 15% of texts before, 0% after), but clichefix flags it **more**, not less (25% before, 85% after), because the polished text is full of stock literary words and long dashes. Binoculars held up best (70% before, 60% after). Twenty texts and one small model: a first look, not a verdict.
+
+`python eval/elevate_check.py generate` and `score` (see the header of the script). 20 model texts, spread over the five models and the genres (some are the `no_cliches` and `humanize` variants), were rewritten by a local 4B model (Ollama, `qwen3:4b-instruct-2507`) with the prompt of Liang et al., "Elevate the provided text by employing literary language", plus "keep the meaning, the facts and the length". The cut lets 5% of 158 human texts through.
+
+| statistic | cut | flagged before | flagged after | mean before | mean after |
+|---|---|---|---|---|---|
+| clichefix score | 42 | 25% | 85% | 33.6 | 73.5 |
+| vocabulary richness (MATTR) | 0.755 | 50% | 60% | 0.759 | 0.769 |
+| perplexity | 7.47 | 15% | 0% | 11.7 | 16.6 |
+| spread of surprise | 2.44 | 20% | 0% | 2.59 | 2.87 |
+| Binoculars | 0.688 | 70% | 60% | 0.642 | 0.690 |
+
+- **Why clichefix goes up.** The "literary" rewrite is exactly the style the dictionary knows: the long dash without spaces appears in 19 of 20 polished texts (4 of 20 before), and so do *journey* (7 texts), *navigate*, *weave*, *labyrinth*, *enduring*, *unspoken*, *symphony* and *tapestry*. The texts also grew by 24% on average although the prompt asked to keep the length.
+- **Why the perplexity probes go down.** Rarer words make the text less predictable, so perplexity rises (11.7 to 16.6) and the text no longer looks model-made to a probe that only measures predictability. This is the effect Liang et al. describe. Binoculars divides it out, and it fell the least.
+- **Limits.** One small local model and a prompt that asks for literary language, which pulls in clichés; a stronger model or a different prompt may do better. Twenty texts, so every share moves by 5 points per text. Liang et al.'s drop from 100% to 13% was for GPT detectors on essays and is not reproduced here.
+- **Not done:** the other direction of Liang et al. (making native text look non-native), and a larger sample.
 
 ## Open checks
 

@@ -77,6 +77,8 @@ By model (AUC, all texts):
 
 ## On a public benchmark (RAID)
 
+**In short:** with the 5% rule that other detectors are measured by, clichefix catches 18% of the model texts in the slice we checked: 59% for one chat-tuned model, 4 to 13% for plain base models. Paraphrasing is the only attack that clearly hurts it. The slice is one genre and older models only, so the number is a point of comparison, not a verdict. The details follow.
+
 RAID (Dugan et al., ACL 2024) is the shared benchmark that detector papers report on, with one rule: set the threshold so that 5% of the human texts are flagged, then count the model texts above it. `eval/raid_check.py` repeats that rule for clichefix (general mode, no model, no network). Run on 12 December 2026 on **one slice only**: the first Parquet file of the labelled train set (209 MB), which holds the *abstracts* domain and six generators (GPT-2, Llama-chat, Mistral, Mistral-chat, MPT, MPT-chat), 1766 clean human texts. No ChatGPT, GPT-4 or other domains. Threshold: score above 38, which flagged 4.9% of the human texts.
 
 | generator | texts | caught |
