@@ -46,7 +46,7 @@ Details: [docs/corpus-checks.md](docs/corpus-checks.md).
 
 ![Comparison with similar tools: form, score, fixes and AUC on our corpus](docs/img/comparison.jpg)
 
-We ran four similar tools on the same texts. On 252 dev texts (119 human, 133 model), clichefix in genre mode reaches AUC 0.820, against 0.377 for slop-guard 0.5.0, 0.395 for defluff 0.1.2 and 0.334 for slopvac 2.18.1. Its weights were tuned on those texts; the others were not. A low number does not mean the others are bad: they answer a different question. Details: [docs/comparison.md](docs/comparison.md).
+We ran four similar tools on the same texts. On 252 dev texts (119 human, 133 model), clichefix in genre mode reaches AUC 0.820, against 0.377 for slop-guard 0.5.0, 0.395 for defluff 0.1.2 and 0.334 for slopvac 2.18.1. Its weights were tuned on those texts; the others were not. On a public RAID slice nobody tuned on (1000 human and 1000 model texts from 2022–2023 chat models), slop-guard 0.5.0 did better: AUC 0.871 against 0.696 for clichefix in auto mode — but it flagged 405 of the 1000 human texts at its own cut, against 68 for clichefix. A low number does not mean the others are bad: they answer a different question. Details: [docs/comparison.md](docs/comparison.md), including the [public RAID slice](docs/comparison.md#public-benchmark-raid-13-december-2026).
 
 ## What sets it apart
 
@@ -57,6 +57,7 @@ We ran four similar tools on the same texts. On 252 dev texts (119 human, 133 mo
 - Git-aware checks: `--diff-base REV` scores only changed lines, `--format github` writes pull-request annotations, and there is a GitHub Action, a pre-commit hook and a commit-message check.
 - It also runs as a single offline web page (`clichefix.html`, nothing is uploaded) and as an MCP server for coding agents.
 - Optional second opinions do not change the hand score: `--predictability` reports a Binoculars number from two local models, and the web page shows that number in its settings panel. `--score logistic` prints the frozen batch-1 logistic score next to the hand score; the web page always shows that same number beside the hand score.
+- A plain-language verdict under those scores says how many of the hand score, the logistic score and, when it is there, Binoculars agree, plus how often that pattern showed up on 252 dev texts and about what share of those texts were the wrong kind. The dev set is about half and half, so a different mix would change that share. It is not proof of who wrote the text. The command line prints it with `--score logistic` or `--predictability`. The web page always shows it.
 
 ## Is it an AI text detector?
 

@@ -150,6 +150,39 @@ RAID (Dugan et al., ACL 2024) is the shared benchmark that detector papers repor
 - **The genre decides.** The same GPT-4 is caught 6% of the time in abstracts and 90% in books. In abstracts the human texts already carry the formal habits (*furthermore*, triads), which pushes the threshold up.
 - **Limits.** Four of RAID's eleven domains (recipes, Reddit, reviews, Wikipedia and others are in parts we did not take), poetry is partial, and the generators are 2023 models; nothing newer than GPT-4. A threshold per domain is kinder than one threshold for everything. Other detectors were not run on it and nothing was submitted to the leaderboard.
 
+## Public benchmark: RAID, 13 December 2026
+
+**In short:** on a 2000-text stratified slice of the public RAID train split (1000 human, 1000 model; chat models only), slop-guard 0.5.0 separates best (AUC 0.871, 60.1% caught at 5% false alarms) but flags 405 of 1000 human texts at its own cut. clichefix in auto mode reaches AUC 0.696 and catches 35.9% at 5% false alarms (68 humans, 402 models flagged at its own cuts); the frozen batch-1 logistic score does not transfer (AUC 0.521). All generators are 2022–2023 models, so this says nothing about current models.
+
+Sampling: `eval/raid_bench.py sample` streams the public `liamdugan/raid` train split and keeps attack == none, 8 English domains (abstracts, books, news, poetry, recipes, reddit, reviews, wiki), chat models only (chatgpt, gpt4, llama-chat, mistral-chat, mpt-chat, cohere-chat) plus human texts, 125 per domain per side, at least 300 words, seed 20261213. No downloads are stored; the 2000 texts live under `eval/results/raid/` (git-ignored). Repo LICENSE file: MIT. The Hugging Face dataset card front-matter says `license: mit`; the bureau report claimed CC-BY-4.0 for the data, which I could not confirm — what I found is written here. Nothing was submitted anywhere.
+
+Scoring, same slice for all tools, `eval/raid_bench.py score` (cmp312 tool venv: slop-guard 0.5.0, defluff 0.1.2, slopvac 2.18.1; clichefix 0.1.0). TPR is the share of model texts above the cut that lets 5% of human texts through (the RAID rule). The own-cut flag columns use each tool's default: clichefix noticeable or strong (fiction 29, academic 44, else 40), logistic above 3.0396, slop-guard band != clean, defluff score > 0.08, slopvac not-passed.
+
+| tool | AUC | TPR@5%FPR | own cut: human flagged | own cut: model flagged |
+|---|---|---|---|---|
+| clichefix, auto (default) | 0.696 | 35.9% | 68/1000 | 402/1000 |
+| clichefix, --mode general | 0.692 | 35.3% | 71/1000 | 413/1000 |
+| clichefix, logistic score | 0.521 | 9.7% | 65/1000 | 121/1000 |
+| slop-guard 0.5.0 | 0.871 | 60.1% | 405/1000 | 898/1000 |
+| defluff 0.1.2 | 0.574 | 19.6% | 0/1000 | 0/1000 |
+| slopvac 2.18.1 | 0.407 | 3.9% | 671/1000 | 631/1000 |
+
+AUC per domain (same 125+125 texts each):
+
+| tool | abstracts | books | news | poetry | recipes | reddit | reviews | wiki |
+|---|---|---|---|---|---|---|---|---|
+| clichefix, auto | 0.636 | 0.849 | 0.701 | 0.628 | 0.491 | 0.711 | 0.838 | 0.758 |
+| clichefix, general | 0.627 | 0.850 | 0.686 | 0.626 | 0.491 | 0.711 | 0.838 | 0.758 |
+| clichefix, logistic | 0.441 | 0.665 | 0.468 | 0.474 | 0.411 | 0.562 | 0.571 | 0.526 |
+| slop-guard | 0.774 | 0.933 | 0.869 | 0.958 | 0.956 | 0.778 | 0.912 | 0.835 |
+| defluff | 0.579 | 0.569 | 0.624 | 0.596 | 0.468 | 0.558 | 0.653 | 0.625 |
+| slopvac | 0.378 | 0.425 | 0.510 | 0.435 | 0.145 | 0.441 | 0.421 | 0.307 |
+
+- **What the per-slice numbers say.** slop-guard is the only tool here that ranks RAID text well, but its own cut flags two humans in five, so its threshold is unusable as shipped. clichefix auto and general differ by 0.004 overall with near-identical per-domain curves. The frozen batch-1 logistic score (`data/logistic.json`, threshold 3.0396) is near chance on RAID: it does not travel. defluff's own cut (slop score > 0.08) never fires on this slice at all. slopvac is inverted (AUC 0.407): it flags human texts more than model texts. Recipes are chance-level for clichefix (0.491): templated human recipes read like templated model recipes.
+- **Reference numbers from the RAID paper, their test split, not ours.** Table 5 of Dugan et al. reports accuracy at 5% FPR per model-by-decoding slice: Binoculars 60–100% on most slices (one slice near 0), GPTZero mostly 53–99% with one mid-30s slice and two in single digits. Those are their slices and their test split, shown here only for scale, not as a comparison with the columns above.
+- **Binoculars was not run.** A timed trial on this machine put one score at ~22 seconds (MPS, flash-attention fallback missing); 300 texts would take about 2 hours, past the 1-hour budget, so it was skipped. The paper numbers above stand in for it.
+- **No tuning, no submission.** Thresholds are each tool's own defaults; the only fitted number in this section is none. Nothing was sent to the RAID leaderboard.
+
 ## How to read these numbers
 
 - **This is not a fair test of what the other tools are for.** They look for filler and formulaic patterns in any text and never claim to tell human from model. A human README full of bold labels, or a speech with stock phrases, is a real finding for them. Our measure asks something else: does the score go up for model text?
