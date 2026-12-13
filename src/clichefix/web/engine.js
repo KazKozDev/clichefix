@@ -32,7 +32,8 @@ function uni(src) {
 }
 function U(re) { return new RegExp(uni(re.source), re.flags.includes("u") ? re.flags : re.flags + "u"); }
 
-function labelFor(score) { return score < 15 ? "clean" : score < 40 ? "light" : score < 70 ? "noticeable" : "strong"; }
+const NOTICEABLE_AT = 40, FICTION_NOTICEABLE_AT = 29; // fiction flags earlier (measured 2026-12-13)
+function labelFor(score, mode) { return score < 15 ? "clean" : score < (mode === "fiction" ? FICTION_NOTICEABLE_AT : NOTICEABLE_AT) ? "light" : score < 70 ? "noticeable" : "strong"; }
 function blank(s) { return s.replace(/[^\n]/g, " "); }
 function spaces(s) { return " ".repeat(s.length); }
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -92,6 +93,41 @@ function findMatches(text, compiled) {
   }
   found.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
   return found;
+}
+
+// ------------------------------------------------------------------ homoglyph folding (homoglyphs.py)
+// Same subset of Unicode UTS #39 confusables as the Python package; applied only to words that mix
+// Latin letters with look-alikes, same length result so offsets stay valid.
+const HOMOGLYPH_TABLE = {
+  "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ј": "j", "ѕ": "s",
+  "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P", "С": "C", "Т": "T",
+  "У": "Y", "Х": "X", "І": "I", "Ј": "J", "Ѕ": "S",
+  "ο": "o", "ν": "v", "ι": "i", "ρ": "p", "α": "a",
+  "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I", "Κ": "K", "Μ": "M", "Ν": "N",
+  "Ο": "O", "Ρ": "P", "Τ": "T", "Υ": "Y", "Χ": "X",
+};
+const HOMOGLYPH_ID = "det-homoglyph";
+const HOMOGLYPH_WEIGHT = 1.0;
+const HOMOGLYPH_WHY = "A word that mixes Latin letters with look-alikes from another alphabet (Cyrillic, Greek). It reads the same but hides the word from text checks.";
+const HOMOGLYPH_SUGGESTION = "(replace the look-alike letters with Latin ones)";
+const HOMOGLYPH_WORD = /[\p{L}]+/gu;
+const ASCII_LETTER = /[A-Za-z]/;
+function foldWord(w) {
+  return w.split("").map(ch => HOMOGLYPH_TABLE[ch] || ch).join("");
+}
+function isMixedWord(w) {
+  return ASCII_LETTER.test(w) && foldWord(w) !== w;
+}
+function fold(text) {
+  return text.replace(HOMOGLYPH_WORD, w => isMixedWord(w) ? foldWord(w) : w);
+}
+function mixedAlphabetSpans(text) {
+  const out = [], re = new RegExp(HOMOGLYPH_WORD.source, "gu");
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (isMixedWord(m[0])) out.push([m.index, re.lastIndex]);
+  }
+  return out;
 }
 
 // ------------------------------------------------------------------ text helpers for the detectors (detectors/_text.py)
@@ -395,14 +431,24 @@ function analyze(text, data, compiled, opts) {
   if (!modeMult) throw new Error("unknown mode " + mode);
   const keep = opts.categories && opts.categories.length ? new Set(opts.categories) : null;
   const era = resolveEra(opts.era);
-  const checked = maskExcluded(text, opts.skipQuotes || "block");
+  const masked = maskExcluded(text, opts.skipQuotes || "block");
+  const checked = fold(masked);
   let matches = findMatches(checked, compiled || compile(data.markers));
+  // det-homoglyph findings on the un-folded masked text, exactly like Python's homoglyph_matches
+  for (const [start, end] of mixedAlphabetSpans(masked)) {
+    matches.push({
+      id: HOMOGLYPH_ID, category: "format", start, end,
+      text: masked.slice(start, end), weight: HOMOGLYPH_WEIGHT,
+      why: HOMOGLYPH_WHY, suggestion: HOMOGLYPH_SUGGESTION,
+    });
+  }
   let signals = [];
   if (opts.detectors !== false) {
     const d = runDetectors(checked);
     matches = matches.concat(d.matches).sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
     signals = d.signals;
   }
+  matches.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
   const off = new Set(opts.disable || []);
   if (off.size) { matches = matches.filter(m => !off.has(m.id) && !off.has(m.category)); signals = signals.filter(s => !off.has(s.id) && !off.has(s.category)); }
   const allowed = phraseSpans(checked, opts.allow);
@@ -417,7 +463,7 @@ function analyze(text, data, compiled, opts) {
   const s = score(matches, wordCount, signals);
   const limit = opts.shortTextWords || SHORT_TEXT_WORDS;
   const warnings = wordCount < limit ? ["Under " + limit + " words: the score is less reliable (whole-text signals need more text)."] : [];
-  return { score: s.score, label: labelFor(s.score), words: wordCount, matches, signals, categories: s.categories, density: s.density,
+  return { score: s.score, label: labelFor(s.score, mode), words: wordCount, matches, signals, categories: s.categories, density: s.density,
            contributions: s.contributions, warnings, mode, modeDetected: detected, dictionaryVersion: data.dictionaryVersion || "" };
 }
 
@@ -618,4 +664,4 @@ function compare(oldR, newR) {
   return { removed: minus(a, b), added: minus(b, a), signalsRemoved: [...so].filter(x => !sn.has(x)).sort(), signalsAdded: [...sn].filter(x => !so.has(x)).sort() };
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, compile, findMatches, maskExcluded, labelFor, detectMode, resolveEra, fixSafe, fixWords, antiPrompt, commitMask, extractComments, compare, prose, CATEGORIES, ERAS };
+if (typeof module !== "undefined") module.exports = { analyze, compile, findMatches, maskExcluded, labelFor, detectMode, resolveEra, fixSafe, fixWords, antiPrompt, commitMask, extractComments, compare, prose, fold, mixedAlphabetSpans, HOMOGLYPH_ID, HOMOGLYPH_WEIGHT, CATEGORIES, ERAS };
