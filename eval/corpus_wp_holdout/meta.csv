@@ -1,0 +1,121 @@
+file,label,genre,model,version,date,prompt_id,variant,source,license,split,writer
+llm/claude__wp-082__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-082,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-087__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-087,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-088__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-088,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-090__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-090,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-092__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-092,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-093__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-093,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-094__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-094,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-099__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-099,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-101__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-101,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-102__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-102,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-108__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-108,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-109__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-109,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-110__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-110,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-117__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-117,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-119__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-119,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/claude__wp-120__plain.txt,llm,fiction,claude,Claude Sonnet 5.5,2026-12-13,wp-120,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-082__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-082,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-087__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-087,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-088__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-088,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-090__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-090,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-092__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-092,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-093__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-093,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-094__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-094,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-099__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-099,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-101__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-101,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-102__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-102,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-108__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-108,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-109__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-109,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-110__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-110,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-117__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-117,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-119__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-119,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/deepseek__wp-120__plain.txt,llm,fiction,deepseek,no model name shown (toggles only),2026-12-13,wp-120,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-082__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-082,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-087__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-087,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-088__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-088,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-090__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-090,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-092__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-092,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-093__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-093,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-094__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-094,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-099__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-099,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-101__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-101,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-102__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-102,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-108__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-108,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-109__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-109,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-110__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-110,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-117__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-117,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-119__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-119,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gemini__wp-120__plain.txt,llm,fiction,gemini,Gemini (auto; version not shown),2026-12-13,wp-120,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-082__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-082,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-087__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-087,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-088__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-088,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-090__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-090,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-092__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-092,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-093__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-093,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-094__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-094,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-099__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-099,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-101__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-101,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-102__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-102,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-108__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-108,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-109__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-109,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-110__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-110,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-117__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-117,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-119__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-119,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/gpt__wp-120__plain.txt,llm,fiction,gpt,GPT-6.2,2026-12-13,wp-120,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-082__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-082,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-087__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-087,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-088__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-088,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-090__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-090,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-092__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-092,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-093__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-093,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-094__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-094,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-099__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-099,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-101__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-101,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-102__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-102,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-108__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-108,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-109__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-109,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-110__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-110,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-117__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-117,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-119__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-119,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+llm/grok__wp-120__plain.txt,llm,fiction,grok,Grok Auto,2026-12-13,wp-120,plain,generated; new browser chat per prompt; answer saved unedited,,holdout,
+human/wp-081.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: An otherwise well-adjusted person grows up in society confusing the word `` Asian '' with `` Assassin '' .","Reddit content, research use",holdout,native
+human/wp-082.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: [ FF ] Write a story where the first word in each sentence starts with a letter coming after the previous in the alphabe...","Reddit content, research use",holdout,native
+human/wp-083.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: In a world where magic reigns supreme , the Internet is abruptly and universally made available to even the lowest peasa...","Reddit content, research use",holdout,native
+human/wp-084.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Based on a story my son wrote ... You 're walking through the forest and accidentally kick a rock . A snake emerges . ``...","Reddit content, research use",holdout,native
+human/wp-085.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: A side character realizes they 're about to be written out of the story . Do n't break the Fourth Wall .","Reddit content, research use",holdout,native
+human/wp-086.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: A man thinks he is the last human in the world , and finds out he 's not .","Reddit content, research use",holdout,native
+human/wp-087.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: [ PM ] [ RF ] Anything gritty urban and raw . Thanks .","Reddit content, research use",holdout,native
+human/wp-088.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: A successful pianist 's dies . Tell the story of how his apprentice handles his death .","Reddit content, research use",holdout,native
+human/wp-089.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: It 's opposite day . As a police officer you are to arrest anyone who is obeying the law . After a long day with no arre...","Reddit content, research use",holdout,native
+human/wp-090.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: `` They are n't coming , are they ? ''","Reddit content, research use",holdout,native
+human/wp-091.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Your cryogenic sleeping pod wakens you 150 years in the future . You emerge from your secret bunker in the middle of the...","Reddit content, research use",holdout,native
+human/wp-092.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: A fairy strokes a wing across your ear and whispers in . `` We 've ruled your species for years . Do you want us to brea...","Reddit content, research use",holdout,native
+human/wp-093.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Your heroic death on the battlefield","Reddit content, research use",holdout,native
+human/wp-094.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: You go to get a tattoo . This artist is different though . He stares into your soul and what he draws for you is what he...","Reddit content, research use",holdout,native
+human/wp-095.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Your embrace has the power to heal . Tell us of the final healing you give , and why it 's the last .","Reddit content, research use",holdout,native
+human/wp-096.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Scientists at CERN hold a press conference revealing the Source Code that proves that the Universe is a Simulation . Hid...","Reddit content, research use",holdout,native
+human/wp-097.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Talent is a tangible commodity which materialises as a person improves themselves . You 're a corrupt billionaire , and ...","Reddit content, research use",holdout,native
+human/wp-098.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: In a world where everyone goes to the doctor to lose fat and gain muscle via machine , you stumble across a 1-mile track...","Reddit content, research use",holdout,native
+human/wp-099.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Make me support and sympathize with a character who does something immoral .","Reddit content, research use",holdout,native
+human/wp-100.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: `` Clouds are so much more than just water vapour , son . ''","Reddit content, research use",holdout,native
+human/wp-101.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: The shortest horror story reads , `` The last man on Earth sat alone in a room . There was a knock on the door . ''","Reddit content, research use",holdout,native
+human/wp-102.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Jesus is out for justice , his father lied to him.. he was n't dying for the sins of mankind , he was dying for the sins...","Reddit content, research use",holdout,native
+human/wp-103.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: You were born with a genetic mutation which causes your body to age 10 times slower than normal . Today is your 100th bi...","Reddit content, research use",holdout,native
+human/wp-104.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: A fleet of alien ships intent on the invasion of earth settle into orbit over America at dusk on July 4th 2015","Reddit content, research use",holdout,native
+human/wp-105.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Letters from war","Reddit content, research use",holdout,native
+human/wp-106.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Most popular songs have generic lyrics that could apply to just about anyone . Take a song , and flesh it out into a det...","Reddit content, research use",holdout,native
+human/wp-107.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Everytime you touch somebody you get a flash of your entire future with them .","Reddit content, research use",holdout,native
+human/wp-108.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: You are tasked with the job of stealing candy from the world 's most well protected baby .","Reddit content, research use",holdout,native
+human/wp-109.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: God is found dead .","Reddit content, research use",holdout,native
+human/wp-110.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: `` Words are like weapons that must be taken away . ''","Reddit content, research use",holdout,native
+human/wp-111.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: I am the first human being , and I have just outlived the last .","Reddit content, research use",holdout,native
+human/wp-112.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Where does our need for music come from ?","Reddit content, research use",holdout,native
+human/wp-113.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: You 're at the largest Renaissance festival in the US when the zombie apocalypse starts .","Reddit content, research use",holdout,native
+human/wp-114.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Tomorrow is Sunday","Reddit content, research use",holdout,native
+human/wp-115.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: `` Now I am become Death , the destroyer of worlds . ''","Reddit content, research use",holdout,native
+human/wp-116.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: Marijuana has finally been legalized globally . The saying of it being a gateway drug turns out to be a warning about an...","Reddit content, research use",holdout,native
+human/wp-117.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: You find out that whenever you are killed , you are revived with an immunity to whatever killed you . Document your expe...","Reddit content, research use",holdout,native
+human/wp-118.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: When you were younger , you sold your soul to the Devil . Now that you are studying law you realize that contracts signe...","Reddit content, research use",holdout,native
+human/wp-119.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: You are a regular NPC in a game who 's tired of the protagonist dying in a pointless manner , only to respawn at the nea...","Reddit content, research use",holdout,native
+human/wp-120.txt,human,fiction,,,pre-2017,,,"WritingPrompts, Fan et al. 2018 (Reddit pre-2017); prompt: An extremely old man is murdered . He comes back as a ghost , but is too stubborn to help investigators .","Reddit content, research use",holdout,native
