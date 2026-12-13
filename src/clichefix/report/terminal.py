@@ -6,6 +6,7 @@ from collections.abc import Sequence
 
 from ..logistic import logistic_line
 from ..models import Report
+from ..verdict import verdict_for_report
 
 try:  # rich is optional: `pip install clichefix[rich]` for colours; without it the output is plain text
     from rich.console import Console
@@ -91,6 +92,9 @@ def _render_plain(text: str, report: Report) -> None:
         print(f"Predictability: {report.predictability:.2f} (Binoculars; lower = more predictable, more model-like)")
         print("It is not part of the score and not proof of authorship.")
         print(f"Models: {report.predictability_models}")
+    verdict = verdict_for_report(report)
+    if verdict:
+        print(verdict)
     print(NOTE)
 
 
@@ -138,4 +142,7 @@ def _render_rich(text: str, report: Report) -> None:
                       "more model-like)")
         console.print("It is not part of the score and not proof of authorship.")
         console.print(f"Models: {report.predictability_models}", markup=False)
+    verdict = verdict_for_report(report)
+    if verdict:
+        console.print(verdict, markup=False)
     console.print(f"[dim]{NOTE}[/dim]")

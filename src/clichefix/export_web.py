@@ -67,10 +67,12 @@ def export(out: Path) -> tuple[int, list[str]]:
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     second = (_WEB / "second_opinion.js").read_text(encoding="utf-8").replace("</", "<\\/")
     logistic_js = (_WEB / "logistic.js").read_text(encoding="utf-8").replace("</", "<\\/")
+    verdict_js = (_WEB / "verdict.js").read_text(encoding="utf-8").replace("</", "<\\/")
     for key, val in (("__DICT_VERSION__", dictionary_version()), ("__COUNT__", str(len(data["markers"]))),
                      ("__VERSION__", __version__), ("__DATA__", payload),
                      ("__ENGINE__", (_WEB / "engine.js").read_text(encoding="utf-8")),
                      ("__LOGISTIC__", logistic_js),
+                     ("__VERDICT__", verdict_js),
                      ("__SECOND_OPINION__", second)):
         html = html.replace(key, val)
     Path(out).write_text(html, encoding="utf-8")

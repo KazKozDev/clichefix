@@ -358,6 +358,23 @@ Stage-1, each sealed set opened once under the old pass rule, not remeasured her
 
 **In short:** academic is a mode in the tool. Auto selects it when the measured cue rule reaches 6 points. The flag cut is 44. Participial clauses count only from 10 per 1,000 words, rich vocabulary only from MATTR 0.735, and `phr-plays-a-role` does not count. On targeted academic dev the study moved human flags from 12/50 to 6/50 and model flags from 46/50 to 44/50. One run of this library on those same dev files, with the batch-1 markers already in the scorer, got 6/50 human and 45/50 model. Main dev, with academic settings only on texts the detector calls academic: docs, fiction and social match genre mode on this library (0/15 and 11/29, 0/25 and 14/23, 1/38 and 14/24). Business humans go from 4/18 to 3/18. Main academic is 2/23 human and 24/33 model. This was not confirmed on a sealed set. The cut and the three rules were not retuned.
 
+## Combined verdict (2026-12-13)
+
+**In short:** On the 252 main-dev texts the three flags do not land together on a human text. All three flag 0 of 119 humans and 53 of 133 model texts. Two of the three flag 0 humans and 41 model texts. One flag is up for 15 humans and 31 model texts. None are up for 104 humans and 8 model texts. With only the hand score and the logistic score, both flag 0 of 119 and 58 of 133, one flags 8 of 119 and 49 of 133, and neither flags 111 of 119 and 26 of 133. The wrong kind of text in a level, rounded to the nearest percent with a 95% Wilson range: all three, 0% (between 0% and 7%); two of three, 0% (between 0% and 9%); one of three, 33% (between 21% and 47%); none of the three, 7% (between 4% and 13%). Hand and logistic only: both, 0% (between 0% and 6%); one, 14% (between 7% and 25%); neither, 19% (between 13% and 26%). These rates come from our test set, where humans and model texts are about half and half, so on real text with a different mix the error rate will differ. Measured on the texts these scores were tuned on; on new texts expect more mistakes. On the public RAID slice the logistic score was near chance (AUC 0.52), so the levels' error rates above hold only for text like ours. This is not proof of who wrote it.
+
+Counted once on main dev. No sealed set was opened and nothing was retuned. On a model-leaning level the error is the human texts there divided by every text there. On "no clear signs" the error is the model texts there divided by every text there. The percentage is that share rounded to the nearest percent. The range is a 95% Wilson interval with z = 1.96. A text is academic when the cue rule fires, and otherwise uses its genre mode. The hand score flags at that mode's cut (fiction 29, academic 44, otherwise 40): 7 of 119 humans and 96 of 133 model texts. The logistic score flags only above 3.039639573142114: 1 of 119 and 69 of 133. Binoculars is the cached dev number and flags at or under 0.71, the cut that keeps 7 of 119 humans: 7 of 119 and 107 of 133. Every cache row matched the text.
+
+| Hand flag | Logistic flag | Binoculars flag | Human texts | Model texts |
+|---|---|---|---|---|
+| no | no | no | 104 | 8 |
+| no | no | yes | 7 | 18 |
+| no | yes | no | 1 | 7 |
+| no | yes | yes | 0 | 4 |
+| yes | no | no | 7 | 6 |
+| yes | no | yes | 0 | 32 |
+| yes | yes | no | 0 | 5 |
+| yes | yes | yes | 0 | 53 |
+
 ## Open checks
 
 - Robustness: how much the score falls after a model paraphrases the text.

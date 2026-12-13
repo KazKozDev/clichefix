@@ -95,8 +95,9 @@ def _expected_total() -> int | None:
         total = 0
         for mid in MODELS:
             for sib in HfApi().model_info(mid).siblings or []:
-                if isinstance(getattr(sib, "size", None), int):
-                    total += sib.size
+                size = getattr(sib, "size", None)
+                if isinstance(size, int):
+                    total += size
         _total_cache["value"] = total or None
     except Exception:  # noqa: BLE001  # offline registry or API shape change: report unknown size
         _total_cache["value"] = None
@@ -146,9 +147,10 @@ def _download_job() -> None:
         for mid in MODELS:
             info = api.model_info(mid)
             for sib in info.siblings or []:
-                size = sib.size if isinstance(getattr(sib, "size", None), int) else 0
-                jobs.append((mid, sib.rfilename, size))
-                total += size
+                size = getattr(sib, "size", None)
+                got = size if isinstance(size, int) else 0
+                jobs.append((mid, sib.rfilename, got))
+                total += got
         with _state_lock:
             _download["total_bytes"] = total or None
         done = 0

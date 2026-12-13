@@ -93,6 +93,7 @@ footer{color:var(--mut);font-size:.85rem;padding:34px 0 40px}
 <div class="top"><span class="num" id="num">0</span><span class="lab" id="lab">clean</span><span class="sum" id="meta"></span></div>
 <div class="meter"><i id="bar"></i></div>
 <p class="hint" id="logistic"></p>
+<p class="hint" id="verdict"></p>
 <p class="hint" id="warn"></p>
 <div class="cols">
 <div><h2 id="hith">Flagged places</h2><div id="hits"></div><button class="link" id="showall" type="button" hidden style="margin-top:10px"></button></div>
@@ -147,6 +148,7 @@ footer{color:var(--mut);font-size:.85rem;padding:34px 0 40px}
 const DATA = __DATA__;
 __ENGINE__
 __LOGISTIC__
+__VERDICT__
 if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
   const compiled = compile(DATA.markers);
@@ -170,6 +172,20 @@ if (typeof document !== "undefined") {
     return analyze(k === "commit" ? commitMask(text) : k === "code" ? extractComments(text, $("lang").value) : text, DATA, compiled, o);
   }
   const say = (t, isErr) => { $("msg").textContent = t; $("msg").className = "hint" + (isErr ? " err" : ""); };
+  // The helper script also declares verdictText. Keep this copy.
+  const agreementLine = verdictText;
+
+  let binoValue = null, binoText = null;
+  function paintVerdict(r, logisticFlag) {
+    const hand = r.label === "noticeable" || r.label === "strong";
+    const bino = $("in").value === binoText && typeof binoValue === "number" ? binocularsFlagged(binoValue) : null;
+    $("verdict").textContent = agreementLine(hand, logisticFlag, bino);
+  }
+  window.clichefixSetBinoculars = (value, owned) => {
+    binoValue = value;
+    binoText = owned == null ? $("in").value : owned;
+    if (current) paintVerdict(current, logisticLine(current.categories, current.contributions, DATA.logistic).flagged);
+  };
 
   function render() {
     const text = $("in").value, empty = !text.trim();
@@ -193,6 +209,7 @@ if (typeof document !== "undefined") {
     $("num").textContent = r.score; $("lab").textContent = r.label;
     const alt = logisticLine(r.categories, r.contributions, DATA.logistic);
     $("logistic").textContent = alt.text + " " + alt.note;
+    paintVerdict(r, alt.flagged);
     const colour = r.score < 15 ? "good" : r.score < 40 ? "warn" : r.score < 70 ? "bad" : "worse";
     $("num").style.color = $("lab").style.color = "var(--" + colour + ")"; $("bar").style.background = "var(--" + colour + ")"; $("bar").style.width = r.score + "%";
     $("meta").textContent = r.words + " words · " + r.matches.length + " flagged · " + r.mode + (r.modeDetected ? " (detected)" : "");
@@ -281,13 +298,16 @@ if (typeof document !== "undefined") {
   const COLORS = { lexical:"#ffe28a", phrasal:"#ffc9a3", structural:"#c9e4ff", format:"#e2d4ff", tonal:"#ffd1e3", fiction:"#cdeccd" };
   function reportHtml() {
     const r = current, text = currentText, alt = logisticLine(r.categories, r.contributions, DATA.logistic);
+    const hand = r.label === "noticeable" || r.label === "strong";
+    const bino = text === binoText && typeof binoValue === "number" ? binocularsFlagged(binoValue) : null;
+    const verdict = agreementLine(hand, alt.flagged, bino);
     let out = "", pos = 0;
     r.spans.forEach((s, n) => { const top = s.items.reduce((a, b) => b.weight > a.weight ? b : a);
       out += esc(text.slice(pos, s.start)) + '<mark style="background:' + (COLORS[top.category] || "#ffe28a") + '" title="' + esc(s.items.map(m => m.text.trim() + " (" + m.category + "): " + m.why + (m.suggestion ? " -> " + m.suggestion : "")).join("\n")) + '">' + esc(text.slice(s.start, s.end)) + "<sup>" + (n + 1) + "</sup></mark>"; pos = s.end; });
     out += esc(text.slice(pos));
     const sig = r.signals.map(s => "<li>" + esc(s.why) + " <i>measured " + s.value + ", limit " + s.threshold + "</i></li>").join("") || "<li>none</li>";
     const rows = r.spans.map((s, n) => "<li>" + (n + 1) + ". <mark style=\"background:" + (COLORS[s.items[0].category] || "#ffe28a") + '">' + esc(s.items.map(m => m.text.trim()).join(" / ")) + "</mark> " + esc(s.items.map(m => m.why).join(" | ")) + s.items.filter(m => m.suggestion).map(m => " <i>&rarr; " + esc(m.suggestion) + "</i>").join("") + "</li>").join("") || "<li>none</li>";
-    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>clichefix report</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#222}.text{white-space:pre-wrap;border:1px solid #ddd;border-radius:6px;padding:1rem;background:#fafafa}mark{padding:0 2px;border-radius:3px}sup{font-size:.65em;color:#666}li{margin:.3rem 0}</style></head><body><h1>clichefix report</h1><p><b>Score ' + r.score + "/100</b> (" + r.label + ") &middot; " + r.words + " words &middot; " + r.matches.length + " flagged places &middot; mode " + esc(r.mode) + " &middot; dictionary " + esc(DATA.dictionaryVersion) + '</p><p>' + esc(alt.text + " " + alt.note) + '</p><h2>Text</h2><div class="text">' + out + "</div><h2>Whole-text findings</h2><ul>" + sig + '</ul><h2>Every flagged place</h2><ol style="list-style:none;padding:0">' + rows + "</ol><p>Editing aid, not an AI detector: it shows where the text sounds like typical LLM output and cannot tell who wrote it.</p></body></html>";
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>clichefix report</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#222}.text{white-space:pre-wrap;border:1px solid #ddd;border-radius:6px;padding:1rem;background:#fafafa}mark{padding:0 2px;border-radius:3px}sup{font-size:.65em;color:#666}li{margin:.3rem 0}</style></head><body><h1>clichefix report</h1><p><b>Score ' + r.score + "/100</b> (" + r.label + ") &middot; " + r.words + " words &middot; " + r.matches.length + " flagged places &middot; mode " + esc(r.mode) + " &middot; dictionary " + esc(DATA.dictionaryVersion) + '</p><p>' + esc(alt.text + " " + alt.note) + "</p><p>" + esc(verdict) + '</p><h2>Text</h2><div class="text">' + out + "</div><h2>Whole-text findings</h2><ul>" + sig + '</ul><h2>Every flagged place</h2><ol style="list-style:none;padding:0">' + rows + "</ol><p>Editing aid, not an AI detector: it shows where the text sounds like typical LLM output and cannot tell who wrote it.</p></body></html>";
   }
   $("dlhtml").addEventListener("click", () => { if (current) download("clichefix-report.html", "text/html", reportHtml()); });
   $("dljson").addEventListener("click", () => { if (!current) return; const r = current;

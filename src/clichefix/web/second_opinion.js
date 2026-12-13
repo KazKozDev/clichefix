@@ -84,6 +84,10 @@ if (typeof document !== "undefined") (function () {
   let enabled = false;        // the switch; off by default
   let inflight = null;        // AbortController for the current /binoculars call
 
+  function tellBinoculars(value, owned) {
+    if (window.clichefixSetBinoculars) window.clichefixSetBinoculars(value, owned);
+  }
+
   function setLine(html) {
     let el = $("so-line");
     if (!html) { if (el) el.remove(); return; }
@@ -146,11 +150,11 @@ if (typeof document !== "undefined") (function () {
   }
 
   function refreshLine() {
-    if (!enabled || !status.present) { setLine(null); return; }
+    if (!enabled || !status.present) { setLine(null); tellBinoculars(null, $("in").value); return; }
     const text = $("in").value;
     const words = text.trim().split(/\s+/).filter(Boolean).length;
-    if (!text.trim()) { setLine(null); return; }
-    if (words < 100) { setLine("<span class='hint'>Second opinion: under 100 words, skipped (too noisy).</span>"); return; }
+    if (!text.trim()) { setLine(null); tellBinoculars(null, text); return; }
+    if (words < 100) { setLine("<span class='hint'>Second opinion: under 100 words, skipped (too noisy).</span>"); tellBinoculars(null, text); return; }
     setLine("<span class='hint'>Second opinion: computing…</span>");
     if (inflight) inflight.abort();
     const ctl = new AbortController();
@@ -158,11 +162,16 @@ if (typeof document !== "undefined") (function () {
     fetch(binocularsUrl(helper.port), { method: "POST", body: text, signal: ctl.signal, headers: authHeader(helper.token) })
       .then(r => r.json().then(j => ({ ok: r.ok, j: j })).catch(() => ({ ok: false, j: null })))
       .then(({ ok, j }) => {
-        if (ctl.signal.aborted) return;
-        if (ok && j && typeof j.score === "number") setLine("<span class='hint'>Second opinion: " + esc(meaningFor(j.score)) + "</span>");
-        else setLine("<span class='hint'>Second opinion unavailable" + (j && j.error ? ": " + esc(j.error) : ".") + "</span>");
+        if (ctl.signal.aborted || $("in").value !== text) return;
+        if (ok && j && typeof j.score === "number") {
+          setLine("<span class='hint'>Second opinion: " + esc(meaningFor(j.score)) + "</span>");
+          tellBinoculars(j.score, text);
+        } else {
+          setLine("<span class='hint'>Second opinion unavailable" + (j && j.error ? ": " + esc(j.error) : ".") + "</span>");
+          tellBinoculars(null, text);
+        }
       })
-      .catch(e => { if (e && e.name !== "AbortError") setLine("<span class='hint'>Second opinion: the helper did not answer.</span>"); });
+      .catch(e => { if (e && e.name !== "AbortError") { setLine("<span class='hint'>Second opinion: the helper did not answer.</span>"); tellBinoculars(null, text); } });
   }
 
   function pollStatus(then) {

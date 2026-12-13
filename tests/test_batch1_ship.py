@@ -121,9 +121,13 @@ def test_config_and_cli_name_the_score(tmp_path, capsys):
     assert "logistic" in out and "hand" in out
     assert "Alternative score (logistic):" in out
     assert "does not change the main score" in out
+    flat = " ".join(out.split())
+    assert "On our 252 test texts" in flat and "not proof of who wrote it" in flat
+    assert "wrong for about" in flat and "between" in flat and "half and half" in flat
+    assert "Measured on the texts these scores were tuned on" in flat
     assert main(["check", str(path), "--no-config", "--no-detectors"]) == 0
-    plain = capsys.readouterr().out
-    assert "(hand," in plain and "Alternative score" not in plain
+    plain = " ".join(capsys.readouterr().out.split())
+    assert "(hand," in plain and "Alternative score" not in plain and "On our 252 test texts" not in plain
 
 
 def test_default_score_stays_hand_and_logistic_is_opt_in():

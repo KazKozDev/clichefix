@@ -6,6 +6,7 @@ from html import escape
 
 from ..logistic import logistic_line
 from ..models import Match, Report
+from ..verdict import verdict_for_report
 
 COLORS = {"lexical": "#ffe28a", "phrasal": "#ffc9a3", "structural": "#c9e4ff", "format": "#e2d4ff",
           "tonal": "#ffd1e3", "fiction": "#cdeccd"}
@@ -69,6 +70,8 @@ def render_html(text: str, report: Report, title: str = "clichefix report") -> s
     alt = ""
     if report.logistic_score is not None and report.logistic_cut is not None:
         alt = f"<p>{escape(logistic_line(report.logistic_score, report.logistic_cut))}</p>"
+    found = verdict_for_report(report)
+    verdict = f"<p>{escape(found)}</p>" if found else ""
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>
 <style>
@@ -82,7 +85,7 @@ li{{margin:.3rem 0}} .note{{color:#666;font-size:.9rem}}
 <p class="score">Score <b>{report.score}/100</b> (hand) ({report.label}) &middot; {report.words} words &middot;
 {len(report.matches)} flagged places &middot; mode {escape(report.mode)} &middot; dictionary {escape(report.dictionary_version)}</p>
 {alt}{warnings}<p class="legend">{legend}</p>
-{classifier}{predictability}<h2>Text</h2>
+{classifier}{predictability}{verdict}<h2>Text</h2>
 <div class="text">{"".join(parts)}</div>
 <h2>Whole-text findings (no single place to point at)</h2>
 <ul>{findings or "<li>none</li>"}</ul>
