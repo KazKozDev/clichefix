@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 
@@ -161,6 +162,9 @@ def test_phrase_loader_reads_only_the_mit_lists(tmp_path: Path):
 
 
 def test_cached_lists_match_the_downloaded_files():
+    missing = [p for p in (kinds.BIGRAMS, kinds.TRIGRAMS, kinds.PATTERNS) if not p.exists()]
+    if missing:
+        pytest.skip(f"slop-score cache not downloaded (git-ignored): {missing[0].name}")
     bigrams, bigram_skips = kinds.load_phrases(kinds.BIGRAMS)
     trigrams, trigram_skips = kinds.load_phrases(kinds.TRIGRAMS)
     assert bigram_skips == 0 and trigram_skips == 0
@@ -170,6 +174,15 @@ def test_cached_lists_match_the_downloaded_files():
     compiled, skipped = kinds.load_pattern_file(kinds.PATTERNS)
     assert skipped == 0
     assert len(compiled) == 62
+
+
+def test_pattern_loader_compiles_inline_fixture(tmp_path):
+    path = tmp_path / "flag_patterns.json"
+    path.write_text(json.dumps({"ok": "foo bar", "bad": "(unclosed"}), encoding="utf-8")
+    compiled, skipped = kinds.load_pattern_file(path)
+    assert [name for name, _ in compiled] == ["chop:ok"]
+    assert skipped == 1
+    assert kinds.regex_hits("foo bar here", compiled) == {"chop:ok": 1}
 
 
 def _passing_dev_rows():
@@ -207,6 +220,8 @@ def test_holdout_command_refuses_before_any_corpus_read(monkeypatch):
 
 
 def test_holdout_command_scores_and_prints_the_frozen_floors(capsys, monkeypatch):
+    monkeypatch.setattr(kinds, "load_phrases", lambda path: ({("said", "voice")}, 0))
+    monkeypatch.setattr(kinds, "load_pattern_file", lambda path: ([], 0))
     monkeypatch.setattr(kinds, "FROZEN", {"slop-score": 1, "slop-chop": 1})
     splits = []
 
