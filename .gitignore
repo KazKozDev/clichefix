@@ -9,6 +9,7 @@ eval/corpus/**/*.txt
 eval/corpus_fresh/**/*.txt
 eval/corpus_fresh_2/**/*.txt
 !eval/corpus/**/.gitkeep
+eval/corpus_targeted*/**/*.txt
 eval/results/*
 !eval/results/.gitkeep
 eval/corpus/meta.csv.bak

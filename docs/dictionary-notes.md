@@ -19,7 +19,7 @@ Fiction: 43 markers, all grade D, weight 1–3. Human fiction uses several of th
 
 ## Known limits
 
-- **Weights come from the audit, not from fitting.** `eval/tune_weights.py` fits them on `eval/corpus`.
+- **Weights: markers are hand-set, one constant is fitted.** Marker weights come from the audit; `eval/tune_weights.py` only proposes changes and the dictionary is never rewritten by a script. Fitted on `eval/corpus` and live in `scoring.py`: `SATURATION` 35 (2026-12-10). Proposed by the same grid but not applied: `SIGNAL_UNIT` 6.0 (code has 3.0) and diversity step 0.0 (code gives 10% per extra category); see `eval/results/tuned_params.json` and `docs/corpus-checks.md` ("Targeted holdout", sensitivity without the shared-chat texts).
 - **Markdown README files** written by people score 27–38 in `general` mode (Markdown markers). Use `--mode docs`: the same files score 2–13.
 - **Eras** are used only when you pass one (`--era`, `analyze(era=...)`, config `era`). Markers of other eras weigh 0.75 (next era) or 0.5 (further). The factors and the era dates (from Wikipedia, "not rigid") are tentative. The late-2026 entries (`gpt6`) come from a Wikipedia section that the page itself marks as unreliable.
 - **The fiction list** is mostly grade D.

@@ -212,6 +212,74 @@ By model, share caught at 40: Claude 40%, DeepSeek 56%, Gemini 50%, GPT 50%, Gro
 - **Fiction.** Model fiction scores 20 on average against 6.7 for human fiction. Both are far below 40, so the usual threshold never fires; a lower cut-off for the fiction mode would be needed. We did not choose one on this set.
 - **Headings.** 12 of 25 model introductions begin with a heading such as `**Introduction**` (3 of 30 in the main corpus), the human excerpts have none. Removing the heading before scoring leaves the academic AUC at 0.961 and the catch rate at 24 of 25, so the result does not depend on it.
 - **Size.** 10 tasks, two genres, one text missing. It says where to look, not how accurate the tool is.
+- **Coverage gaps (from `meta.csv`).** Only academic and fiction genres — no business, docs or social texts. One DeepSeek fiction text missing (`fic-25`), so 24 model fiction texts against 30 human ones. Only Claude's version is confirmed (Sonnet 5.5 at medium effort); GPT, Grok and DeepSeek versions are not confirmed for this set, and Gemini's is unknown (`auto`).
+
+## Targeted holdout, read once (2026-12-13)
+
+**In short:** we checked the two frozen choices on a held-back set built for the same two weak spots. The fiction cutoff of 29 holds: it flags none of 40 human excerpts and catches more model scenes (3 of 30) than the usual 40 (0 of 30). Academic stays as it was: no fix passed on dev, so nothing was added, and the holdout flags 10 of 40 human introductions at the usual threshold.
+
+What is in it (`eval/corpus_targeted_dev/` = tuning, `eval/corpus_targeted_holdout/` = this check; texts git-ignored, metadata tracked):
+
+- **Human, 80 holdout texts (100 dev):** 40 PLOS introductions (CC BY, published before 2022-11-30) and 40 Project Gutenberg excerpts (1900-1930 novels plus 1950s-1960s unrenewed magazine stories, US public domain). Built by `eval/build_targeted_human.py`.
+- **Model, 60 holdout texts (100 dev):** 6 introductions and 6 scenes per model (`aca-41`..`aca-46`, `fic-41`..`fic-46`), one new chat per prompt except where noted below, answers saved unedited. Versions as recorded in `gen-log.csv`: GPT-6.2 (Thinking effort High), Claude Sonnet 5.5 Medium, Grok Auto (version not shown), Gemini Авто (version not shown), DeepSeek (toggles only; 13 answers pasted by hand, see limitation).
+- **Frozen choice (from dev, `reports/targeted-dev-choice.md`):** academic multiplier 1 with cutoff 40 (no candidate passed: even removing all five suspect markers left 6 of 50 human introductions flagged); fiction cutoff 29 (targeted dev 2/50 human = 4%, 5/50 model = 10%; no new main-dev human flags). Fiction AUC on this set's dev part is 0.72 (main corpus fiction: 0.91), so the fiction signal itself is weak here and the cutoff only shifts a weak ranking.
+
+`python eval/targeted_check.py --holdout --academic-factor 1 --fiction-cut 29` (single run, parameters frozen on dev):
+
+| | human | model | AUC | human flagged | model caught |
+|---|---|---|---|---|---|
+| academic, cutoff 40 | 40 | 30 | .9308 | 25% (10/40) | 100% (30/30) |
+| fiction, cutoff 40 | 40 | 30 | .6871 | 0% (0/40) | 0% (0/30) |
+| fiction, cutoff 29 | 40 | 30 | .6871 | 0% (0/40) | 10% (3/30) |
+
+- **Academic verdict:** nothing was added (no fix passed on dev). At the unchanged cutoff, holdout flags 10 of 40 human introductions, close to the 12 of 50 on dev.
+- **Fiction verdict:** cutoff 29 holds. Human flags are 0 of 40 (rule: at most 5%), and model catches are 3 of 30, above the 0 of 30 at cutoff 40. The cutoff changes no ranking (same AUC either way); most model scenes still score below 29.
+- **Shared chats (limitation).** 13 hand-pasted DeepSeek answers came from chats with 2-3 prompts each instead of one new chat per prompt: `deepseek__aca-46__plain.txt` (with fic-31), `deepseek__fic-31` through `deepseek__fic-40` (paired 32/33, 34/35, 36/37, 38/39; fic-40 shares its chat with holdout fic-41/42), `deepseek__fic-41__plain.txt` and `deepseek__fic-42__plain.txt` (with fic-40). Answers in one chat may have influenced each other, and the fic-40 chat crosses the dev/holdout line, so the two splits are not fully independent for these files.
+- **Sensitivity (not a new choice).** Same frozen parameters with those 13 files excluded, using the script's own functions on the filtered rows: dev fiction at 29 flags 2/50 human and 5/40 model (AUC .7470); holdout fiction at 29 flags 0/40 human and 3/28 model (AUC .6915); academic unchanged on both parts (dev 12/50 and 46/50, holdout 10/40 and 29/29). The verdict is the same without them.
+
+## Separation by text length (2026-12-13)
+
+**In short:** length does not explain the score away. On the main dev set the middle bin (300-450 words, 33 human and 103 model texts) separates with AUC 0.80, close to the overall 0.82, and the targeted holdout middle bin reaches 0.82 with no human flags. Long human texts flag more often than short ones, so length and genre stay confounded.
+
+`python eval/auc_by_length.py` (report only, chooses nothing). Bins use the scored word count; flagged means noticeable or worse at the mode-correct cut-off (29 for fiction, 40 otherwise). Bins with fewer than 20 texts on either side are marked SMALL and prove nothing alone.
+
+| set | bin | human | model | AUC | human flagged | model flagged |
+|---|---|---|---|---|---|---|
+| main dev | <300 | 47 | 11 | .927 SMALL | 2% | 73% |
+| main dev | 300-450 | 33 | 103 | .800 | 12% | 51% |
+| main dev | >450 | 39 | 19 | .711 SMALL | 5% | 37% |
+| main holdout | <300 | 11 | 4 | .784 SMALL | 9% | 75% |
+| main holdout | 300-450 | 14 | 45 | .817 SMALL | 7% | 44% |
+| main holdout | >450 | 16 | 8 | .656 SMALL | 0% | 0% |
+| targeted dev | 300-450 | 49 | 75 | .831 | 6% | 49% |
+| targeted dev | >450 | 51 | 25 | .703 | 22% | 56% |
+| targeted holdout | 300-450 | 36 | 45 | .820 | 0% | 53% |
+| targeted holdout | >450 | 44 | 14 | .739 SMALL | 23% | 64% |
+
+The targeted sets have no texts under 300 words by construction (200-word floor), and one model text under 300 on targeted holdout. On the targeted sets the long bin flags more human texts (22-23%) than the middle bin (0-6%): longer PLOS introductions carry more academic markers, so the length split cannot separate length from genre here. Most main-corpus bins are SMALL; only the main dev middle bin is large on both sides.
+
+## Academic fix attempt with Kobak excess words (2026-12-13)
+
+**In short:** we tried down-weighting ordinary scientific words using Kobak's pre-2022 PubMed baselines. No pre-specified rule met the target on academic dev: the best leaves 8 of 50 human introductions flagged, above the 10% cap. Nothing was added, and the blind confirmation set `eval/corpus_targeted_holdout2/` stays unread.
+
+Data: Kobak et al. 2024 excess-vocabulary counts (Kobak repo, MIT licence), pooled 2019–2021 PubMed abstracts against 2024, cached git-ignored at `eval/results/cache_targeted/kobak-llm-excess-vocab/`. Of the five suspect words, pivotal (2024 rate 3.16× the earlier rate) and valuable (2.46×) are excess style words; furthermore (6.5% of earlier abstracts) and paramount (0.20%) are common but not excess; "plays a role" is not a unigram in the table and moves only when a variant discounts phrasal matches.
+
+Target (fixed before the run): at most 5/50 human and at least 43/50 model flags at 40 on targeted academic dev; on main dev all genres, at most 7/119 human and at least 68/133 model flags with AUC at or over 0.819580. Non-fiction flags at 40, fiction at the existing 29. The first listed variant passing everything would have been frozen; none was.
+
+| Variant | Targeted academic (hum / mod / AUC) | Main, all genres (hum / mod / AUC) | Gate |
+|---|---|---|---|
+| baseline | 12/50 / 46/50 / .942400 | 7/119 / 68/133 / .819580 | human 24% |
+| half | 11/50 / 46/50 / .945200 | 7/119 / 68/133 / .822771 | human 22% |
+| zero | 8/50 / 45/50 / .944800 | 7/119 / 68/133 / .825235 | human 16% |
+| boost | 13/50 / 45/50 / .927600 | 8/119 / 69/133 / .823277 | human 26%; main human 8 |
+| density-1 | 9/50 / 42/50 / .942200 | 7/119 / 63/133 / .819233 | human 18%; model 42/50; main model 63; AUC down |
+| one-half | 13/50 / 45/50 / .927600 | 8/119 / 68/133 / .822613 | human 26%; main human 8 |
+| two-half | 13/50 / 45/50 / .927600 | 8/119 / 65/133 / .820054 | human 26%; main human 8; main model 65 |
+| two-zero | 13/50 / 45/50 / .927600 | 8/119 / 62/133 / .804827 | human 26%; main human 8; main model 62; AUC down |
+
+**Verdict: none passes.** Doubling the excess style words raises human flags, because PLOS introductions already use them. Zeroing the common non-excess words is the only change that holds the main split while cutting academic flags, and it stops at 8/50. Re-run 2026-12-13 via `python eval/academic_kobak.py` reproduces these exact numbers.
+
+Next step: a diagnosis of what else drives human science scores is running; the confirmation, if any rule ever passes, would read `eval/corpus_targeted_holdout2/` once.
 
 ## Open checks
 
