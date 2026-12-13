@@ -18,6 +18,28 @@ def test_offsets_point_at_matched_text():
         assert text[m.start:m.end] == m.text
 
 
+def test_phrase_matches_any_whitespace_run():
+    """A multi-word phrase matches across spaces, a line break, or a tab, and the span is the original text."""
+    from clichefix.matcher import find_matches
+    from clichefix.models import Marker
+
+    marker = Marker(
+        id="phr-plays-a-role", category="phrasal", family="inflated-significance",
+        kind="phrase", pattern="plays a role", weight=3, evidence="C",
+        example="plays a role", explanation_en="stock phrase", suggestion="matters",
+    )
+    plain = "plays a role"
+    base = find_matches(plain, [marker])
+    assert len(base) == 1 and base[0].text == "plays a role"
+    assert plain[base[0].start:base[0].end] == base[0].text
+
+    for text in ("plays  a role", "plays a\nrole", "plays\ta role"):
+        hits = find_matches(text, [marker])
+        assert [h.marker_id for h in hits] == ["phr-plays-a-role"]
+        assert text[hits[0].start:hits[0].end] == hits[0].text
+        assert hits[0].text.split() == ["plays", "a", "role"]
+
+
 def test_word_forms_cover_british_double_l_and_new_markers():
     from clichefix import analyze
 

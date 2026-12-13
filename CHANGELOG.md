@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.1.0 (unreleased)
+- Multi-word phrase markers match across any whitespace (double spaces, line breaks, tabs). Spans still point at the original characters.
 - A second fresh set `eval/corpus_fresh_2/` (58 human, 49 model texts; academic introductions and fiction) built by `eval/build_fresh_human.py` and `make_prompt_sheet.py --fresh`, read once; `eval/typical_answer_probe.py` (distance to a typical model answer) and `raid_check.py --by-domain` (one threshold per RAID domain, whole folder). Results in [corpus-checks.md](docs/corpus-checks.md).
 - `check --predictability` (or `--predictability-models OBSERVER PERFORMER`, API `analyze(..., predictability=True)`): the Binoculars score from two local language models, in `Report.predictability`. Off by default, never changes the score, nothing is downloaded, needs `clichefix[classifier]` and about 10 GB of memory. Texts under 100 words are skipped with a warning. The Binoculars code moved from `eval/perplexity.py` into `clichefix/detectors/predictability.py`.
 - `eval/originality_probe.py` (measuring tool): seven simple counts for "no thoughts of its own" (numbers, names, details, vague words, hedges, first person, restating sentences); none separates model texts from human ones on both parts of the corpus, so no signal was added.

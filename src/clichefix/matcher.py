@@ -10,11 +10,19 @@ from .models import Marker, Match
 _SUFFIXES = r"(?:s|es|ed|d|ing|ly)?"
 
 
+def _phrase_body(pattern: str) -> str:
+    """Literal phrase, with any whitespace run allowed between words. The text itself is not rewritten."""
+    words = pattern.split()
+    if len(words) < 2:
+        return re.escape(pattern)
+    return r"\s+".join(re.escape(w) for w in words)
+
+
 def _regex_for(marker: Marker) -> re.Pattern[str]:
     if marker.kind == "regex":
         return re.compile(marker.pattern, re.IGNORECASE | re.MULTILINE)
-    escaped = re.escape(marker.pattern)
     if marker.kind == "word":
+        escaped = re.escape(marker.pattern)
         # rule-based inflection: checked against all 97 word markers, a lemmatizer would add nothing
         if marker.pattern.endswith("y"):  # tapestry -> tapestries
             return re.compile(rf"\b{escaped[:-1]}(?:y|ies|ied|ying){_SUFFIXES}\b", re.IGNORECASE)
@@ -22,7 +30,7 @@ def _regex_for(marker: Marker) -> re.Pattern[str]:
         if re.search(r"[aeiou]l$", marker.pattern):  # unravel -> unravelled (British doubling)
             return re.compile(rf"\b{stem}l?e?{_SUFFIXES}\b", re.IGNORECASE)
         return re.compile(rf"\b{stem}e?{_SUFFIXES}\b", re.IGNORECASE)
-    return re.compile(rf"\b{escaped}\b", re.IGNORECASE)
+    return re.compile(rf"\b{_phrase_body(marker.pattern)}\b", re.IGNORECASE)
 
 
 def find_matches(text: str, markers: list[Marker]) -> list[Match]:
