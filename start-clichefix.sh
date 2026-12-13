@@ -48,9 +48,53 @@ if ! "$PY" -c 'import yaml' 2>/dev/null; then
   PY="$VPY"
 fi
 
+# Starts the local second-opinion helper. Sets HELPER_JSON, HELPER_PID and FRAG
+# (the #so=...&port=... URL fragment). The token file is created mode 600
+# before the helper writes to it. Returns 0 when the helper answered.
+start_helper() {
+  HELPER_JSON="$APP/helper.json"
+  HELPER_PID=""
+  FRAG=""
+  rm -f "$HELPER_JSON"
+  ( umask 077; : > "$HELPER_JSON" )
+  PYTHONPATH="$ROOT/src" nohup "$PY" -m clichefix.web_helper >"$HELPER_JSON" 2>"$APP/helper.log" &
+  HELPER_PID=$!
+  trap 'kill $HELPER_PID 2>/dev/null' EXIT INT TERM HUP
+  local i
+  for i in $(seq 1 50); do
+    [ -s "$HELPER_JSON" ] && break
+    kill -0 $HELPER_PID 2>/dev/null || break
+    sleep 0.1
+  done
+  if [ ! -s "$HELPER_JSON" ]; then kill $HELPER_PID 2>/dev/null; return 1; fi
+  chmod 600 "$HELPER_JSON"
+  FRAG=$(PYTHONPATH="$ROOT/src" "$PY" -c 'import json,sys; d=json.load(open(sys.argv[1])); print("#so=" + d["token"] + "&port=" + str(d["port"]))' "$HELPER_JSON" 2>/dev/null) || return 1
+  [ -n "$FRAG" ] || return 1
+  return 0
+}
+
+open_with_helper() {
+  local URL
+  URL=$(PYTHONPATH="$ROOT/src" "$PY" -c 'import sys,urllib.parse; print("file://" + urllib.parse.quote(sys.argv[1]))' "$OUT")
+  open_page "$URL$FRAG"
+  say "Second-opinion helper running (close this window to stop it)."
+  wait $HELPER_PID 2>/dev/null
+}
+
+main() {
 if PYTHONPATH="$ROOT/src" "$PY" -m clichefix export-web "$OUT" >/dev/null 2>&1; then
   say "Opening $OUT"
-  open_page "$OUT"
+  if [ "${CLICHEFIX_NO_OPEN:-0}" = 1 ]; then open_page "$OUT"; return 0; fi
+  if start_helper; then
+    open_with_helper
+  else
+    open_page "$OUT"
+  fi
 else
   use_ready_page "Could not build the page."
+fi
+}
+
+if [ "${BASH_SOURCE[0]:-}" = "$0" ]; then
+  main "$@"
 fi
