@@ -119,7 +119,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
                 if isinstance(predictability, bool) else predictability)
             predictability_value = predictability_detector.score(text, observer, performer)
             predictability_models = f"{observer} + {performer}"
-    return Report(score=score, label=label_for(score), words=words, matches=matches,
+    return Report(score=score, label=label_for(score, mode), words=words, matches=matches,
                   signals=signals, category_scores=cat_scores, density_per_1000=density, mode=mode, mode_detected=detected,
                   ai_likelihood=ai_likelihood, classifier_model=classifier_name,
                   predictability=predictability_value, predictability_models=predictability_models,

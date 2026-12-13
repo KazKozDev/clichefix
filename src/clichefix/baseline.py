@@ -106,7 +106,7 @@ def only_new(report: Report, text: str, data: dict, key: str) -> Report:
         return report
     score, cats, density = score_matches(kept_matches, report.words, kept_signals)
     note = f"{skipped} known finding(s) from the baseline are not counted; only new ones are scored."
-    return replace(report, matches=kept_matches, signals=kept_signals, score=score, label=label_for(score),
+    return replace(report, matches=kept_matches, signals=kept_signals, score=score, label=label_for(score, report.mode),
                    category_scores=cats, density_per_1000=density,
                    contributions=contributions(kept_matches, report.words, kept_signals),
                    warnings=[*report.warnings, note])

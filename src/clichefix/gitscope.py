@@ -50,6 +50,6 @@ def restrict(report: Report, text: str, lines: set[int] | None) -> Report:
     starts = line_starts(text)
     kept = [m for m in report.matches if position(starts, m.start)[0] in lines]
     score, cats, density = score_matches(kept, report.words, [])
-    return replace(report, matches=kept, signals=[], score=score, label=label_for(score), category_scores=cats,
+    return replace(report, matches=kept, signals=[], score=score, label=label_for(score, report.mode), category_scores=cats,
                    density_per_1000=density, contributions=contributions(kept, report.words, []),
                    warnings=[*report.warnings, "Only changed lines are scored; whole-text signals are off."])

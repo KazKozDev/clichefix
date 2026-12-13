@@ -17,10 +17,14 @@ SHORT_TEXT_WORDS = 150  # below this the score (and the whole-text signals) are 
 REPEAT_CAP = 2.0  # ...up to this multiple of its weight (tentative; to be fitted on the corpus)
 
 
-def label_for(score: int) -> str:
+NOTICEABLE_AT = 40  # score from which a text counts as flagged ("noticeable" or worse)
+FICTION_NOTICEABLE_AT = 29  # fiction flags earlier (measured 2026-12-13; see docs/corpus-checks.md)
+
+
+def label_for(score: int, mode: str = "general") -> str:
     if score < 15:
         return "clean"
-    if score < 40:
+    if score < (FICTION_NOTICEABLE_AT if mode == "fiction" else NOTICEABLE_AT):
         return "light"
     if score < 70:
         return "noticeable"

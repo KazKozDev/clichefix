@@ -1,8 +1,10 @@
 from pathlib import Path
 
+import pytest
+
 from clichefix import analyze
 from clichefix.models import Match
-from clichefix.scoring import REPEAT_CAP, repeat_multiplier, score_matches
+from clichefix.scoring import REPEAT_CAP, label_for, repeat_multiplier, score_matches
 
 EX = Path(__file__).parent.parent / "examples"
 
@@ -52,3 +54,27 @@ def test_repeats_end_to_end():
     one = analyze("Moreover, it works. " * 1).score
     many = analyze("Moreover, it works. " * 8).score
     assert many > one
+
+
+FICTION_MID = ("Her eyes sparkling with mischief, Mara opened the old journal. "
+               "For the first time in years she felt calm. "
+               + "Filler words about the room and the rain and the road home. " * 22).strip()
+
+
+@pytest.mark.parametrize("score,expected", [(28, "light"), (29, "noticeable"), (39, "noticeable")])
+def test_fiction_mode_flags_from_29(score, expected):
+    assert label_for(score, "fiction") == expected
+
+
+@pytest.mark.parametrize("mode", ["general", "business", "docs", "social"])
+def test_other_modes_still_flag_from_40(mode):
+    assert label_for(39, mode) == "light"
+    assert label_for(40, mode) == "noticeable"
+
+
+def test_fiction_text_in_mid_range_is_flagged_only_in_fiction_mode():
+    fiction = analyze(FICTION_MID, mode="fiction", detectors=False)
+    assert 29 <= fiction.score < 40
+    assert fiction.label == "noticeable"
+    general = analyze(FICTION_MID, mode="general", detectors=False)
+    assert general.label != "noticeable"
