@@ -15,3 +15,19 @@ jobs:
       - run: ruff check .
       - run: mypy src
       - run: pytest
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build --outdir dist
+      - run: |
+          python -m venv /tmp/clichefix-smoke
+          /tmp/clichefix-smoke/bin/pip install "$GITHUB_WORKSPACE"/dist/*.whl
+          cd /tmp
+          /tmp/clichefix-smoke/bin/clichefix --help
+          printf '%s\n' "We delve into the rich tapestry of ideas." | /tmp/clichefix-smoke/bin/clichefix check
+          /tmp/clichefix-smoke/bin/python -c "import clichefix; print(clichefix.__version__ if hasattr(clichefix,'__version__') else 'ok')"
