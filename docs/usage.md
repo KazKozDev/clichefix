@@ -157,6 +157,7 @@ Put `.clichefix.toml` in your project (`clichefix init` creates one) or a `[tool
 | `dictionary` | none | folder with your own marker YAML files |
 | `grammar` | `false` | grammar signals; needs `clichefix[nlp]` |
 | `classifier` | `false` | extra estimate from a ready-made classifier, not part of the score; needs `clichefix[classifier]` and a model on disk |
+| `predictability` | `false` | Binoculars number, not part of the score; `true` or a pair of model names/folders; needs `clichefix[classifier]` and two models on disk |
 
 ```toml
 mode = "docs"                          # kind of text: general, business, fiction, social, docs, or "auto" to guess

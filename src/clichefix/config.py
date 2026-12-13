@@ -8,6 +8,7 @@
     detectors = true              # whole-text detectors on or off
     grammar = false               # true, or a spaCy model name: grammar analysis (needs clichefix[nlp])
     classifier = false            # true, or a model folder: report an AI-text classifier estimate (needs clichefix[classifier])
+    predictability = false          # true, or a pair of model names/folders: report a Binoculars number (needs clichefix[classifier])
     disable = ["lex-moreover", "format", "rhy-sentence-length"]   # marker ids, categories, signal ids
     allow = ["robust", "game plan"]     # words and phrases that are never flagged
 """
@@ -22,7 +23,7 @@ from .context import SKIP_QUOTES
 from .eras import resolve_era
 
 CONFIG_NAME = ".clichefix.toml"
-KEYS = {"classifier", "grammar", "era", "mode", "fail_above", "dictionary", "skip_quotes", "detectors", "disable", "allow"}
+KEYS = {"classifier", "grammar", "era", "mode", "fail_above", "dictionary", "skip_quotes", "detectors", "disable", "allow", "predictability"}
 
 
 class ConfigError(ValueError):
@@ -39,6 +40,7 @@ class Config:
     detectors: bool = True
     grammar: bool | str = False
     classifier: bool | str = False
+    predictability: bool | tuple[str, str] = False
     disable: tuple[str, ...] = ()
     allow: tuple[str, ...] = ()
     source: Path | None = None
@@ -55,6 +57,8 @@ class Config:
             opts["grammar"] = self.grammar
         if self.classifier:
             opts["classifier"] = self.classifier
+        if self.predictability:
+            opts["predictability"] = self.predictability
         if self.dictionary:
             opts["dictionary_dir"] = self.dictionary
         return opts
@@ -99,13 +103,22 @@ def parse_config(data: dict, source: Path) -> Config:
         raise ConfigError(f"{source}: classifier must be true, false or a model folder")
     if isinstance(classifier, str) and (source.parent / classifier).is_dir():
         classifier = str((source.parent / classifier).resolve())
+    predictability = data.get("predictability", False)
+    if isinstance(predictability, bool):
+        pass
+    elif (isinstance(predictability, list) and len(predictability) == 2
+            and all(isinstance(x, str) and x.strip() for x in predictability)):
+        predictability = tuple(str((source.parent / x).resolve()) if (source.parent / x).is_dir() else x
+                               for x in predictability)
+    else:
+        raise ConfigError(f"{source}: predictability must be true, false or a pair of model names/folders")
     dictionary = data.get("dictionary")
     if dictionary is not None:
         if not isinstance(dictionary, str):
             raise ConfigError(f"{source}: dictionary must be a folder path")
         dictionary = (source.parent / dictionary).resolve()
     return Config(mode=mode, era=era, fail_above=fail_above, dictionary=dictionary, skip_quotes=skip,
-                  detectors=detectors, grammar=grammar, classifier=classifier, disable=_strings(data.get("disable", []), "disable", source),
+                  detectors=detectors, grammar=grammar, classifier=classifier, predictability=predictability, disable=_strings(data.get("disable", []), "disable", source),
                   allow=_strings(data.get("allow", []), "allow", source), source=source)
 
 
