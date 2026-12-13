@@ -119,8 +119,11 @@ def test_config_and_cli_name_the_score(tmp_path, capsys):
     assert main(["check", str(path), "--no-config", "--no-detectors", "--score", "logistic"]) == 0
     out = capsys.readouterr().out
     assert "logistic" in out and "hand" in out
+    assert "Alternative score (logistic):" in out
+    assert "does not change the main score" in out
     assert main(["check", str(path), "--no-config", "--no-detectors"]) == 0
-    assert "(hand," in capsys.readouterr().out
+    plain = capsys.readouterr().out
+    assert "(hand," in plain and "Alternative score" not in plain
 
 
 def test_default_score_stays_hand_and_logistic_is_opt_in():
@@ -131,5 +134,13 @@ def test_default_score_stays_hand_and_logistic_is_opt_in():
     assert chosen.score == hand.score and chosen.label == hand.label
     assert chosen.score_name == "logistic" and chosen.logistic_score is not None
     assert chosen.logistic_cut == THRESHOLD
+    from clichefix.report.html import render_html
+    from clichefix.report.terminal import score_line
+
+    assert "Alternative score" not in score_line(hand)
+    assert "Alternative score" not in render_html(text, hand)
+    page = render_html(text, chosen)
+    assert "Alternative score (logistic):" in page and "does not change the main score" in page
+    assert f"<b>{chosen.score}/100</b> (hand)" in page
     with pytest.raises(ValueError):
         analyze(text, score="nope")

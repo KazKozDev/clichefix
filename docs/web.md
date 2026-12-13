@@ -10,7 +10,7 @@ A page that checks text in your browser. Nothing is uploaded.
 
 ## What you see
 
-One text box. Paste a draft and the page shows the score, the strongest places with the reason and a suggestion, and your text with every place highlighted.
+One text box. Paste a draft and the page shows the score, the strongest places with the reason and a suggestion, and your text with every place highlighted. Under the 0-100 score it always shows an alternative score: the frozen batch-1 logistic model on the same features. That number does not change the 0-100 score. The command line prints it only with `--score logistic`.
 
 | where | what |
 |---|---|

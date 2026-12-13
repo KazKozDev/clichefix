@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from ..logistic import logistic_line
 from ..models import Report
 
 try:  # rich is optional: `pip install clichefix[rich]` for colours; without it the output is plain text
@@ -43,14 +44,12 @@ def print_table(title: str, columns: Sequence[tuple[str, bool]], rows: Sequence[
 
 
 def score_line(report: Report) -> str:
-    """One line that names the score in use. The hand number stays 0-100."""
-    hand = (f"{report.score}/100 (hand, {report.label}), {report.words} words, "
+    """The hand score, plus the logistic sentence only when the caller asked for it."""
+    hand = (f"Score: {report.score}/100 (hand, {report.label}), {report.words} words, "
             f"{len(report.matches)} hits (dictionary {report.dictionary_version})")
     if report.score_name != "logistic" or report.logistic_score is None or report.logistic_cut is None:
-        return f"Score: {hand}"
-    relation = "above" if report.logistic_score > report.logistic_cut else "at or under"
-    return (f"Score: {report.logistic_score:.4f} (logistic, {relation} cut {report.logistic_cut:.4f}), "
-            f"hand {hand}")
+        return hand
+    return hand + "\n" + logistic_line(report.logistic_score, report.logistic_cut)
 
 
 def render_terminal(text: str, report: Report) -> None:

@@ -38,7 +38,9 @@ def test_page_is_self_contained_and_blocks_network(tmp_path):
     html = out.read_text(encoding="utf-8")
     assert n == 307 and skipped == []
     assert "default-src 'none'" in html and "__DATA__" not in html and "__ENGINE__" not in html
-    assert "__SECOND_OPINION__" not in html and "connect-src http://127.0.0.1:*" in html
+    assert "__SECOND_OPINION__" not in html and "__LOGISTIC__" not in html
+    assert "connect-src http://127.0.0.1:*" in html
+    assert 'id="logistic"' in html and "logisticLine(" in html
     for banned in ("XMLHttpRequest", "WebSocket", "sendBeacon", "https://cdn"):
         assert banned not in html
     assert "fetch(" in html  # only the second-opinion helper call below

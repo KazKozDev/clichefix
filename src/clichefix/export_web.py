@@ -16,6 +16,7 @@ from . import __version__
 from .antiprompt import build_general
 from .dictionary import dictionary_version, load_markers
 from .fixer import word_swaps
+from .logistic import load_logistic
 from .matcher import _regex_for
 from .modes import load_modes
 
@@ -56,7 +57,8 @@ def build_data() -> tuple[dict, list[str]]:
     eras = {m.id: list(m.era) for m in load_markers() if m.era and m.id in kept}
     swaps = {k: list(v) for k, v in word_swaps().items() if k in kept}
     return {"markers": markers, "modes": {k: dict(v) for k, v in load_modes().items()}, "eras": eras, "swaps": swaps,
-            "antiGeneral": build_general(), "dictionaryVersion": dictionary_version()}, skipped
+            "antiGeneral": build_general(), "dictionaryVersion": dictionary_version(),
+            "logistic": load_logistic()}, skipped
 
 
 def export(out: Path) -> tuple[int, list[str]]:
@@ -64,9 +66,11 @@ def export(out: Path) -> tuple[int, list[str]]:
     html = (_WEB / "template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     second = (_WEB / "second_opinion.js").read_text(encoding="utf-8").replace("</", "<\\/")
+    logistic_js = (_WEB / "logistic.js").read_text(encoding="utf-8").replace("</", "<\\/")
     for key, val in (("__DICT_VERSION__", dictionary_version()), ("__COUNT__", str(len(data["markers"]))),
                      ("__VERSION__", __version__), ("__DATA__", payload),
                      ("__ENGINE__", (_WEB / "engine.js").read_text(encoding="utf-8")),
+                     ("__LOGISTIC__", logistic_js),
                      ("__SECOND_OPINION__", second)):
         html = html.replace(key, val)
     Path(out).write_text(html, encoding="utf-8")

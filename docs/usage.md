@@ -169,7 +169,7 @@ Put `.clichefix.toml` in your project (`clichefix init` creates one) or a `[tool
 | `grammar` | `false` | grammar signals; needs `clichefix[nlp]` |
 | `classifier` | `false` | extra estimate from a ready-made classifier, not part of the score; needs `clichefix[classifier]` and a model on disk |
 | `predictability` | `false` | Binoculars number, not part of the score; `true` or a pair of model names/folders; needs `clichefix[classifier]` and two models on disk |
-| `score` | `hand` | `hand` is the 0-100 score. `logistic` also prints the frozen batch-1 score. Cuts stay 29 for fiction, 44 for academic and 40 otherwise. `--fail-above` still uses the hand score. Not on the web page. |
+| `score` | `hand` | `hand` is the 0-100 score. `logistic` also prints the frozen batch-1 score. Cuts stay 29 for fiction, 44 for academic and 40 otherwise. `--fail-above` still uses the hand score. The command line prints the logistic score only with this setting. The web page always shows it next to the hand score. |
 
 ```toml
 mode = "docs"                          # kind of text: general, academic, business, fiction, social, docs, or "auto" to guess

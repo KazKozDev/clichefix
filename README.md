@@ -56,7 +56,7 @@ We ran four similar tools on the same texts. On 252 dev texts (119 human, 133 mo
 - Every finding comes with a reason and, where the dictionary has one, a plainer replacement; `--fix` applies the safe mechanical fixes, `--fix-words` swaps stock words, and `--anti-prompt` prints a "do not use these words" list.
 - Git-aware checks: `--diff-base REV` scores only changed lines, `--format github` writes pull-request annotations, and there is a GitHub Action, a pre-commit hook and a commit-message check.
 - It also runs as a single offline web page (`clichefix.html`, nothing is uploaded) and as an MCP server for coding agents.
-- Optional second opinions do not change the hand score: `--predictability` reports a Binoculars number from two local models, `--score logistic` prints the frozen batch-1 logistic score next to it, and the web page shows the Binoculars number in its settings panel.
+- Optional second opinions do not change the hand score: `--predictability` reports a Binoculars number from two local models, and the web page shows that number in its settings panel. `--score logistic` prints the frozen batch-1 logistic score next to the hand score; the web page always shows that same number beside the hand score.
 
 ## Is it an AI text detector?
 

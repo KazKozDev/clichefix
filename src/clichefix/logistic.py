@@ -43,3 +43,10 @@ def logistic_value(report) -> float:
 
 def logistic_flag(value: float, threshold: float = THRESHOLD) -> bool:
     return value > threshold
+
+
+def logistic_line(value: float, threshold: float = THRESHOLD) -> str:
+    """The sentence the reports print. The web page uses the same words."""
+    flag = "flagged" if logistic_flag(value, threshold) else "not flagged"
+    return (f"Alternative score (logistic): {value:.4f}, {flag} at cut {threshold:.4f}. "
+            "Frozen batch-1 model over the same features; it does not change the main score.")

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from html import escape
 
+from ..logistic import logistic_line
 from ..models import Match, Report
 
 COLORS = {"lexical": "#ffe28a", "phrasal": "#ffc9a3", "structural": "#c9e4ff", "format": "#e2d4ff",
@@ -65,6 +66,9 @@ def render_html(text: str, report: Report, title: str = "clichefix report") -> s
                       f"model-like; {escape(str(report.predictability_models))}). Not part of the score, not proof.</p>"
                       if report.predictability is not None else "")
     warnings = "".join(f'<p class="note"><b>Warning:</b> {escape(w)}</p>' for w in report.warnings)
+    alt = ""
+    if report.logistic_score is not None and report.logistic_cut is not None:
+        alt = f"<p>{escape(logistic_line(report.logistic_score, report.logistic_cut))}</p>"
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>
 <style>
@@ -75,9 +79,9 @@ mark{{padding:0 2px;border-radius:3px;cursor:help}} sup{{font-size:.65em;color:#
 li{{margin:.3rem 0}} .note{{color:#666;font-size:.9rem}}
 </style></head><body>
 <h1>{escape(title)}</h1>
-<p class="score">Score <b>{report.score}/100</b> ({report.score_name}{"" if report.logistic_score is None else f", logistic {report.logistic_score:.4f}"}) ({report.label}) &middot; {report.words} words &middot;
+<p class="score">Score <b>{report.score}/100</b> (hand) ({report.label}) &middot; {report.words} words &middot;
 {len(report.matches)} flagged places &middot; mode {escape(report.mode)} &middot; dictionary {escape(report.dictionary_version)}</p>
-{warnings}<p class="legend">{legend}</p>
+{alt}{warnings}<p class="legend">{legend}</p>
 {classifier}{predictability}<h2>Text</h2>
 <div class="text">{"".join(parts)}</div>
 <h2>Whole-text findings (no single place to point at)</h2>

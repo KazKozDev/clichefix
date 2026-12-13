@@ -9,7 +9,7 @@
     grammar = false               # true, or a spaCy model name: grammar analysis (needs clichefix[nlp])
     classifier = false            # true, or a model folder: report an AI-text classifier estimate (needs clichefix[classifier])
     predictability = false          # true, or a pair of model names/folders: report a Binoculars number (needs clichefix[classifier])
-    score = "hand"                  # hand (0-100, default) or logistic (frozen batch-1 weights; not on the web page)
+    score = "hand"                  # hand (0-100) or logistic; the command line prints logistic only when set
     disable = ["lex-moreover", "format", "rhy-sentence-length"]   # marker ids, categories, signal ids
     allow = ["robust", "game plan"]     # words and phrases that are never flagged
 """
