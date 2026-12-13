@@ -2,7 +2,7 @@
 # One-click start for the clichefix web page: paste a text, see the clichés. Nothing is uploaded.
 # Needs Python 3.11+ (or none at all: then it opens the ready-made clichefix.html next to this file).
 # It installs the one missing dependency (PyYAML) into its own folder, never into your system Python.
-# Environment: CLICHEFIX_PYTHON=<python to use>, CLICHEFIX_HOME=<work folder>, CLICHEFIX_NO_OPEN=1 (do not open a browser).
+# Environment: CLICHEFIX_PYTHON=<python to use>, CLICHEFIX_HOME=<work folder>, CLICHEFIX_NO_OPEN=1 (do not open a browser), CLICHEFIX_OPEN_CMD="<browser command>" (open with this instead of open/xdg-open).
 set -u
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 APP="${CLICHEFIX_HOME:-$HOME/.clichefix-app}"
@@ -14,6 +14,7 @@ say() { printf '%s\n' "$*"; }
 
 open_page() {
   if [ "${CLICHEFIX_NO_OPEN:-}" = 1 ]; then say "Page: $1"; return 0; fi
+  if [ -n "${CLICHEFIX_OPEN_CMD:-}" ]; then $CLICHEFIX_OPEN_CMD "$1"; return $?; fi
   if command -v open >/dev/null 2>&1; then open "$1"
   elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$1" >/dev/null 2>&1
   else say "Open this file in your browser: $1"; fi
@@ -59,7 +60,7 @@ start_helper() {
   ( umask 077; : > "$HELPER_JSON" )
   PYTHONPATH="$ROOT/src" nohup "$PY" -m clichefix.web_helper >"$HELPER_JSON" 2>"$APP/helper.log" &
   HELPER_PID=$!
-  trap 'kill $HELPER_PID 2>/dev/null' EXIT INT TERM HUP
+  trap 'rm -f "$APP/open.html"; kill $HELPER_PID 2>/dev/null' EXIT INT TERM HUP
   local i
   for i in $(seq 1 50); do
     [ -s "$HELPER_JSON" ] && break
@@ -74,9 +75,17 @@ start_helper() {
 }
 
 open_with_helper() {
-  local URL
-  URL=$(PYTHONPATH="$ROOT/src" "$PY" -c 'import sys,urllib.parse; print("file://" + urllib.parse.quote(sys.argv[1]))' "$OUT")
-  open_page "$URL$FRAG"
+  local PAGE="$APP/open.html"
+  rm -f "$PAGE"
+  ( umask 077; : > "$PAGE" )
+  cat > "$PAGE" <<EOF
+<!doctype html>
+<html><head><meta charset="utf-8"><title>clichefix</title></head>
+<body><script>location.replace('clichefix.html' + '$FRAG');</script></body>
+</html>
+EOF
+  chmod 600 "$PAGE"
+  open_page "$PAGE"
   say "Second-opinion helper running (close this window to stop it)."
   wait $HELPER_PID 2>/dev/null
 }
