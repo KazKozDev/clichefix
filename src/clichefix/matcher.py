@@ -7,7 +7,11 @@ import re
 from .context import phrase_spans
 from .models import Marker, Match
 
-_SUFFIXES = r"(?:s|es|ed|d|ing|ly)?"
+# Longest alternative first. -er/-est sit with the other optional endings.
+_SUFFIXES = r"(?:ing|est|er|es|ed|ly|s|d)?"
+_Y_TAILS = r"(?:iest|ier|ying|ies|ied|ily|y)"
+# weave -> wove/woven is the one irregular these endings cannot build.
+_IRREGULAR: dict[str, tuple[str, ...]] = {"weave": ("woven", "wove")}
 
 
 def _phrase_body(pattern: str) -> str:
@@ -18,18 +22,29 @@ def _phrase_body(pattern: str) -> str:
     return r"\s+".join(re.escape(w) for w in words)
 
 
+def _word_body(pattern: str) -> str:
+    """One token: plural, -s, -ed, -ing, -ly, -er/-est. A word in -y also takes -ier/-iest/-ily."""
+    escaped = re.escape(pattern)
+    if pattern.endswith("y"):  # tapestry -> tapestries; noteworthy -> noteworthier, noteworthily
+        body = f"{escaped[:-1]}{_Y_TAILS}{_SUFFIXES}"
+    else:
+        stem = escaped[:-1] if pattern.endswith("e") else escaped
+        if re.search(r"[aeiou]l$", pattern):  # unravel -> unravelled
+            body = f"{stem}l?e?{_SUFFIXES}"
+        else:
+            body = f"{stem}e?{_SUFFIXES}"
+    extra = _IRREGULAR.get(pattern.lower())
+    if extra:
+        body = "(?:" + body + "|" + "|".join(re.escape(form) for form in extra) + ")"
+    return body
+
+
 def _regex_for(marker: Marker) -> re.Pattern[str]:
     if marker.kind == "regex":
         return re.compile(marker.pattern, re.IGNORECASE | re.MULTILINE)
-    if marker.kind == "word":
-        escaped = re.escape(marker.pattern)
-        # rule-based inflection: checked against all 97 word markers, a lemmatizer would add nothing
-        if marker.pattern.endswith("y"):  # tapestry -> tapestries
-            return re.compile(rf"\b{escaped[:-1]}(?:y|ies|ied|ying){_SUFFIXES}\b", re.IGNORECASE)
-        stem = escaped[:-1] if marker.pattern.endswith("e") else escaped
-        if re.search(r"[aeiou]l$", marker.pattern):  # unravel -> unravelled (British doubling)
-            return re.compile(rf"\b{stem}l?e?{_SUFFIXES}\b", re.IGNORECASE)
-        return re.compile(rf"\b{stem}e?{_SUFFIXES}\b", re.IGNORECASE)
+    # A one-token phrase (game-changer) inflects. A multi-word phrase stays literal.
+    if marker.kind == "word" or len(marker.pattern.split()) == 1:
+        return re.compile(rf"\b{_word_body(marker.pattern)}\b", re.IGNORECASE)
     return re.compile(rf"\b{_phrase_body(marker.pattern)}\b", re.IGNORECASE)
 
 

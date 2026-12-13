@@ -72,3 +72,6 @@ class Report:
     contributions: dict[str, float] = field(default_factory=dict)  # marker / signal id -> weighted hits per 1000 words
     warnings: list[str] = field(default_factory=list)  # e.g. a text too short for a reliable score
     dictionary_version: str = ""
+    score_name: str = "hand"  # hand (0-100) or logistic (frozen batch-1 dot product)
+    logistic_score: float | None = None  # set only when score_name is logistic
+    logistic_cut: float | None = None

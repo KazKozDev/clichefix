@@ -6,8 +6,9 @@ import argparse
 import difflib
 import json
 import os
+import subprocess
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -56,7 +57,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="check the comments and docstrings of source files (.py .js .ts .go .rs .java .c .sh ...) as "
                         f"prose; code is ignored; folders then scan these files; dictionary markers only, mode docs "
                         f"unless --mode is given, 'too short' warning under {comments.MIN_WORDS} words")
-    c.add_argument("--fail-above", type=int, metavar="N", help="exit 1 if score > N (for CI)")
+    c.add_argument("--fail-above", type=int, metavar="N", help="exit 1 if the hand score is above N (for CI)")
+    c.add_argument("--score", choices=("hand", "logistic"), default=None,
+                   help="hand is the 0-100 score (default); logistic prints the frozen batch-1 score "
+                        "(weights and cut from data/logistic.json) and leaves the hand score in place")
     c.add_argument("--mode", default=None, choices=[*load_modes(), "auto"],
                    help="text type: weights per category (docs lowers Markdown markers); "
                         "auto guesses it from the text; default: config file, else general")
@@ -103,6 +107,10 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("old", help="the earlier version")
     d.add_argument("new", help="the later version")
     d.add_argument("--json", action="store_true", help="machine-readable output")
+    d.add_argument("--format", choices=("text", "json", "github"), default=None,
+                   help="output: text (default), json, or github (annotations when a finding's "
+                        "count goes up; a move, or the same finding removed in one place and "
+                        "added in another, is not annotated)")
     d.add_argument("--mode", default=None, choices=[*load_modes(), "auto"], help="text type (default: config file, else general)")
     d.add_argument("--era", metavar="ERA|DATE", help="model era of the texts")
     d.add_argument("--no-detectors", action="store_true", help="dictionary markers only")
@@ -231,6 +239,8 @@ def _opts(args, cfg: Config, filename: str | None) -> dict:
         opts["min_weight"] = args.min_weight
     if args.dictionary:
         opts["dictionary_dir"] = args.dictionary
+    if getattr(args, "score", None):
+        opts["score"] = args.score
     if args.no_detectors:
         opts["detectors"] = False
     if getattr(args, "commit_msg", False):
@@ -341,10 +351,11 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
                          ensure_ascii=False, indent=2))
     elif fmt == "github":
         for p, r, t in results:
-            print("\n".join(github_annotations(str(p), t, r)))
+            _emit_github(p, t, r)
     elif fmt == "sarif":
         print(json.dumps(sarif([(str(p), t, r) for p, r, t in results]), ensure_ascii=False, indent=2))
     else:
+        print(f"score: {results[0][1].score_name if results else 'hand'}")
         rows = [(str(p.relative_to(base)) if base else str(p), str(r.score), r.label, str(r.words), str(len(r.matches)))
                 for p, r, _ in sorted(results, key=lambda x: -x[1].score)]
         print_table(f"{base or 'files'}: {len(results)} files, worst first",
@@ -355,6 +366,127 @@ def _check_many(args, cfg: Config, files: list[Path], base: Path | None) -> int:
         print(NOTE)
     worst = max((r.score for _, r, _ in results), default=0)
     return 1 if fail_above is not None and worst > fail_above else 0
+
+
+def _repo_root(path: Path) -> Path | None:
+    """Git toplevel that contains `path`, or None when it is not in a work tree."""
+    start = path if path.is_dir() else path.parent
+    try:
+        proc = subprocess.run(
+            ["git", "-C", os.fspath(start), "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, timeout=30, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if proc.returncode != 0:
+        return None
+    top = proc.stdout.strip()
+    return Path(top).resolve() if top else None
+
+
+def _annotation_path(path: str | Path) -> str:
+    """Path GitHub can attach an annotation to.
+
+    Inside a git work tree the path is relative to the repository root.
+    Otherwise it is relative to the current directory when that stays on the
+    same tree, and the path as given when it does not.
+    """
+    raw = os.fspath(path)
+    if raw in ("", "stdin"):
+        return raw or "stdin"
+    try:
+        resolved = Path(raw).expanduser().resolve()
+    except OSError:
+        return raw
+    root = _repo_root(resolved)
+    if root is not None:
+        try:
+            return resolved.relative_to(root).as_posix()
+        except ValueError:
+            pass
+    try:
+        return resolved.relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return raw
+
+
+def _emit_github(path: str | Path, text: str, report) -> None:
+    lines = github_annotations(_annotation_path(path), text, report)
+    if lines:
+        print("\n".join(lines))
+
+
+def _finding_key(match) -> str:
+    # words and phrases by their text; formatting and structure by marker id (their text is a fragment)
+    if match.category in ("lexical", "phrasal", "tonal", "fiction") and len(match.text) <= 40:
+        return match.text.strip().lower()
+    return match.marker_id
+
+
+def _line_index(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset)
+
+
+def _pair_nearest(old_text: str, new_text: str, old_left: list, new_left: list) -> set[int]:
+    """Pair leftover hits of the same key to the nearest line. Returns ids of paired new hits."""
+    by_old: dict[str, list] = {}
+    by_new: dict[str, list] = {}
+    for match in old_left:
+        by_old.setdefault(_finding_key(match), []).append(match)
+    for match in new_left:
+        by_new.setdefault(_finding_key(match), []).append(match)
+    paired: set[int] = set()
+    for key, olds in by_old.items():
+        news = by_new.get(key, [])
+        candidates = []
+        for oi, old_match in enumerate(olds):
+            old_line = _line_index(old_text, old_match.start)
+            for ni, new_match in enumerate(news):
+                candidates.append((abs(old_line - _line_index(new_text, new_match.start)), ni, oi))
+        candidates.sort()
+        used_o: set[int] = set()
+        used_n: set[int] = set()
+        for _dist, ni, oi in candidates:
+            if oi in used_o or ni in used_n:
+                continue
+            used_o.add(oi)
+            used_n.add(ni)
+            paired.add(id(news[ni]))
+    return paired
+
+
+def _added_matches(old_text: str, new_text: str, old, new) -> list:
+    """New-file matches whose finding count went up.
+
+    Hits on unchanged lines are paired with themselves. Leftover hits of the
+    same key are a move, or the same finding removed in one place and added in
+    another, and are not returned. Only the extras are.
+    """
+    equal: dict[int, int] = {}
+    matcher = difflib.SequenceMatcher(a=old_text.splitlines(), b=new_text.splitlines(), autojunk=False)
+    for tag, i1, i2, j1, _j2 in matcher.get_opcodes():
+        if tag != "equal":
+            continue
+        for offset in range(i2 - i1):
+            equal[j1 + offset] = i1 + offset
+    old_at: dict[tuple[int, str], list] = {}
+    for match in old.matches:
+        old_at.setdefault((_line_index(old_text, match.start), _finding_key(match)), []).append(match)
+    used_old: set[int] = set()
+    paired_new: set[int] = set()
+    for match in new.matches:
+        old_line = equal.get(_line_index(new_text, match.start))
+        if old_line is None:
+            continue
+        for old_match in old_at.get((old_line, _finding_key(match)), []):
+            if id(old_match) not in used_old:
+                used_old.add(id(old_match))
+                paired_new.add(id(match))
+                break
+    old_left = [match for match in old.matches if id(match) not in used_old]
+    new_left = [match for match in new.matches if id(match) not in paired_new]
+    paired_new |= _pair_nearest(old_text, new_text, old_left, new_left)
+    return [match for match in new.matches if id(match) not in paired_new]
 
 
 def _diff(args) -> int:
@@ -369,16 +501,18 @@ def _diff(args) -> int:
         return 2
     from collections import Counter
 
-    def tally(r):
-        # words and phrases by their text; formatting and structure by marker id (their text is a fragment)
-        return Counter(m.text.strip().lower() if m.category in ("lexical", "phrasal", "tonal", "fiction")
-                       and len(m.text) <= 40 else m.marker_id for m in r.matches)
+    def tally(report):
+        return Counter(_finding_key(match) for match in report.matches)
 
     a, b = tally(old), tally(new)
     gone, added = a - b, b - a
     sig_old = {s.id for s in old.signals if s.weight > 0}
     sig_new = {s.id for s in new.signals if s.weight > 0}
-    if args.json:
+    fmt = "json" if args.json else (args.format or "text")
+    if fmt == "github":
+        _emit_github(args.new, new_text, replace(new, matches=_added_matches(old_text, new_text, old, new)))
+        return 0
+    if fmt == "json":
         print(json.dumps({**envelope(), "score_old": old.score, "score_new": new.score, "hits_old": len(old.matches),
                           "hits_new": len(new.matches), "removed": dict(gone), "added": dict(added),
                           "signals_removed": sorted(sig_old - sig_new), "signals_added": sorted(sig_new - sig_old)},
@@ -501,7 +635,7 @@ def main(argv: list[str] | None = None) -> int:
         extra = {"anti_prompt": antiprompt.build(report)} if args.anti_prompt else {}
         print(json.dumps(to_dict(report, **extra), ensure_ascii=False, indent=2))
     elif fmt == "github":
-        print("\n".join(github_annotations(args.file or "stdin", text, report)))
+        _emit_github(args.file or "stdin", text, report)
     elif fmt == "sarif":
         print(json.dumps(sarif([(args.file or "stdin", text, report)]), ensure_ascii=False, indent=2))
     else:

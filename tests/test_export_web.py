@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -35,10 +36,15 @@ def test_page_is_self_contained_and_blocks_network(tmp_path):
     out = tmp_path / "p.html"
     n, skipped = export(out)
     html = out.read_text(encoding="utf-8")
-    assert n == 292 and skipped == []
+    assert n == 307 and skipped == []
     assert "default-src 'none'" in html and "__DATA__" not in html and "__ENGINE__" not in html
-    for banned in ("fetch(", "XMLHttpRequest", "WebSocket", "sendBeacon", "http://", "https://cdn"):
+    assert "__SECOND_OPINION__" not in html and "connect-src http://127.0.0.1:*" in html
+    for banned in ("XMLHttpRequest", "WebSocket", "sendBeacon", "https://cdn"):
         assert banned not in html
+    assert "fetch(" in html  # only the second-opinion helper call below
+    for url in re.findall(r'"(https?://[^"]+)"', html):
+        assert url.startswith("http://127.0.0.1:"), url
+    assert re.search(r"http://(?!127\.0\.0\.1)", html) is None
     assert 'src="' not in html and "<link" not in html  # no external files
 
 

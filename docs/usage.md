@@ -34,7 +34,16 @@ In GitHub Actions (there is no release tag yet, so it uses `main`):
   with: {paths: "docs README.md", fail-above: 60, format: github, diff-base: origin/main, check-pr-body: true}
 ```
 
-`format: github` marks the flagged lines in the pull request. Add `check-commits: true` in a separate step to check every commit message: inside one step, a failed files check stops the rest. pre-commit hooks `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` are in `.pre-commit-hooks.yaml`.
+`format: github` marks the flagged lines in the pull request. Add `check-commits: true` in a separate step to check every commit message: inside one step, a failed files check stops the rest. pre-commit hooks `clichefix` (staged `.md`, `.txt`, `.rst` files) and `clichefix-commit-msg` are in `.pre-commit-hooks.yaml`. To use them, add this to your own `.pre-commit-config.yaml` (replace `REV` with a tagged release once there is one):
+
+```yaml
+repos:
+  - repo: https://github.com/KazKozDev/clichefix
+    rev: REV # a tagged release, e.g. v1.2.0
+    hooks:
+      - id: clichefix
+      - id: clichefix-commit-msg
+```
 
 ## Make the model avoid its own cliches in the next prompt
 
@@ -66,9 +75,10 @@ By purpose (click to open):
 
 ```bash
 clichefix check docs/                           # every file in a folder, worst first
-clichefix check draft.txt --mode docs           # kind of text: general, business, fiction, social, docs, or auto to guess
+clichefix check draft.txt --mode docs           # kind of text: general, academic, business, fiction, social, docs, or auto to guess
 clichefix check draft.txt --era gpt5            # which model wrote it: gpt4, gpt4o, gpt5, gpt6 (words typical of older models count less)
-clichefix check draft.txt --json --fail-above 60    # print JSON; exit code 1 if the score is above 60
+clichefix check draft.txt --json --fail-above 60    # print JSON; exit code 1 if the hand score is above 60
+clichefix check draft.txt --score logistic      # also print the frozen batch-1 logistic score (off by default; the 0-100 score stays)
 clichefix check draft.txt --categories lexical,phrasal --min-weight 2   # count only these kinds of markers and only the strong ones
 clichefix check draft.txt --grammar             # also look at grammar (needs: pip install 'clichefix[nlp]')
 clichefix check draft.txt --predictability     # extra number from two local language models (Binoculars; slow, about 10 GB of memory); low = predictable, model-like; not part of the score
@@ -90,6 +100,7 @@ clichefix check draft.txt --anti-prompt         # print a "do not use these word
 
 ```bash
 clichefix diff old.txt new.txt                  # what was removed, what appeared, how the score changed
+clichefix diff old.txt new.txt --format github  # mark findings whose count went up; a move, or the same finding removed in one place and added in another, is not annotated
 clichefix check draft.txt --html report.html    # save the text with every flagged place highlighted
 ```
 
@@ -135,7 +146,7 @@ print(analyze("Let's delve into the rich tapestry of...").score)
 
 ## How it works
 
-clichefix hides code, block quotes and URLs, then matches 292 dictionary markers against the text: words with their inflections, phrases and patterns. Each marker has a weight and an evidence grade from A (measured) to D (from memory). Eight whole-text detectors add what no single word shows: sentence rhythm, structure, repetition, vocabulary spread, concreteness, technical traces, syntax, and counter-signals that count in favour of a human text. Weights add up per category, with a penalty for repeats, and become the score. The formula is in [docs/scoring.md](scoring.md).
+clichefix hides code, block quotes and URLs, then matches 307 dictionary markers against the text: words with their inflections, phrases and patterns. Each marker has a weight and an evidence grade from A (measured) to D (from memory). Whole-text detectors add what no single word shows: sentence rhythm, structure (including staccato and a rhetorical colon), repetition, vocabulary spread, concreteness, technical traces, syntax, a corrective pivot, and counter-signals that count in favour of a human text. Weights add up per category, with a penalty for repeats, and become the 0-100 hand score. `--score logistic` prints a second number from the frozen batch-1 weights. The formula is in [docs/scoring.md](scoring.md). The batch is in [docs/corpus-checks.md](corpus-checks.md).
 
 ```text
 text → hide code and quotes → match markers + run detectors → weights per category → score 0–100 + report
@@ -147,7 +158,7 @@ Put `.clichefix.toml` in your project (`clichefix init` creates one) or a `[tool
 
 | Option | Default | What it does |
 |---|---|---|
-| `mode` | `general` | kind of text: `general`, `business`, `fiction`, `social`, `docs`, or `auto` to guess |
+| `mode` | `general` | kind of text: `general`, `academic`, `business`, `fiction`, `social`, `docs`, or `auto` to guess |
 | `era` | none | which model wrote the text (`gpt4`, `gpt4o`, `gpt5`, `gpt6`) or a date like `2025-03`; markers of other eras count less |
 | `fail_above` | none | exit code 1 above this score |
 | `skip_quotes` | `block` | `none`, `block` (lines starting with `>`) or `all` (also quoted passages) |
@@ -158,11 +169,13 @@ Put `.clichefix.toml` in your project (`clichefix init` creates one) or a `[tool
 | `grammar` | `false` | grammar signals; needs `clichefix[nlp]` |
 | `classifier` | `false` | extra estimate from a ready-made classifier, not part of the score; needs `clichefix[classifier]` and a model on disk |
 | `predictability` | `false` | Binoculars number, not part of the score; `true` or a pair of model names/folders; needs `clichefix[classifier]` and two models on disk |
+| `score` | `hand` | `hand` is the 0-100 score. `logistic` also prints the frozen batch-1 score. Cuts stay 29 for fiction, 44 for academic and 40 otherwise. `--fail-above` still uses the hand score. Not on the web page. |
 
 ```toml
-mode = "docs"                          # kind of text: general, business, fiction, social, docs, or "auto" to guess
+mode = "docs"                          # kind of text: general, academic, business, fiction, social, docs, or "auto" to guess
 era = "gpt5"                           # which model wrote the texts (gpt4, gpt4o, gpt5, gpt6), or a date like 2025-03
-fail_above = 40                        # exit code 1 above this score
+fail_above = 40                        # exit code 1 when the hand score is above this
+score = "hand"                         # or "logistic" to also print the frozen batch-1 score
 skip_quotes = "block"                  # "none", "block" (lines starting with >) or "all" (also quoted passages)
 disable = ["lex-moreover", "format"]   # marker ids or categories to switch off
 allow = ["robust", "game plan"]        # words that are never flagged
@@ -213,6 +226,10 @@ Download the repository and double-click:
 - Linux: run `./start-clichefix.sh`
 
 It opens the page in your browser and uploads nothing ([docs/web.md](web.md)). Without Python or internet it opens the ready-made `clichefix.html` from the same folder.
+
+### Second opinion in the web page
+
+The page's settings hold a **Second opinion (Binoculars)** switch, off by default. It needs the page started by `start-clichefix.sh`, which also starts a small local helper on 127.0.0.1 (random port, random token; it stops when the script exits). The panel downloads the same two models `--predictability` uses (about 10 GB, once, into the normal Hugging Face cache, with a progress bar) and then shows the Binoculars number next to the score with its plain-words meaning. The score never changes. Opened as a plain file without the helper, the switch stays off and the panel says how to start it.
 
 ## Development
 

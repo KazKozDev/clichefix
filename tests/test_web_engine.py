@@ -57,7 +57,7 @@ MD = ("# Getting Started\n\n## Why It Matters\n\nWe delve into the rich tapestry
       "- Enhancing quality\n- Boosting trust\n\n```\nrobust\n```\n> We delve here too.\n\n## Conclusion\n\nOverall, this shows "
       "that it is all about balance. 🚀 ✅ Done.\n") * 3
 SAMPLES = {"llm": LLM, "human": HUMAN, "md": MD}
-OPTIONS = [{"mode": m} for m in ("general", "business", "fiction", "social", "docs", "auto")] + [
+OPTIONS = [{"mode": m} for m in ("general", "academic", "business", "fiction", "social", "docs", "auto")] + [
     {"mode": "general", "era": "gpt5"}, {"mode": "general", "era": "2024-09"}, {"mode": "general", "disable": ["lexical", "str-triads"]},
     {"mode": "general", "allow": ["moreover", "in conclusion"]}, {"mode": "general", "categories": ["lexical", "phrasal"]},
     {"mode": "general", "minWeight": 2}, {"mode": "general", "skipQuotes": "all"}, {"mode": "general", "skipQuotes": "none"},

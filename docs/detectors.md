@@ -12,6 +12,7 @@ Words and phrases are flagged one by one by the dictionary. Detectors look at th
 | syntax | many comma-led "-ing" clauses (with spaCy also nominalizations and agentless passives) |
 | human | plain constructions (*very, perhaps, in order to*) count *against* the score |
 | diversity | vocabulary that repeats words *less* than people do |
+| batch rules | runs of very short sentences; a sentence split by one colon; a corrective pivot ("not X at all but…"); stock announcement, press and closer frames; scene-opener bylines and phrases; a whole sentence that is only a list of three |
 
 Each detector adds a small weight to the score, or removes some (human). Everything below is the reference: rules and thresholds.
 
@@ -19,7 +20,7 @@ Each detector adds a small weight to the score, or removes some (human). Everyth
 
 - A detector returns either a **match** (a span you can highlight) or a **signal** (a measurement with no single place, such as even rhythm). A signal adds `weight * 3` to the density; a negative weight lowers it.
 - Detectors see the text without code, inline code, images, URLs, HTML tags, command lines and table rows. `technical` looks at the raw text.
-- **All thresholds are tentative.** They were set by reasoning from the audit, then loosened or tightened after a check on nine human-written READMEs. They are not fitted on the corpus.
+- **Most thresholds are tentative.** They were set by reasoning from the audit, then loosened or tightened after a check on nine human-written READMEs. Where a threshold was fitted or measured on the corpus instead (vocabulary spread, the academic cut), the section says so.
 - Evidence grades: A measured, B vendor data, C editor consensus, D from memory.
 
 ## Rules
@@ -47,6 +48,14 @@ Each detector adds a small weight to the score, or removes some (human). Everyth
 | `grammar` | `gra-agentless-passives` | passives with no *by*-agent: 10 or more per 1000 words gives weight -1 (models use about half the human rate) | A / D | 200 |
 | `human` | `hum-plain-constructions` | *very, perhaps, tends to, in order to, the fact that, as a result of, all of the, one of the best, is the only, was the first*: 3 or more per 1000 words gives weight -1 | C | 150 |
 | `diversity` | `div-rich-vocabulary` | the word spread (MATTR over 100-word windows) is 0.72 / 0.735 / 0.76 or higher: weight 1 / 2 / 3 | D | none |
+| `batch_rules` | `rule-staccato` (match) | at least 8 sentences and at least a fifth of them have 6 words or fewer; weight 1, structural. The highlighted span is the first short sentence | C | none |
+| `batch_rules` | `rule-rhetorical_colon` (match) | a sentence with exactly one colon (times such as `3:00` are ignored), 4–18 words before it and 8 or more after, a verb on both sides, and no label (`https://`, `www.`, Figure, Table, Note, Warning, Step) before it; weight 1, structural | C | none |
+| `batch_rules` | `rule-corrective_pivot` (match) | "not … at all but …", "n't really … just …" or "didn't …, just …"; weight 3, phrasal. Separate from `rep-negative-parallelism`, which counts repetition over the whole text | C | none |
+| `batch_rules` | `rule-stock_frame` (match) | the earliest of: an announcement opening (*This/The study/paper/…* followed within 50 characters by *examined, shows, adds*…), a press line (*today announced*, *for immediate release*, *notes to editors*), or a closer (*now that you…*, *let's get into it*, *feel the difference*, *First up*, *Keywords:*…); weight 3, phrasal. Alone on dev: +8 model, +1 human | C | none |
+| `batch_rules` | `rule-scene_opener` (match) | the first sentence opens with a byline ("By …" with a month name within 40 characters), or the text has *the colour of* / *learned the name of*; weight 3, fiction. Alone on dev: +5 model, +0 human | C | none |
+| `batch_rules` | `rule3` (match) | a whole sentence that is only "X, Y, and/or Z" (each part 2–40 characters, no commas or full stops inside a part); weight 3, structural. Fires once per matching sentence, unlike the other five rules, which fire at most once. Separate from the `str-triads` density signal. Alone on dev: +5 model, +0 human | C | none |
+
+The six `batch_rules` rows are matches, not signals, so they add weight to the density the way a dictionary hit does, not `weight * 3`. A sentence built by joining lines is not always a substring of the text; a batch match whose snippet cannot be found is dropped rather than pointed at unrelated text.
 
 ### Grammar analysis (spaCy, optional)
 
@@ -56,7 +65,21 @@ Install with `pip install 'clichefix[nlp]' && python -m spacy download en_core_w
 
 The first guess was the wrong way round: models reuse words *less* than people, not more. On the dev part (87 human, 133 model texts) the mean is 0.773 for models and 0.684 for people, AUC 0.90, in every genre and for all five models. With this signal the dev score AUC went from 0.69 to 0.81. The thresholds were fitted on dev, and the holdout was seen while the signal was designed, so it is not an independent test. Human texts of 250-400 words reach 0.72 in 39% of cases (400-700 words: 6%), so short polished prose can be flagged.
 
+### Academic mode
+
+Modes are per-category weight multipliers (`data/modes.yaml`, applied in `modes.py`). `academic` uses the same multipliers as `general` (the fiction category counts 0.3), but three things differ (`apply_academic` in `modes.py`):
+
+- the `phr-plays-a-role` marker does not count;
+- the participial-clause signal (`syn-participial-clauses`) counts only from 10 per 1,000 words, and the rich-vocabulary signal (`div-rich-vocabulary`) only from a MATTR of 0.735;
+- the flag cut is 44 instead of the usual 40 (fiction stays at 29; `noticeable_cut` in `scoring.py`).
+
+`auto` selects academic when the cue rule in `modes.py` reaches 6 points: citations (bracketed references, *et al.*, author–year) at 3 points each, capped at 6; fixed science words at 1 point per 4 words per 1,000, capped at 6; plus 4 points from one companion cue (a section word, two or more hedges, *we* with a method verb, or a number with a unit, percent or p-value) when the science-word rate is at least 10 per 1,000. Academic wins over the other auto labels when it fires.
+
+These settings are the nearest dev row, not confirmed on a sealed set ([corpus-checks.md](corpus-checks.md), "Academic mode"): on targeted academic dev the human flags moved from 12/50 to 6/50 and the model flags from 46/50 to 44/50; on main dev academic texts, 2/23 human and 24/33 model are flagged.
+
 ## Outside the score
+
+**Logistic score** (`--score logistic`, or `score = "logistic"` in the config). A frozen batch-1 dot product over the category scores and the named feature contributions: 37 weights, an intercept and a cut, all in `data/logistic.json`. A text flags only when the value is strictly above the cut, 3.039639573142114. The logistic value is printed next to the hand score (`logistic_score`, `logistic_cut` in the report) and does not replace or change it; `--fail-above` still uses the hand score. It is off by default and not on the web page. On dev, the recorded batch's grouped out-of-fold AUC was 0.9119 against 0.8523 for the hand score with the batch-1 markers; the full-dev fit at the frozen cut flagged 0/119 human and 73/133 model texts ([corpus-checks.md](corpus-checks.md), "Batch 1"). Those are dev numbers for the recorded batch, not a fresh run.
 
 **Classifier** (`--classifier`). A ready-made Hugging Face model for AI text (default Fakespot RoBERTa-base, Apache-2.0, about 0.5 GB; `--classifier-model DIR` for another folder). It fills `ai_likelihood` (0 to 1) and never changes the score, because it is a black box and the score has to stay explainable. On the dev corpus AUC is 0.67 for Fakespot and 0.73 for Desklib (DeBERTa-large, MIT, 1.7 GB, measured only). Claude texts are caught (Desklib 0.85), but GPT-5/6 texts look human to both. Texts under 50 words give no value.
 

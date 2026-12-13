@@ -75,7 +75,7 @@ mark{{padding:0 2px;border-radius:3px;cursor:help}} sup{{font-size:.65em;color:#
 li{{margin:.3rem 0}} .note{{color:#666;font-size:.9rem}}
 </style></head><body>
 <h1>{escape(title)}</h1>
-<p class="score">Score <b>{report.score}/100</b> ({report.label}) &middot; {report.words} words &middot;
+<p class="score">Score <b>{report.score}/100</b> ({report.score_name}{"" if report.logistic_score is None else f", logistic {report.logistic_score:.4f}"}) ({report.label}) &middot; {report.words} words &middot;
 {len(report.matches)} flagged places &middot; mode {escape(report.mode)} &middot; dictionary {escape(report.dictionary_version)}</p>
 {warnings}<p class="legend">{legend}</p>
 {classifier}{predictability}<h2>Text</h2>

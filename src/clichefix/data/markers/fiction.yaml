@@ -382,3 +382,48 @@ markers:
   evidence: D
   suggestion: (rephrase) pick a less common name from the setting's own culture
   added: '2026-12-10'
+- id: 'g2:i d'
+  family: wp-mirror
+  kind: regex
+  pattern: '\bI(?:[''’]|\s+)d\b'
+  weight: 2
+  evidence: C
+  example: I'd left before dawn.
+  suggestion: (rephrase) write the contraction out, or cut it
+  added: '2026-12-13'
+- id: 'w:bread'
+  family: wp-mirror
+  kind: regex
+  pattern: \bbread\b
+  weight: 2
+  evidence: C
+  example: She cut the bread.
+  suggestion: (rephrase) name the loaf only if the kind matters
+  added: '2026-12-13'
+- id: 'w:hollow'
+  family: wp-mirror
+  kind: regex
+  pattern: \bhollow\b
+  weight: 2
+  evidence: C
+  example: The hall sounded hollow.
+  suggestion: (rephrase) say what the sound was
+  added: '2026-12-13'
+- id: 'g2:the rain'
+  family: wp-mirror
+  kind: phrase
+  pattern: the rain
+  weight: 2
+  evidence: C
+  example: We stood in the rain.
+  suggestion: (rephrase) say what the weather did to someone
+  added: '2026-12-13'
+- id: 'w:bakery'
+  family: wp-mirror
+  kind: regex
+  pattern: \bbakery\b
+  weight: 2
+  evidence: C
+  example: The bakery was shut.
+  suggestion: (rephrase) name the shop, or say what they bought
+  added: '2026-12-13'

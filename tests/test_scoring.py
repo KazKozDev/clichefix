@@ -58,7 +58,7 @@ def test_repeats_end_to_end():
 
 FICTION_MID = ("Her eyes sparkling with mischief, Mara opened the old journal. "
                "For the first time in years she felt calm. "
-               + "Filler words about the room and the rain and the road home. " * 22).strip()
+               + "Filler words about the room and the lane and the road home. " * 22).strip()
 
 
 @pytest.mark.parametrize("score,expected", [(28, "light"), (29, "noticeable"), (39, "noticeable")])

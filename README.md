@@ -6,7 +6,7 @@ clichefix does that read-through for you. It shows where the text sounds like Ch
 
 ![The clichefix web page: a draft is pasted, stock phrases are highlighted with a score, a menu swaps stock words and the score drops](https://raw.githubusercontent.com/KazKozDev/clichefix/main/docs/img/demo.gif)
 
-Offline by default · 292 markers with reasons · Open source
+Offline by default · 307 markers with reasons · Open source
 
 ## Try it
 
@@ -16,6 +16,10 @@ clichefix check draft.txt
 ```
 
 You get every flagged place with the reason and a plainer wording, then a score from 0 (clean) to 100. No terminal? Double-click `start-clichefix.command` (macOS) or run `./start-clichefix.sh` (Linux): it opens the web page from the picture above and uploads nothing.
+
+### Second opinion in the web page
+
+The page's settings hold a **Second opinion (Binoculars)** switch, off by default. It needs the page started by `start-clichefix.sh`, which also starts a small local helper; the panel downloads the same two models `--predictability` uses (about 10 GB, once) and then shows the Binoculars number next to the score, with what it means in plain words. The score never changes. Nothing leaves your computer. Details: [docs/web.md](docs/web.md).
 
 ## What you can do with it
 
@@ -42,7 +46,17 @@ Details: [docs/corpus-checks.md](docs/corpus-checks.md).
 
 ![Comparison with similar tools: form, score, fixes and AUC on our corpus](docs/img/comparison.jpg)
 
-We ran four similar tools on the same texts. A low number does not mean the others are bad: they answer a different question. Details: [docs/comparison.md](docs/comparison.md).
+We ran four similar tools on the same texts. On 252 dev texts (119 human, 133 model), clichefix in genre mode reaches AUC 0.820, against 0.377 for slop-guard 0.5.0, 0.395 for defluff 0.1.2 and 0.334 for slopvac 2.18.1. Its weights were tuned on those texts; the others were not. A low number does not mean the others are bad: they answer a different question. Details: [docs/comparison.md](docs/comparison.md).
+
+## What sets it apart
+
+- Every marker carries an evidence grade: A (measured), B (vendor data), C (editor consensus) or D (from memory).
+- Text modes score the same text differently: general, academic, business, fiction, social and docs change the category weights (academic also moves the flag cut); `auto` guesses the mode.
+- Counter-signals for human writing — plain constructions such as "very", "perhaps" and "in order to" — subtract from the score.
+- Every finding comes with a reason and, where the dictionary has one, a plainer replacement; `--fix` applies the safe mechanical fixes, `--fix-words` swaps stock words, and `--anti-prompt` prints a "do not use these words" list.
+- Git-aware checks: `--diff-base REV` scores only changed lines, `--format github` writes pull-request annotations, and there is a GitHub Action, a pre-commit hook and a commit-message check.
+- It also runs as a single offline web page (`clichefix.html`, nothing is uploaded) and as an MCP server for coding agents.
+- Optional second opinions do not change the hand score: `--predictability` reports a Binoculars number from two local models, `--score logistic` prints the frozen batch-1 logistic score next to it, and the web page shows the Binoculars number in its settings panel.
 
 ## Is it an AI text detector?
 

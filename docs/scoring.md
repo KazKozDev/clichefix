@@ -14,7 +14,7 @@ Every flagged place has a weight. The more weight per 1000 words, the higher the
 3. `density` = total weight per 1000 words. The word count is never taken below 500, so one cliché in a short text does not look like a flood.
 4. Bonus for variety: `1 + 0.1 * (categories_hit - 1)`.
 5. `score = round(100 * (1 - exp(-density * bonus / 35)))`.
-6. Label: under 15 clean, under 40 light, under 70 noticeable, otherwise strong. Fiction mode flags earlier, from 29 (measured 2026-12-13; see docs/corpus-checks.md "Targeted holdout").
+6. Label: under 15 clean, under the mode cut light, under 70 noticeable, otherwise strong. The cut is 29 in fiction, 44 in academic, and 40 otherwise (academic measured 2026-12-13; fiction measured the same day; see docs/corpus-checks.md).
 
 The constant 35 was fitted on the corpus on 2026-12-10. It only moves the balance between false alarms and misses, not the AUC. The repeat-penalty constants below are not fitted yet.
 
@@ -26,11 +26,14 @@ A mode multiplies the weights of each category before the formula (`data/modes.y
 
 | the text has | mode |
 |---|---|
+| the measured academic cues, at 6 points | `academic` |
 | code fences, inline code, tables, commands | `docs` |
 | a salutation, a sign-off or `Subject:` plus business words | `business` |
 | dialogue with speech verbs and narrative pronouns | `fiction` |
 | hashtags, mentions, emoji | `social` |
 | none of these | `general` |
+
+Academic wins when it clears 6 points, including when the surface also looks like docs. Its category weights match `general`. In that mode the flag cut is 44, participial clauses count only from 10 per 1,000 words, rich vocabulary counts only from MATTR 0.735, and `phr-plays-a-role` does not count. `data/modes.yaml` holds the weights and those three settings. The rule was measured on dev and was not confirmed on a sealed set.
 
 These cues and thresholds are tentative. `eval/run_eval.py --mode auto` shows how often the guess matches the label of the text.
 

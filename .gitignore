@@ -10,6 +10,8 @@ eval/corpus_fresh/**/*.txt
 eval/corpus_fresh_2/**/*.txt
 !eval/corpus/**/.gitkeep
 eval/corpus_targeted*/**/*.txt
+eval/corpus_wp*/**/*.txt
+eval/pool/**/*.txt
 eval/results/*
 !eval/results/.gitkeep
 eval/corpus/meta.csv.bak
@@ -30,3 +32,5 @@ htmlcov/
 ACTION-PLAN.md
 TODO.md
 docs/demo/_shots/
+HANDOFF*.md
+eval/pool/**/*.csv

@@ -1,0 +1,92 @@
+category: phrasal
+markers:
+- id: 'slop:could hear'
+  family: slop-score
+  kind: phrase
+  pattern: could hear
+  weight: 2
+  evidence: C
+  example: She could hear the latch.
+  suggestion: (rephrase) name the sound
+  added: '2026-12-13'
+- id: 'slop:face pale'
+  family: slop-score
+  kind: phrase
+  pattern: face pale
+  weight: 2
+  evidence: C
+  example: Her face pale, she stopped.
+  suggestion: (rephrase) say what her face did, or cut it
+  added: '2026-12-13'
+- id: 'slop:figure emerged'
+  family: slop-score
+  kind: phrase
+  pattern: figure emerged
+  weight: 2
+  evidence: C
+  example: A figure emerged from the lane.
+  suggestion: (rephrase) name who came out
+  added: '2026-12-13'
+- id: 'slop:fingers flying across'
+  family: slop-score
+  kind: phrase
+  pattern: fingers flying across
+  weight: 2
+  evidence: C
+  example: Her fingers flying across the keys.
+  suggestion: (rephrase) say what the hands did
+  added: '2026-12-13'
+- id: 'slop:held breath'
+  family: slop-score
+  kind: phrase
+  pattern: held breath
+  weight: 2
+  evidence: C
+  example: She held breath at the door.
+  suggestion: (rephrase) show the pause with an action
+  added: '2026-12-13'
+- id: 'slop:leaned forward'
+  family: slop-score
+  kind: phrase
+  pattern: leaned forward
+  weight: 2
+  evidence: C
+  example: He leaned forward in the chair.
+  suggestion: (rephrase) say why he moved
+  added: '2026-12-13'
+- id: 'slop:looked like'
+  family: slop-score
+  kind: phrase
+  pattern: looked like
+  weight: 2
+  evidence: C
+  example: It looked like rain.
+  suggestion: (rephrase) say what it was
+  added: '2026-12-13'
+- id: 'slop:raised eyebrow'
+  family: slop-score
+  kind: phrase
+  pattern: raised eyebrow
+  weight: 2
+  evidence: C
+  example: She raised eyebrow at the note.
+  suggestion: (rephrase) say what she doubted
+  added: '2026-12-13'
+- id: 'slop:would never'
+  family: slop-score
+  kind: phrase
+  pattern: would never
+  weight: 2
+  evidence: C
+  example: He would never say that.
+  suggestion: (rephrase) say what he refused
+  added: '2026-12-13'
+- id: 'slop:young woman'
+  family: slop-score
+  kind: phrase
+  pattern: young woman
+  weight: 2
+  evidence: C
+  example: A young woman opened the door.
+  suggestion: (rephrase) name her, or give one detail that matters
+  added: '2026-12-13'

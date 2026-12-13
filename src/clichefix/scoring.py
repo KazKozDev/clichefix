@@ -21,10 +21,22 @@ NOTICEABLE_AT = 40  # score from which a text counts as flagged ("noticeable" or
 FICTION_NOTICEABLE_AT = 29  # fiction flags earlier (measured 2026-12-13; see docs/corpus-checks.md)
 
 
+def noticeable_cut(mode: str) -> int:
+    """Fiction flags from 29, academic from the cut in modes.yaml, everything else from 40."""
+    if mode == "fiction":
+        return FICTION_NOTICEABLE_AT
+    from .modes import load_modes  # local: modes reads package data and does not import scoring
+
+    cut = (load_modes().get(mode) or {}).get("cut")
+    if isinstance(cut, bool) or not isinstance(cut, (int, float)):
+        return NOTICEABLE_AT
+    return int(cut)
+
+
 def label_for(score: int, mode: str = "general") -> str:
     if score < 15:
         return "clean"
-    if score < (FICTION_NOTICEABLE_AT if mode == "fiction" else NOTICEABLE_AT):
+    if score < noticeable_cut(mode):
         return "light"
     if score < 70:
         return "noticeable"

@@ -32,8 +32,11 @@ function uni(src) {
 }
 function U(re) { return new RegExp(uni(re.source), re.flags.includes("u") ? re.flags : re.flags + "u"); }
 
-const NOTICEABLE_AT = 40, FICTION_NOTICEABLE_AT = 29; // fiction flags earlier (measured 2026-12-13)
-function labelFor(score, mode) { return score < 15 ? "clean" : score < (mode === "fiction" ? FICTION_NOTICEABLE_AT : NOTICEABLE_AT) ? "light" : score < 70 ? "noticeable" : "strong"; }
+const NOTICEABLE_AT = 40, FICTION_NOTICEABLE_AT = 29; // fiction flags earlier; academic cut is modes.academic.cut
+function labelFor(score, mode, modeRow) {
+  const cut = mode === "fiction" ? FICTION_NOTICEABLE_AT : (modeRow && modeRow.cut) || NOTICEABLE_AT;
+  return score < 15 ? "clean" : score < cut ? "light" : score < 70 ? "noticeable" : "strong";
+}
 function blank(s) { return s.replace(/[^\n]/g, " "); }
 function spaces(s) { return " ".repeat(s.length); }
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -73,7 +76,9 @@ function compile(markers) {
         m, re: new RegExp(uni(m.js), m.cs ? "gmu" : "gimu"),
         ex: (m.exclude || []).map(p => new RegExp("(?<![\\p{L}\\p{N}_])" + p.trim().split(/\s+/).map(escapeRe).join("\\s+") + "(?![\\p{L}\\p{N}_])", "giu")),
       });
-    } catch (e) { /* a pattern this browser cannot compile is skipped, never fatal */ }
+    } catch (e) { /* a pattern this browser cannot compile is skipped, never fatal, but not silently */
+      console.warn("clichefix: skipping marker " + (m && m.id) + " (pattern does not compile):", e);
+    }
   }
   return out;
 }
@@ -353,16 +358,131 @@ function detDiversity(text) {
   return [];
 }
 
+const BATCH_VERB = U(/\b(?:is|are|was|were|been|has|have|had|shows?|showed|emerged|means|requires|required|found|revealed|supports?|suggests?|includes?|remains|became|becomes|increased|decreased|appears?|seems?|can|could|will|would|makes?|made)\b/i);
+const BATCH_LABEL = U(/https?:\/\/|www\.|\b(?:Figure|Table|Note|Warning|Step)\b/i);
+const BATCH_PIVOT = U(/\bnot\b[^.]{0,40}\bat all but\b|n't really\b[^.]{0,40}\bjust\b|\bdidn't\b[^.]{0,50},\s*just\b/i);
+function batchSpan(text, snippet) {
+  const start = snippet ? text.indexOf(snippet) : -1;
+  if (start < 0) return null;
+  return { start, end: start + snippet.length, text: snippet };
+}
+function batchMatch(id, category, weight, text, snippet, why, suggestion) {
+  const span = batchSpan(text, snippet);
+  if (!span) return null;
+  return { id, category, start: span.start, end: span.end, text: span.text, weight, why, suggestion };
+}
+const BATCH_ANNOUNCE = U(/(?:^|[.!?]\s+|\n)(?:This|The) (?:study|paper|release|section|guide|update|issue|article|post|document|report)\b[^.]{0,50}?\b(?:examined|examines|adds|added|walks|follows|explored|explores|looks at|shows|showed|updates|introduces|describes|compares|found)\b/im);
+const BATCH_PRESS = U(/\b(?:today announced|pleased to announce|for immediate release|notes to editors)\b/i);
+const BATCH_CLOSER = U(/\bnow that you\b|\blet['’]s get into it\b|\bfeel the difference\b|\bAlso fixed in this release\b|\b(?:First up|Further down,|Next steps)\b|^Keywords\s*:/im);
+const BATCH_BY = U(/^By\b[^.]{0,40}\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/i);
+const BATCH_SCENE = U(/\bthe colou?r of\b|\blearned the name of\b/i);
+const BATCH_RULE3 = /^([^,.]{2,40}),\s*[^,.]{2,40},\s*(?:and|or)\s+[^,.]{2,40}$/;
+const STOCK_WHY = "A stock frame (an announcement opening, a press line, or a closer). From the dev error-rule list. Alone on dev: +8 model, +1 human. Grade C.";
+const SCENE_WHY = "A scene opener: a byline with a month, or a stock phrase such as the colour of. From the dev error-rule list. Alone on dev: +5 model, +0 human. Grade C.";
+const RULE3_WHY = "A whole sentence that is only a list of three. From the Wikipedia sign list. Alone on dev: +5 model, +0 human. Grade C. Separate from str-triads.";
+function earliest(text, regs) {
+  let best = null;
+  for (const re of regs) {
+    const hit = text.match(re);
+    if (hit && (best === null || hit.index < best.index)) best = hit;
+  }
+  return best;
+}
+function detRestored(text) {
+  const out = [];
+  const stock = earliest(text, [BATCH_ANNOUNCE, BATCH_PRESS, BATCH_CLOSER]);
+  if (stock) { const m = batchMatch("rule-stock_frame", "phrasal", 3.0, text, stock[0], STOCK_WHY, "(rephrase) start on the fact, without the frame"); if (m) out.push(m); }
+  const ss = sentences(text);
+  const by = ss.length ? ss[0].match(BATCH_BY) : null;
+  const scene = text.match(BATCH_SCENE);
+  if (scene) { const m = batchMatch("rule-scene_opener", "fiction", 3.0, text, scene[0], SCENE_WHY, "(rephrase) open on the scene, without the stock phrase"); if (m) out.push(m); }
+  else if (by) { const m = batchMatch("rule-scene_opener", "fiction", 3.0, text, by[0], SCENE_WHY, "(rephrase) open on the scene, without the byline"); if (m) out.push(m); }
+  let pos = 0;
+  for (const sent of text.split(/(?<=[.!?…])\s+/)) {
+    const start = text.indexOf(sent, pos);
+    const core = sent.trim().replace(/[.?!…]+$/, "");
+    if (start >= 0 && BATCH_RULE3.test(core)) out.push({ id: "rule3", category: "structural", start, end: start + sent.length, text: sent, weight: 3.0, why: RULE3_WHY, suggestion: "(rephrase) do not make the whole sentence a list of three" });
+    pos = start >= 0 ? start + sent.length : pos + 1;
+  }
+  return out;
+}
+function detBatchRules(text) {
+  const out = [];
+  const ss = sentences(text);
+  if (ss.length >= 8) {
+    const short = ss.filter(s => words(s).length <= 6);
+    if (short.length && short.length / ss.length >= 0.20) { const m = batchMatch("rule-staccato", "structural", 1.0, text, short[0],
+      "Many very short sentences (at least 8 sentences, and at least a fifth have 6 words or fewer). Grade C.",
+      "(rephrase) join some of the short sentences into one"); if (m) out.push(m); }
+  }
+  for (const sent of ss) {
+    const cleaned = sent.replace(/\d:\d{2}/g, " ");
+    if ((cleaned.match(/:/g) || []).length !== 1) continue;
+    const parts = cleaned.split(":");
+    const left = parts[0], right = parts.slice(1).join(":");
+    if (!(words(left).length >= 4 && words(left).length <= 18 && words(right).length >= 8)) continue;
+    if (BATCH_VERB.test(left) && BATCH_VERB.test(right) && !BATCH_LABEL.test(left)) {
+      const m = batchMatch("rule-rhetorical_colon", "structural", 1.0, text, sent,
+        "A sentence split by one colon, with a verb on both sides and a long right-hand part. Grade C.",
+        "(rephrase) make it one sentence without the colon");
+      if (m) { out.push(m); break; }
+    }
+  }
+  const pivot = text.match(BATCH_PIVOT);
+  if (pivot) { const m = batchMatch("rule-corrective_pivot", "phrasal", 3.0, text, pivot[0],
+    "A corrective pivot (not ... at all but, or a didn't / not really ... just). Grade C.",
+    "(rephrase) say the point once, without the correction"); if (m) out.push(m); }
+  out.push(...detRestored(text));
+  return out;
+}
+
 function runDetectors(checked) {
   const clean = prose(checked), matches = [], signals = [];
-  const parts = [[detRhythm, clean], [detStructure, clean], [detRepetition, clean], [detSpecificity, clean], [detTechnical, checked], [detSyntax, clean], [detHuman, clean], [detDiversity, clean]];
+  const parts = [[detRhythm, clean], [detStructure, clean], [detRepetition, clean], [detSpecificity, clean], [detTechnical, checked], [detSyntax, clean], [detHuman, clean], [detDiversity, clean], [detBatchRules, clean]];
   for (const [fn, t] of parts) for (const item of fn(t)) (item.start === undefined ? signals : matches).push(item);
   return { matches, signals };
 }
 
 // ------------------------------------------------------------------ modes, auto mode, eras (modes.py, eras.py)
+// Academic cues match modes.py: citations, science-list rate, one companion, threshold 6.
+const SCIENCE = new Set(("hypothesis significant dataset regression correlation protein clinical experiment analysis observed measured treatment variable statistical median confidence coefficient genome gene species population variance randomized placebo cohort assay enzyme receptor antibody vaccine pathogen bacteria virus microbial salinity physiology metabolism genotype phenotype patients participants subjects methodology statistically cells cell study studies research results methods").split(" "));
+const AC_BRACKET = U(/\[(?:\d{1,3})(?:\s*[,;–—\-]\s*\d{1,3})*\]/g);
+const AC_ETAL = U(/\bet al\.?/gi);
+const AC_YEAR = U(/\([A-Z][A-Za-z'`-]+(?:\s+et\s+al\.?)?(?:\s+(?:and|&)\s+[A-Z][A-Za-z'`-]+)?,\s*(?:19|20)\d{2}/g);
+const AC_PVALUE = U(/\bp\s*[<=>]\s*\.?\d|\bp-?\s*values?\b/gi);
+const AC_PERCENT = U(/\b\d+(?:\.\d+)?\s*(?:%|per\s*cent|percent\b)/gi);
+const AC_UNIT = U(/\b\d+(?:\.\d+)?\s*(?:mg|kg|mm|cm|km|ml|μl|ul|μg|ug|hz|khz|°c|bp|kcal|ds)\b/gi);
+const AC_WE = U(/\bwe\s+(?:found|find|measured|measure|propose|proposed|observed|observe|analysed|analyzed|analyse|analyze|examined|examine|compared|compare|tested|test|estimated|estimate|concluded|conclude|investigated|investigate|assessed|assess|evaluated|evaluate|demonstrated|demonstrate|showed|show|reported|report)\b/gi);
+const AC_SECTION = U(/\b(?:introduction|methods|results|discussion|abstract)\b/gi);
+const AC_HEDGE = U(/\b(?:suggests?|may|might|indicates?|appears?|likely)\b/gi);
+function nmatch(re, text) { return (text.match(re) || []).length; }
+function academicCounts(text) {
+  const words = (text.match(/[A-Za-z']+/g) || []).map(w => w.toLowerCase());
+  const section = new Set((text.match(AC_SECTION) || []).map(s => s.toLowerCase()));
+  return {
+    citation: nmatch(AC_BRACKET, text) + nmatch(AC_ETAL, text) + nmatch(AC_YEAR, text),
+    number: nmatch(AC_PVALUE, text) + nmatch(AC_PERCENT, text) + nmatch(AC_UNIT, text),
+    latinate: words.filter(w => SCIENCE.has(w)).length * 1000 / Math.max(words.length, 1),
+    we: nmatch(AC_WE, text), section: section.size, hedge: nmatch(AC_HEDGE, text),
+  };
+}
+function academicPoints(c) {
+  let total = Math.min(6, c.citation * 3) + Math.min(6, Math.floor(c.latinate / 4));
+  if (c.latinate >= 10 && (c.section >= 1 || c.hedge >= 2 || c.we >= 1 || c.number >= 1)) total += 4;
+  return total;
+}
+function isAcademic(text) { return academicPoints(academicCounts(text)) >= 6; }
+function academicAdjust(matches, signals, row) {
+  if (!row || (row.participial_min == null && row.richness_min == null && !row.drop)) return { matches, signals };
+  const drop = new Set(Array.isArray(row.drop) ? row.drop : row.drop ? [row.drop] : []);
+  if (drop.size) matches = matches.filter(m => !drop.has(m.id));
+  signals = signals.filter(s => !(s.id === "syn-participial-clauses" && row.participial_min != null && s.value < row.participial_min)
+    && !(s.id === "div-rich-vocabulary" && row.richness_min != null && s.value < row.richness_min));
+  return { matches, signals };
+}
 const MODE_RE = { terms: U(/\b(?:attached|please find|per our|stakeholders?|deadline|invoice|kpis?|quarterly|q[1-4]|customers?|shipment|proposal|budget|deliverables?)\b/gi), speech: U(/\b(?:said|asked|replied|whispered|shouted|murmured|muttered|answered|snapped|sighed)\b/gi), pron: U(/\b(?:he|she|they|him|her|his|hers)\b/gi), tag: U(/(?<!\w)#[A-Za-z]\w+/g), at: U(/(?<!\w)@\w{2,}/g) };
 function detectMode(text, filename) {
+  if (isAcademic(text)) return "academic";
   const count = (re) => (text.match(re) || []).length;
   const nWords = count(/[A-Za-z0-9'’-]+/g) || 1;
   const fences = Math.floor(count(/^\s*```/gm) / 2), commands = count(/^\s*(?:\$|>>>)\s+\S/gm), tables = count(/^\s*\|.*\|\s*$/gm), inline = count(/`[^`\n]+`/g);
@@ -456,6 +576,7 @@ function analyze(text, data, compiled, opts) {
   if (era) { const eras = data.eras || {}; matches = matches.map(m => ({ ...m, weight: m.weight * eraFactor(eras[m.id], era) })); }
   matches = matches.map(m => ({ ...m, weight: m.weight * (modeMult[m.category] ?? 1) }));
   signals = signals.map(s => ({ ...s, weight: s.weight * (modeMult[s.category] ?? 1) }));
+  ({ matches, signals } = academicAdjust(matches, signals, modeMult));
   if (keep) { matches = matches.filter(m => keep.has(m.category)); signals = signals.filter(s => keep.has(s.category)); }
   const minWeight = opts.minWeight || 0;
   if (minWeight > 0) { matches = matches.filter(m => m.weight >= minWeight); signals = signals.filter(s => Math.abs(s.weight) >= minWeight); }
@@ -463,7 +584,7 @@ function analyze(text, data, compiled, opts) {
   const s = score(matches, wordCount, signals);
   const limit = opts.shortTextWords || SHORT_TEXT_WORDS;
   const warnings = wordCount < limit ? ["Under " + limit + " words: the score is less reliable (whole-text signals need more text)."] : [];
-  return { score: s.score, label: labelFor(s.score, mode), words: wordCount, matches, signals, categories: s.categories, density: s.density,
+  return { score: s.score, label: labelFor(s.score, mode, modeMult), words: wordCount, matches, signals, categories: s.categories, density: s.density,
            contributions: s.contributions, warnings, mode, modeDetected: detected, dictionaryVersion: data.dictionaryVersion || "" };
 }
 

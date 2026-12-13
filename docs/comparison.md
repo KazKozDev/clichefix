@@ -47,6 +47,29 @@ Not listed: tools for code (slop-scan, AI-SLOP-Detector), for pull requests (ant
 - Feature parity is recent (10 December). It has a rewrite option (`--fix-words`, and `clichefix rewrite` through an LLM with your own key), a Vale export, an MCP server, a browser page, `init` for agent setup, GitHub annotations and SARIF output, and a changed-lines-only check. All of these are tested here. The GitHub Action and the pre-commit hooks have run on a real repository (11 December); the MCP server has not been tried in a particular client.
 - Other tools' rewriters use far more of the model than our `--fix-words` list. Vale integration is slopvac's core; for us it is an export.
 
+## Dev split, 13 December 2026
+
+**In short:** On the 252 main-corpus dev texts (119 human, 133 model), slop-guard 0.5.0, defluff 0.1.2 and slopvac 2.18.1 still score human text as more "slop" than model text. Their AUCs are 0.377, 0.395 and 0.334. clichefix in genre mode is 0.820 on the same texts. deslop 0.2.0 was not run: the command only rewrites through Claude Opus 4.5 and reads `ANTHROPIC_API_KEY`. It returns no score.
+
+The score direction is the one in `eval/compare_tools.py` (higher means more slop). slop-guard and slopvac publish 100 as clean, so those scores are flipped. "Caught at 5% FP" is the share of model texts above a cut that lets 5% of these human texts through. "Own flag" is the tool's published rule, and the human column is the false alarms.
+
+| tool | AUC | caught at 5% FP | own flag, human | own flag, model | seconds |
+|---|---:|---:|---:|---:|---:|
+| clichefix, genre mode | 0.820 | 45% | 7/119 | 68/133 | 29.4 |
+| slop-guard 0.5.0 | 0.377 | 6% | 76/119 | 58/133 | 0.8 |
+| defluff 0.1.2 | 0.395 | 5% | 0/119 | 0/133 | 0.3 |
+| slopvac 2.18.1 | 0.334 | 2% | 100/119 | 95/133 | 114.6 |
+
+Own rules: clichefix flags a text at noticeable or worse (fiction from 29, every other genre from 40). slop-guard flags when its own score is under 80 (below the clean band). defluff flags when `slop_score` is above 0.08. slopvac flags when `passed` is false. defluff's highest score here is 0.0176, so its cut flags no text. On the flipped 0–100 scale the human mean is 0.19 and the model mean is 0.12.
+
+Phrases the tool marked in a human text that clichefix did not mark:
+
+- slop-guard: "triadic" (structural), "notable" (slop word), "certainly" (tone), "in addition" (slop phrase), and the weasel pair that begins with "studies".
+- defluff: "clearly" (hedge), "utilize" (corporate), "certainly" (ai-vocab), "in terms of" (transition), "not just in our culture,but" (rhetoric).
+- slopvac: "Even" (sentence length), "20th" (ordinal), "vast" (vague quantifier), "Todo" (status word), "grey" (spelling). All five are from human texts.
+
+Wall time covers all 252 texts. slopvac called Vale 3.31.0. AUC and the 5% column match the dev rows from the earlier saved scores. Holdout texts were not opened.
+
 ## How well each separates human from model texts
 
 AUC is the chance that a model text scores above a human text (0.5 = coin flip, 1 = perfect). "Caught at 5% FP" is the share of model texts above the score that only 5% of human texts reach. The cut-off is chosen on the same texts for every tool.
@@ -133,7 +156,7 @@ RAID (Dugan et al., ACL 2024) is the shared benchmark that detector papers repor
 - **clichefix has an advantage.** Its weights, thresholds and signals were fitted on the `dev` part of this corpus; the other four were not. The held-back part is a better yardstick, but we looked at it while building a signal, so even there our number is optimistic. The others were also never tuned for recent models. Today's models mostly avoid the classic buzzwords, and an AUC below 0.5 means the human texts here (docs, fiction, speeches) trip their rules more often than the model texts do.
 - **Our genre mode is told the kind of text**, which the others cannot be. General mode removes that advantage: 0.799 overall.
 - **A fresh set was read once.** `eval/corpus_fresh/` has 40 texts that were never used to tune anything: 20 human (before 2022-11-30, open licences, 4 per genre, 2 by language learners) and 20 from one model (DeepSeek, 20 new tasks, 4 per genre). clichefix in genre mode: AUC 0.841 (95% interval 0.71–0.96); at score 40, 15% of human texts flagged (3 of 20) and 70% of model texts. The interval is wide: this agrees with the held-back part (0.745) and the whole corpus (0.796) but does not narrow them. One model only, and the other tools were not run on it. Fiction is the weak spot: no model fiction text reached 40 (AUC 1.0 there only because human fiction scored even lower).
-- **Not compared:** `deslop` (the PyPI package rewrites text by calling Claude, so it is a rewriter, not a scorer) and `dslop` (a prebuilt binary that we could not read first).
+- **Not scored:** `deslop` 0.2.0 rewrites with Claude Opus 4.5 (`ANTHROPIC_API_KEY`) and returns no score, so the 13 December run skipped it. `dslop` is still a prebuilt binary that we did not read.
 
 ## Reproduce
 
@@ -144,7 +167,7 @@ python eval/compare_tools.py score slop-guard eval/results/cmp_slop-guard.csv   
 python eval/compare_tools.py report eval/results/cmp_*.csv
 ```
 
-`slopvac` and `slop-chop` are run as programs; see the header of `eval/compare_tools.py`.
+`slopvac` and `slop-chop` are run as programs; see the header of `eval/compare_tools.py`. The 13 December dev-only pass, with each tool's own flag rule, is `eval/compare_flags.py` (install slop-guard 0.5.0, defluff 0.1.2 and slopvac 2.18.1 in a separate venv; Vale must be on `PATH`).
 
 For the RAID slice, download `raid/partial-train/0000.parquet` from the `refs/convert/parquet` branch of `liamdugan/raid` on Hugging Face (209 MB, MIT), then (about 10 minutes):
 

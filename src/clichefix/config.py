@@ -1,6 +1,6 @@
 """Project config: `.clichefix.toml` (or `[tool.clichefix]` in pyproject.toml).
 
-    mode = "docs"                 # general | business | fiction | social | docs | auto (guess from the text)
+    mode = "docs"                 # general | academic | business | fiction | social | docs | auto (guess from the text)
     era = "gpt5"                  # model era of your texts: gpt4 | gpt4o | gpt5 | gpt6, or a date 2025-03
     fail_above = 40               # CLI exit code 1 above this score
     dictionary = "my-markers"     # folder with extra marker YAML files (relative to this file)
@@ -9,6 +9,7 @@
     grammar = false               # true, or a spaCy model name: grammar analysis (needs clichefix[nlp])
     classifier = false            # true, or a model folder: report an AI-text classifier estimate (needs clichefix[classifier])
     predictability = false          # true, or a pair of model names/folders: report a Binoculars number (needs clichefix[classifier])
+    score = "hand"                  # hand (0-100, default) or logistic (frozen batch-1 weights; not on the web page)
     disable = ["lex-moreover", "format", "rhy-sentence-length"]   # marker ids, categories, signal ids
     allow = ["robust", "game plan"]     # words and phrases that are never flagged
 """
@@ -23,7 +24,7 @@ from .context import SKIP_QUOTES
 from .eras import resolve_era
 
 CONFIG_NAME = ".clichefix.toml"
-KEYS = {"classifier", "grammar", "era", "mode", "fail_above", "dictionary", "skip_quotes", "detectors", "disable", "allow", "predictability"}
+KEYS = {"classifier", "grammar", "era", "mode", "fail_above", "dictionary", "skip_quotes", "detectors", "disable", "allow", "predictability", "score"}
 
 
 class ConfigError(ValueError):
@@ -43,6 +44,7 @@ class Config:
     predictability: bool | tuple[str, str] = False
     disable: tuple[str, ...] = ()
     allow: tuple[str, ...] = ()
+    score: str = "hand"
     source: Path | None = None
 
     def options(self) -> dict:
@@ -61,6 +63,8 @@ class Config:
             opts["predictability"] = self.predictability
         if self.dictionary:
             opts["dictionary_dir"] = self.dictionary
+        if self.score != "hand":
+            opts["score"] = self.score
         return opts
 
 
@@ -112,6 +116,9 @@ def parse_config(data: dict, source: Path) -> Config:
                                for x in predictability)
     else:
         raise ConfigError(f"{source}: predictability must be true, false or a pair of model names/folders")
+    score_name = data.get("score", "hand")
+    if score_name not in ("hand", "logistic"):
+        raise ConfigError(f"{source}: score must be \"hand\" or \"logistic\"")
     dictionary = data.get("dictionary")
     if dictionary is not None:
         if not isinstance(dictionary, str):
@@ -119,7 +126,7 @@ def parse_config(data: dict, source: Path) -> Config:
         dictionary = (source.parent / dictionary).resolve()
     return Config(mode=mode, era=era, fail_above=fail_above, dictionary=dictionary, skip_quotes=skip,
                   detectors=detectors, grammar=grammar, classifier=classifier, predictability=predictability, disable=_strings(data.get("disable", []), "disable", source),
-                  allow=_strings(data.get("allow", []), "allow", source), source=source)
+                  allow=_strings(data.get("allow", []), "allow", source), score=score_name, source=source)
 
 
 def load_config(path: Path) -> Config:

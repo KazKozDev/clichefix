@@ -42,6 +42,17 @@ def print_table(title: str, columns: Sequence[tuple[str, bool]], rows: Sequence[
         print(line(row))
 
 
+def score_line(report: Report) -> str:
+    """One line that names the score in use. The hand number stays 0-100."""
+    hand = (f"{report.score}/100 (hand, {report.label}), {report.words} words, "
+            f"{len(report.matches)} hits (dictionary {report.dictionary_version})")
+    if report.score_name != "logistic" or report.logistic_score is None or report.logistic_cut is None:
+        return f"Score: {hand}"
+    relation = "above" if report.logistic_score > report.logistic_cut else "at or under"
+    return (f"Score: {report.logistic_score:.4f} (logistic, {relation} cut {report.logistic_cut:.4f}), "
+            f"hand {hand}")
+
+
 def render_terminal(text: str, report: Report) -> None:
     if not have_rich():
         _render_plain(text, report)
@@ -71,8 +82,7 @@ def _render_plain(text: str, report: Report) -> None:
     for sig in report.signals:
         sign = "-" if sig.weight < 0 else "+"
         print(f"{sign} {sig.id} ({sig.category}, value {sig.value}, threshold {sig.threshold}): {sig.explanation_en}")
-    print(f"\nScore: {report.score}/100 ({report.label}), {report.words} words, {len(report.matches)} hits "
-          f"(dictionary {report.dictionary_version})")
+    print(f"\n{score_line(report)}")
     for warning in report.warnings:
         print(f"Warning: {warning}")
     if report.ai_likelihood is not None:
@@ -118,8 +128,7 @@ def _render_rich(text: str, report: Report) -> None:
         console.print(f"{sign} [bold]{sig.id}[/bold] ({sig.category}, value {sig.value}, "
                       f"threshold {sig.threshold}): "
                       f"{sig.explanation_en}")
-    console.print(f"\nScore: [bold]{report.score}/100[/bold] ({report.label}), "
-                  f"{report.words} words, {len(report.matches)} hits [dim](dictionary {report.dictionary_version})[/dim]")
+    console.print(f"\n{score_line(report)}")
     for warning in report.warnings:
         console.print(f"[yellow]Warning: {warning}[/yellow]")
     if report.ai_likelihood is not None:

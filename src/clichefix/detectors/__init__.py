@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from ..models import Match, Signal
 from . import (
+    batch_rules,
     diversity,
     grammar,
     human,
@@ -20,7 +21,7 @@ from . import (
 )
 from ._text import prose
 
-DETECTORS = (rhythm, structure, repetition, specificity, technical, syntax, human, diversity)
+DETECTORS = (rhythm, structure, repetition, specificity, technical, syntax, human, diversity, batch_rules)
 
 
 def run_all(text: str, nlp=None) -> tuple[list[Match], list[Signal]]:

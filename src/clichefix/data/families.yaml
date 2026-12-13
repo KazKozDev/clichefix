@@ -77,3 +77,7 @@ fiction-names:
   explanation_en: Default character name; not corpus-verified.
 fiction-imagery:
   explanation_en: Stock sensory detail.
+slop-score:
+  explanation_en: 'Phrase from the slop-score MIT list. Stage-1 fiction: shipped 2/40 human and 18/80 model, with markers 5/40 and 49/80. Academic: shipped 15/40 and 38/40, logistic 4/40 and 30/40.'
+wp-mirror:
+  explanation_en: 'Word or phrase from WritingPrompts mirror pairs. Stage-1 fiction: shipped 2/40 human and 18/80 model, with markers 5/40 and 49/80. Academic: shipped 15/40 and 38/40, logistic 4/40 and 30/40.'

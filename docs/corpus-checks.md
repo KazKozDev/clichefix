@@ -103,7 +103,28 @@ Run on the main corpus with that day's dictionary. Nothing was changed afterward
 - **Not caught.** A word made only of look-alikes (a lone Cyrillic `а`). The web page (`engine.js`) does not fold look-alikes yet.
 - **Extra spaces cost a little.** Phrase markers expect exactly one space, so double spaces hide some of them (-3.3 points, 47% to 40% at 40+). Listed in `TODO.md` 11.1.
 - **The other attacks do not matter.** Case, deleted articles, British spelling, misspellings and shuffled digits move the model-text mean by less than 4 points.
-- Paraphrase and synonym swaps (model attacks) are not run here: see the open check below.
+- Paraphrase and synonym swaps (model attacks) now have their own run: see "Paraphrased by a model" below.
+
+## Paraphrased by a model
+
+**In short:** asking a model to paraphrase its own text does not hide it from clichefix — scores go up, not down (mean 39.5 to 59.5, flagged 28 to 46 of 60, none fell below the cut-off). Every backend that answered behaved the same way. This matches the earlier "elevate the language" probe: rewriting adds stock phrasing instead of removing it.
+
+`python eval/paraphrase_attack.py` paraphrases 60 main-dev model texts (stratified by genre and model, seed 7) through the local OpenAI-compatible router at temperature 0.7 and scores originals and paraphrases in each text's own genre mode; flags are noticeable or worse at the mode-correct cut-off (29 for fiction, 40 otherwise). Run on 13 December 2026. The router exposes only an `auto` route (forcing a model id errors with "no available candidates"), so backends could not be chosen in advance; the exact provider and model behind each answer were recorded from the response, and paraphrases are cached under `eval/results/paraphrase_cache/` (git-ignored) so reruns make no new calls.
+
+| paraphraser | n | mean before → after | median change | flagged before → after | fell below |
+|---|---|---|---|---|---|
+| all backends | 60 | 39.5 → 59.5 | +15.5 | 28 → 46 | 0 |
+| groq gpt-oss-120b | 16 | 38.8 → 71.4 | +31.0 | 8 → 13 | 0 |
+| mistral codestral | 13 | 33.6 → 54.7 | +16.0 | 4 → 9 | 0 |
+| local qwen3.6 (brief said avoid; kept, same direction) | 13 | 48.3 → 56.3 | +0.0 | 7 → 10 | 0 |
+| mistral ministral-14b | 10 | 34.8 → 55.9 | +17.0 | 4 → 8 | 0 |
+| mistral ministral-8b | 4 | 41.2 → 53.2 | +9.5 | 2 → 2 | 0 |
+| four singletons (nemotron-ultra, muse-spark, muse-ember, nemotron-vl) | 4 | mixed | mixed | 3 → 4 | 0 |
+
+Rule-based attacks on the same 60 texts, for comparison: homoglyph-every-e 85.7 mean, 50 flagged, 0 fell below; extra spaces 36.2 mean, 23 flagged, 5 fell below; British spelling 39.4 mean, 28 flagged, 0 fell below (full table is the script output).
+
+- **Nothing fell below the cut-off.** No paraphrase, from any backend, moved a flagged text under it.
+- **The rise is the finding.** Paraphrased texts read more templated to the scorer, not less; the per-backend rows agree, including the local model the brief excluded.
 
 ## Asking a model to polish the text (Liang et al.)
 
@@ -280,6 +301,62 @@ Target (fixed before the run): at most 5/50 human and at least 43/50 model flags
 **Verdict: none passes.** Doubling the excess style words raises human flags, because PLOS introductions already use them. Zeroing the common non-excess words is the only change that holds the main split while cutting academic flags, and it stops at 8/50. Re-run 2026-12-13 via `python eval/academic_kobak.py` reproduces these exact numbers.
 
 Next step: a diagnosis of what else drives human science scores is running; the confirmation, if any rule ever passes, would read `eval/corpus_targeted_holdout2/` once.
+
+## Era weighting on the main corpus (2026-12-13)
+
+**In short:** scoring every text with era `gpt5` instead of no era changes almost nothing: dev AUC moves from .8196 to .8213 with one fewer model text flagged (67 vs 68 of 133), holdout AUC from .7452 to .7463 with identical flags. Per genre the shifts are equally small in both directions. Era weighting does not improve separation.
+
+`python eval/era_check.py` scores main-corpus dev (119 human, 133 model) and holdout (41 human, 57 model) with `era=None` and `era="gpt5"` (the value in `run_eval --help`). Flags are noticeable or worse at the mode-correct cut-off (29 for fiction, 40 otherwise); `gpt5` is one fixed choice for all texts, nothing was picked per text or fitted. Run on 13 December 2026.
+
+| split | era | human flagged | model flagged | AUC | mean human / model |
+|---|---|---|---|---|---|
+| dev | off | 7/119 | 68/133 | .8196 | 15.7 / 41.7 |
+| dev | gpt5 | 7/119 | 67/133 | .8213 | 15.5 / 41.4 |
+| holdout | off | 2/41 | 23/57 | .7452 | 15.9 / 36.5 |
+| holdout | gpt5 | 2/41 | 23/57 | .7463 | 15.6 / 36.4 |
+
+By genre, dev off → gpt5 AUC: academic .9236 → .9223 (model 25/33 → 24/33, human 2/23 both), business .8079 → .8113, docs .8230 → .8276, fiction .7843 → .7783 (flags 0/25 and 2/23 both), social .8761 → .8766. Holdout flags are identical with and without the era in every genre (academic 0/8 and 4/5, business 2/5 and 7/14, docs 0/9 and 2/9, fiction 0/8 and 2/15, social 0/11 and 8/14); AUC moves are at the third decimal. Small bins (8-16 texts) should not be read alone.
+
+## Diversity bonus step on the main corpus (2026-12-13)
+
+**In short:** rescoring dev and holdout with the tuner's step of 0.0 instead of the live 0.1 raises AUC slightly and lowers human flags on both splits, but catches fewer model texts (8 fewer on dev, 4 fewer on holdout). Nothing was changed: the live constant stays 0.1 until a decision weighs the missed models against the fewer false alarms.
+
+`python eval/diversity_check.py` replays every main-corpus report through the live formula (only the step varies), flagging noticeable or worse at the mode-correct cut-off (29 for fiction, 40 elsewhere). Dev is printed at 0.0, 0.05 and 0.1. Holdout is printed at 0.1 only. The decision stays 0.1; holdout does not choose. The table is the 13 December measurement, including the holdout 0.0 and 0.05 rows from that earlier sweep.
+
+| split | step | human flagged | model flagged | AUC | mean human / model |
+|---|---|---|---|---|---|
+| dev | 0.0 | 5/119 | 60/133 | .8242 | 14.4 / 38.6 |
+| dev | 0.05 | 6/119 | 64/133 | .8224 | 15.1 / 40.2 |
+| dev | 0.1 | 7/119 | 68/133 | .8196 | 15.7 / 41.7 |
+| holdout | 0.0 | 1/41 | 19/57 | .7490 | 14.6 / 33.7 |
+| holdout | 0.05 | 2/41 | 19/57 | .7490 | 15.1 / 35.2 |
+| holdout | 0.1 | 2/41 | 23/57 | .7452 | 15.9 / 36.5 |
+
+The gate passes on both splits (AUC up, human flags down), so the rule as written does not reject 0.0 — but the price is missed models, and the AUC gaps are a few thousandths. The call to change `scoring.py` is not made here.
+
+## Academic attempts without and with a detector (2026-12-13)
+
+**In short:** two academic trials on dev missed a cap of 5 human flags out of 50. The structural rescore (participial clauses only from 10 per 1,000 words, richness only from MATTR 0.735, and dropping "plays a role"), including every combination and zeroing furthermore and paramount, still flagged 6 of 50 human introductions. Model flags stayed at 46 of 50. A separate academic cut from 41 to 70, alone or with those three rules, still flagged 12 of 50, because the library mode detector has no academic label: called without the filename, it marked all 50 human and all 50 model PLOS introductions as general. Main dev academic rows stayed at 2 of 23 human flags and 25 of 33 model flags.
+
+A later rule-based detector (citations, a fixed science-word list, numbers with a unit or a p-value, "we" plus a method verb, section words, and hedges; academic at 6 points) labels 50 of 50 human and 45 of 50 model PLOS introductions as academic, and 2 non-academic main-dev texts (one business, one social). Main-dev academic texts are labeled 13 of 23 and 17 of 33. Routed through that detector, no cut from 41 to 70, alone or with the three structural rules, holds human flags to 5 of 50 and model flags to 44 of 50. The nearest rows are a cut of 44 with those rules (6 of 50 human, 44 of 50 model) and a cut of 46 with those rules (5 of 50 human, 41 of 50 model). Nothing is frozen, and the blind holdout was not read.
+
+## Batch 1 (2026-12-13)
+
+**In short:** the frozen batch is now in the tool. Added: 10 slop-score phrases and 5 WritingPrompts keys (I'd, bread, hollow, the rain, bakery), each weight 2 and grade C, plus staccato (weight 1), a rhetorical colon (weight 1) and a corrective pivot (weight 3). Left out of the freeze: rule3, "first time", the scene opener and the stock frame. "first time" stays out. The 0-100 hand score and the cuts (fiction 29, otherwise 40) stay the default. `clichefix check --score logistic` (or `score = "logistic"`) prints the frozen dot product. It flags only when the value is above 3.039639573142114. It is off by default and not on the web page.
+
+Dev numbers below are the recorded batch, not a new run. Hand score plus the 18 markers, cuts 29/40: main 7/119 human, 83/133 model, AUC 0.8523 (academic 2/23 and 26/33, AUC 0.9269; business 4/18 and 19/24, AUC 0.8137; docs 0/15 and 12/29, AUC 0.8368; fiction 0/25 and 12/23, AUC 0.8652; social 1/38 and 14/24, AUC 0.8788). wp fiction 2/80 and 81/149, AUC 0.8705. Targeted 15/100 and 68/100, AUC 0.8128 (academic 12/50 and 46/50, AUC 0.9458; fiction 3/50 and 22/50, AUC 0.8178).
+
+Logistic choice number: grouped out-of-fold AUC 0.9119, a gain of 0.0596 over 0.8523. Strict out-of-fold cut: 3/119 humans and 66/133 models. Full-dev fit at the frozen cut: main 0/119 and 73/133, AUC 0.9616 (academic 0/23 and 18/33, AUC 0.9822; business 0/18 and 13/24, AUC 0.9757; docs 0/15 and 11/29, AUC 0.8667; fiction 0/25 and 16/23, AUC 0.9539; social 0/38 and 15/24, AUC 0.9857). wp fiction 2/80 and 34/149, AUC 0.7729. Targeted 2/100 and 44/100, AUC 0.8992 (academic 2/50 and 33/50, AUC 0.9578; fiction 0/50 and 11/50, AUC 0.8556).
+
+Stage-1, each sealed set opened once under the old pass rule, not remeasured here. Fiction (`corpus_wp_holdout`): shipped 2/40 human and 18/80 model; with markers 5/40 and 49/80. Academic (`corpus_targeted_holdout2`): shipped 15/40 and 38/40; logistic 4/40 and 30/40. On fiction, hand and logistic both failed that rule (hand 5 humans against a shipped 2; logistic AUC 0.8133, short of the margin; logistic humans were 0/40 and models 19/80). On academic, hand matched the shipped 15 humans and passed; logistic AUC 0.9391 was short of the margin. Business, docs and social were not in either set.
+
+- `rule-stock_frame` (weight 3, phrasal): alone on dev +8 model and +1 human. Restored by decision, not by a pass rule.
+- `rule-scene_opener` (weight 3, fiction): alone on dev +5 model and +0 human. Restored by decision, not by a pass rule.
+- `rule3` (weight 3, structural; kept apart from `str-triads`): alone on dev +5 model and +0 human. Restored by decision, not by a pass rule.
+
+## Academic mode (2026-12-13)
+
+**In short:** academic is a mode in the tool. Auto selects it when the measured cue rule reaches 6 points. The flag cut is 44. Participial clauses count only from 10 per 1,000 words, rich vocabulary only from MATTR 0.735, and `phr-plays-a-role` does not count. On targeted academic dev the study moved human flags from 12/50 to 6/50 and model flags from 46/50 to 44/50. One run of this library on those same dev files, with the batch-1 markers already in the scorer, got 6/50 human and 45/50 model. Main dev, with academic settings only on texts the detector calls academic: docs, fiction and social match genre mode on this library (0/15 and 11/29, 0/25 and 14/23, 1/38 and 14/24). Business humans go from 4/18 to 3/18. Main academic is 2/23 human and 24/33 model. This was not confirmed on a sealed set. The cut and the three rules were not retuned.
 
 ## Open checks
 

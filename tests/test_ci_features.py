@@ -1,5 +1,6 @@
 import json
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -115,3 +116,131 @@ def test_init_cursor_rule_is_written_refreshed_and_never_overwrites_a_foreign_fi
     assert initcmd.write_cursor_rule(tmp_path).endswith("is up to date")
     rule.write_text("my own rule\n", encoding="utf-8")
     assert "kept" in initcmd.write_cursor_rule(tmp_path) and rule.read_text(encoding="utf-8") == "my own rule\n"
+
+
+def test_pre_commit_hooks_file_is_runnable(tmp_path):
+    import shlex
+
+    import yaml
+
+    hooks = yaml.safe_load((Path(__file__).parent.parent / ".pre-commit-hooks.yaml").read_text(encoding="utf-8"))
+    hook = next(h for h in hooks if h["id"] == "clichefix")
+    assert hook["language"] == "python"
+    entry = shlex.split(hook["entry"])
+    assert entry[0] == "clichefix" and entry[1] == "check"
+    threshold = int(entry[entry.index("--fail-above") + 1]) if "--fail-above" in entry else None
+    f = tmp_path / "draft.md"
+    f.write_text(BAD)
+    assert main(["check", str(f), "--no-config", *( ["--fail-above", str(threshold)] if threshold else [])]) == 1
+    assert main(["check", str(f), "--no-config", "--fail-above", "100"]) == 0
+
+
+def test_github_annotations_escape_everything_and_point_at_the_span():
+    from types import SimpleNamespace
+
+    from clichefix.report.formats import github_annotations
+
+    text = "ok line\nWe 100% delve: here, now.\r\nthird line"
+    start = text.index("delve")
+    match = SimpleNamespace(marker_id="lex-delve", category="lexical", family="f", start=start,
+                            end=start + 5, text="delve", weight=3.0,
+                            explanation_en="stock word: 100% sure\r\nreally", suggestion="use plain: x, y")
+    report = SimpleNamespace(matches=[match])
+    (line,) = github_annotations("a:b,c.md", text, report)
+    assert line.startswith("::warning ")
+    assert "file=a%3Ab%2Cc.md" in line
+    assert "line=2,col=9" in line
+    assert "title=clichefix lex-delve" in line
+    assert "100%25 sure%0D%0Areally" in line
+    assert "use plain: x, y" in line
+
+
+def test_diff_github_format_annotates_the_new_file(tmp_path, capsys):
+    old = tmp_path / "old.md"
+    new = tmp_path / "new.md"
+    old.write_text("I opened the box and counted the screws.\n")
+    new.write_text("I opened the box. We delve into it.\n")
+    git(tmp_path, "init", "-q", "-b", "main")
+    assert main(["diff", str(new.parent / "old.md"), str(new.resolve()), "--no-config", "--format", "github"]) == 0
+    lines = capsys.readouterr().out.strip().splitlines()
+    assert len(lines) == 1 and lines[0].startswith("::warning ")
+    assert "file=new.md" in lines[0] and f"file={new}" not in lines[0]
+    assert "line=1" in lines[0] and "delve" in lines[0]
+
+
+def test_diff_github_annotates_a_duplicate_added_above_the_old_line(tmp_path, capsys):
+    old = tmp_path / "old.md"
+    new = tmp_path / "new.md"
+    old.write_text("We delve here.\n")
+    new.write_text("We delve now.\nWe delve here.\n")
+    assert main(["diff", str(old), str(new), "--no-config", "--format", "github"]) == 0
+    out = capsys.readouterr().out
+    assert "line=1," in out and "line=2," not in out and "delve" in out
+
+
+def test_diff_github_move_and_remove_add_print_nothing(tmp_path, capsys):
+    old = tmp_path / "old.md"
+    new = tmp_path / "new.md"
+    plain = "I opened the box and counted the screws.\n"
+    old.write_text("We delve here.\n" + plain)
+    new.write_text(plain + "We delve here.\n")
+    assert main(["diff", str(old), str(new), "--no-config", "--format", "github"]) == 0
+    assert capsys.readouterr().out == ""
+    # same finding removed in one place and added in another: not annotated
+    new.write_text(plain + "We delve into the topic now.\n")
+    assert main(["diff", str(old), str(new), "--no-config", "--format", "github"]) == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_diff_github_empty_prints_nothing_and_exits_zero(tmp_path, capsys):
+    old = tmp_path / "old.md"
+    new = tmp_path / "new.md"
+    old.write_text(BAD)
+    new.write_text(BAD)
+    assert main(["diff", str(old), str(new), "--no-config", "--format", "github"]) == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_check_github_fail_above_sets_the_exit_code(tmp_path, capsys):
+    f = tmp_path / "a.md"
+    f.write_text(BAD)
+    assert main(["check", str(f), "--no-config", "--format", "github", "--fail-above", "0"]) == 1
+    assert "::warning" in capsys.readouterr().out
+    assert main(["check", str(f), "--no-config", "--format", "github", "--fail-above", "100"]) == 0
+
+
+def test_github_paths_are_repo_relative_for_an_absolute_path_and_a_subfolder(tmp_path, capsys, monkeypatch):
+    repo = tmp_path / "repo"
+    docs = repo / "docs"
+    docs.mkdir(parents=True)
+    old = docs / "old.md"
+    draft = docs / "draft.md"
+    old.write_text(GOOD)
+    draft.write_text(BAD)
+    git(repo, "init", "-q", "-b", "main")
+    monkeypatch.chdir(tmp_path)
+    assert main(["check", str(draft.resolve()), "--no-config", "--format", "github"]) == 0
+    out = capsys.readouterr().out
+    assert "file=docs/draft.md" in out and str(draft.resolve()) not in out
+    monkeypatch.chdir(docs)
+    assert main(["diff", "old.md", "draft.md", "--no-config", "--format", "github"]) == 0
+    out = capsys.readouterr().out
+    assert "file=docs/draft.md" in out and "file=draft.md" not in out
+
+
+def test_github_path_outside_a_repo_is_relative_to_cwd(tmp_path, capsys, monkeypatch):
+    notes = tmp_path / "notes"
+    notes.mkdir()
+    f = notes / "a.md"
+    f.write_text(BAD)
+    monkeypatch.chdir(tmp_path)
+    assert main(["check", str(f.resolve()), "--no-config", "--format", "github"]) == 0
+    assert "file=notes/a.md" in capsys.readouterr().out
+
+
+def test_diff_help_says_a_move_is_not_annotated(capsys):
+    from clichefix.cli import build_parser
+    with pytest.raises(SystemExit) as caught:
+        build_parser().parse_args(["diff", "--help"])
+    assert caught.value.code == 0
+    assert "not annotated" in capsys.readouterr().out

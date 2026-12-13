@@ -10,7 +10,7 @@ END = "<!-- clichefix:end -->"
 
 CONFIG_TEMPLATE = """\
 # clichefix settings. Every key is optional; see the README for the full list.
-mode = "auto"              # general | business | fiction | social | docs | auto (guess from the text)
+mode = "auto"              # general | academic | business | fiction | social | docs | auto (guess from the text)
 # era = "gpt5"             # model era of your texts: older-style words count less
 fail_above = 60            # `clichefix check` exits 1 above this score (CI, pre-commit)
 skip_quotes = "block"      # none | block | all

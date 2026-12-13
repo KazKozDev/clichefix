@@ -3,7 +3,7 @@ import json
 from clichefix.cli import main
 
 BAD = "We delve into the rich tapestry of ideas, and it is not just a tool, but a game-changer. " * 6
-GOOD = "I opened the box and counted the screws. There were twelve. The manual was wrong about two of them. " * 4
+GOOD = "I opened the box and counted the screws. There were twelve screws in the box. The manual was wrong about two of them. " * 4
 
 
 def test_check_folder_lists_files_worst_first_and_fail_above_uses_the_worst(tmp_path, capsys):

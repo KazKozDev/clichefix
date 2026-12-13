@@ -1,6 +1,9 @@
 # Weight multipliers per category for each text mode (applied to matches and signals; see modes.py).
 # 'human' holds counter-signals, kept at 1.0.
 general:  {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.0, tonal: 1.0, fiction: 0.3, human: 1.0}
+# Same weights as general. cut 44; participial clauses from 10/1000; rich vocabulary from MATTR 0.735;
+# phr-plays-a-role does not count. Nearest dev row 2026-12-13, not confirmed on a sealed set.
+academic: {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.0, tonal: 1.0, fiction: 0.3, human: 1.0, cut: 44, participial_min: 10, richness_min: 0.735, drop: phr-plays-a-role}
 business: {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.0, tonal: 1.0, fiction: 0.0, human: 1.0}
 fiction:  {lexical: 0.5, phrasal: 0.5, structural: 0.5, format: 0.0, tonal: 0.5, fiction: 1.5, human: 1.0}
 social:   {lexical: 1.0, phrasal: 1.0, structural: 1.0, format: 1.2, tonal: 1.0, fiction: 0.0, human: 1.0}

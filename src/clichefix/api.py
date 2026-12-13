@@ -6,6 +6,7 @@ import re
 from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 from .context import mask_excluded, phrase_spans
 from .detectors import classifier as classifier_detector
@@ -15,9 +16,10 @@ from .detectors import run_all
 from .dictionary import dictionary_version, load_markers
 from .eras import apply_era, resolve_era
 from .homoglyphs import fold, homoglyph_matches, restore_text
+from .logistic import THRESHOLD, logistic_value
 from .matcher import find_matches
 from .models import CATEGORIES, Report, Signal
-from .modes import AUTO, apply_mode, detect_mode
+from .modes import AUTO, apply_academic, apply_mode, detect_mode
 from .scoring import SHORT_TEXT_WORDS, contributions, label_for, score_matches
 
 _WORD = re.compile(r"[A-Za-z0-9'’-]+")
@@ -30,7 +32,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
             filename: str | None = None, classifier: str | bool = False,
             predictability: tuple[str, str] | bool = False,
             categories: Iterable[str] | None = None, min_weight: float = 0.0,
-            short_text_words: int = SHORT_TEXT_WORDS) -> Report:
+            short_text_words: int = SHORT_TEXT_WORDS, score: str = "hand") -> Report:
     """Analyze `text`.
 
     disable: marker ids, categories or detector signal ids to ignore.
@@ -57,8 +59,14 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
 
     short_text_words: texts under this many words get the "score is less reliable" warning (default 150).
 
-    mode: general, business, fiction, social, docs, or "auto" to guess from the text (see modes.detect_mode).
+    mode: general, academic, business, fiction, social, docs, or "auto" to guess from the text
+        (see modes.detect_mode). Academic uses cut 44 and the three structural drops in modes.yaml.
+
+    score: "hand" (default, 0-100, cuts 29 fiction / 44 academic / 40 other) or "logistic"
+        (frozen batch-1 dot product). Logistic fills logistic_score and does not replace the hand score.
     """
+    if score not in ("hand", "logistic"):
+        raise ValueError(f"unknown score {score!r}; choose hand or logistic")
     keep = None if categories is None else set(categories)
     if keep is not None and keep - {*CATEGORIES, "human"}:
         raise ValueError(f"unknown categories {sorted(keep - {*CATEGORIES, 'human'})}; "
@@ -92,6 +100,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
     matches = apply_era(matches, markers, era)
     matches = apply_mode(matches, mode)
     signals = apply_mode(signals, mode)
+    matches, signals = apply_academic(matches, signals, mode)
     if keep is not None:
         matches = [m for m in matches if m.category in keep]
         signals = [x for x in signals if x.category in keep]
@@ -99,7 +108,7 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
         matches = [m for m in matches if m.weight >= min_weight]
         signals = [x for x in signals if abs(x.weight) >= min_weight]
     words = len(_WORD.findall(fold(text)))
-    score, cat_scores, density = score_matches(matches, words, signals)
+    hand_score, cat_scores, density = score_matches(matches, words, signals)
     warnings = []
     if words < short_text_words:
         warnings.append(f"Under {short_text_words} words: the score is less reliable "
@@ -119,9 +128,14 @@ def analyze(text: str, *, mode: str = "general", dictionary_dir: Path | None = N
                 if isinstance(predictability, bool) else predictability)
             predictability_value = predictability_detector.score(text, observer, performer)
             predictability_models = f"{observer} + {performer}"
-    return Report(score=score, label=label_for(score, mode), words=words, matches=matches,
+    named = contributions(matches, words, signals)
+    logistic = None
+    if score == "logistic":
+        logistic = logistic_value(SimpleNamespace(category_scores=cat_scores, contributions=named))
+    return Report(score=hand_score, label=label_for(hand_score, mode), words=words, matches=matches,
                   signals=signals, category_scores=cat_scores, density_per_1000=density, mode=mode, mode_detected=detected,
                   ai_likelihood=ai_likelihood, classifier_model=classifier_name,
                   predictability=predictability_value, predictability_models=predictability_models,
-                  contributions=contributions(matches, words, signals), warnings=warnings,
-                  dictionary_version=dictionary_version())
+                  contributions=named, warnings=warnings,
+                  dictionary_version=dictionary_version(), score_name=score,
+                  logistic_score=logistic, logistic_cut=THRESHOLD if score == "logistic" else None)
